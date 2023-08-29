@@ -1,0 +1,266 @@
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Poppins:wght@400;500&display=swap");
+
+:root {
+  --box-shadow-hover: 0 0 0 0.1vw #ff00965f;
+  --box-shadow-focus: 0 0 0 0.15vw #ff00965f;
+  --box-shadow-focus-check: 0 0 0 0.1vw #04e7625f;
+  --color-standard: #ff0096;
+}
+
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+.box-login {
+  padding-left: 26.8rem !important;
+  padding-right: 26.8rem !important;
+  display: flex;
+  justify-content: center;
+}
+
+.max-screen {
+  max-width: 100vw;
+  height: 100vh;
+}
+
+.title-signin {
+  font-family: "Dela Gothic One", cursive;
+  font-size: 3rem;
+}
+
+.subtitle-singin {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.logo-signin {
+  width: 8.52175rem;
+}
+
+.bt-signin {
+  border-radius: 1.5625rem !important;
+  background: var(--color-standard) !important;
+  border: 0 !important;
+  width: 22.5rem !important;
+  height: 2.875rem !important;
+  flex-shrink: 0 !important;
+}
+
+.bt-signin:hover,
+.bt-signin:focus {
+  background-color: var(--color-standard) !important;
+}
+
+.bt-signin:focus-visible {
+  box-shadow: #222222 0 0 0 2px, rgba(255, 255, 255, 0.8) 0 0 0 4px;
+  transition: box-shadow all 0.5s !important;
+}
+
+.bt-signin:active {
+  transition: all 0.1s;
+  transform: scale(0.96) !important;
+}
+
+.forgot {
+  color: var(--color-standard);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.forgot:hover {
+  color: #db0080;
+}
+
+.show-pass {
+  background-color: transparent !important;
+  border: #dee2e6 solid 0.1rem !important;
+  color: #adb5bd !important;
+}
+
+.show-pass:hover {
+  box-shadow: var(--box-shadow-hover) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.show-pass:focus {
+  box-shadow: var(--box-shadow-focus) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.form-control {
+  transition: 0.4s !important;
+}
+
+.form-control:hover {
+  box-shadow: var(--box-shadow-hover) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.form-control:focus {
+  box-shadow: var(--box-shadow-focus) !important;
+  border: 1px #ff4cb4 solid !important;
+  padding-left: 1rem;
+}
+
+.inp-login {
+  width: 32.0625rem !important;
+}
+
+.remember {
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.remember:hover {
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: #04e762 !important;
+  border-color: #04e762 !important;
+}
+
+.form-check-input:focus {
+  border: 1px #04e762 solid !important;
+  box-shadow: var(--box-shadow-focus-check) !important;
+}
+
+.bt-step #arrow {
+  transition: all 0.1s;
+}
+
+.bt-step:hover #arrow {
+  transition: all 0.4s;
+  transform: translateX(0.3rem);
+}
+
+.terms {
+  color: var(--color-standard);
+  cursor: pointer;
+}
+
+.terms:hover {
+  color: #db0080;
+}
+
+.bt-cep {
+  background-color: var(--color-standard) !important;
+  border: #dee2e6 solid 0.1rem !important;
+}
+
+.bt-cep:hover {
+  box-shadow: var(--box-shadow-hover) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.bt-cep:focus {
+  box-shadow: var(--box-shadow-focus) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.card-acc-type {
+  width: 24.75rem !important;
+  height: 5.5625rem !important;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: var(--color-standard) 1px solid!important;
+  font-weight: 500;
+  border-radius: 0.625rem!important;
+  transition: all .4s;
+}
+
+.card-acc-type:hover {
+  transform: scale(1.03, 1.03);
+}
+
+.card-color {
+  background: rgba(255, 221, 241, 0.49)!important;
+  color: var(--color-standard)!important;
+}
+
+.back-step {
+  font-weight: 500;
+}
+
+.back-step:hover {
+  transition: all .4s;
+}
+
+.left-arr {
+  font-size: 1.25rem;
+}
+
+.back-step:hover #left-arr {
+  transform: translateX(-.5rem)!important;
+}
+
+.c-pointer {
+  cursor: pointer;
+}
+
+.c-pointer {
+  transition: all .4s;
+  transform: translateX(-.2rem);
+}
+
+@media (max-width: 576px) {
+  .box-login {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    display: block;
+  }
+
+  .bt-signin {
+    border-radius: 1.5625rem !important;
+    background: var(--color-standard) !important;
+    border: 0 !important;
+    width: 19.75rem !important;
+    height: 2.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .title-signin {
+    font-family: "Dela Gothic One", cursive;
+    font-size: 1.25rem;
+  }
+
+  .subtitle-singin {
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .logo-signin {
+    width: 6.125rem;
+  }
+
+  .inp-login {
+    width: auto !important;
+  }
+
+  .forgot {
+    color: var(--color-standard);
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    padding-top: 0.2rem;
+  }
+
+  .remember {
+    font-size: 0.6875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .card-acc-type {
+    width: 19.75rem!important;
+    height: 4.4375rem!important;
+    flex-shrink: 0!important;
+  }
+}
