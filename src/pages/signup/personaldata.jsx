@@ -14,14 +14,28 @@ import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
+import { useDispatch } from "react-redux";
+import { ChangeStepPData } from "../../redux/actions/pData.actions";
+import { useNavigate } from "react-router-dom";
+
 const PersonaldataPage = () => {
   const [newNameComplete, setNewNameComplete] = useState("");
   const [newCpf, setNewCpf] = useState("");
   const [newPhone, setNewPhone] = useState("");
 
-  const handleNextStep = () => {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const handleNextStep = (e) => {
     var pathUrl = "/address";
-    window.location = pathUrl;
+    const data = {
+      nomeComplete: newNameComplete,
+      CPF: newCpf,
+      phone: newPhone
+    }
+    dispatch(ChangeStepPData(data))
+    navigate(pathUrl)
+    e.preventDefault()
   };
 
   const handleBackStep = () => {
@@ -46,11 +60,11 @@ const PersonaldataPage = () => {
             ></i>
             <span className="c-pointer">Voltar</span>
           </div>
-          <h1 className="title-signin">Dados pessoais</h1>
+          <h1 className="title-signup">Dados pessoais</h1>
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
-          <Form>
+          <Form onSubmit={(e) => handleNextStep(e)}>
             <FormGroup className="inp-login">
               <Label for="nameComplete">Nome Completo</Label>
               <Input
@@ -92,7 +106,7 @@ const PersonaldataPage = () => {
             </FormGroup>
             <Col className="d-grid">
               <div className="d-flex justify-content-center">
-                <Button className="bt-signin" onClick={() => handleNextStep()}>
+                <Button type="submit" className="bt-signin">
                   <div className="d-flex justify-content-center align-items-center bt-step">
                     Continue
                     <i id="arrow" className="bx bx-right-arrow-alt"></i>

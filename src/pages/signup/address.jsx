@@ -15,6 +15,10 @@ import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { ChangeStepAddress } from "../../redux/actions/address.actions";
+
 const AddressPage = () => {
   const [newCep, setNewCep] = useState("");
   const [newState, setNewState] = useState("");
@@ -23,9 +27,22 @@ const AddressPage = () => {
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
 
-  const handleNextStep = () => {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const handleNextStep = (e) => {
     var pathUrl = "/accounttype";
-    window.location = pathUrl;
+    const data = {
+      CEP: newCep,
+      state: newState,
+      city: newCity,
+      address: newAddress,
+      number: newNumber,
+      district: newDistrict
+    }
+    dispatch(ChangeStepAddress(data))
+    navigate(pathUrl)
+    e.preventDefault();
   };
 
   const handleBackStep = () => {
@@ -50,11 +67,11 @@ const AddressPage = () => {
             ></i>
             <span className="c-pointer">Voltar</span>
           </div>
-          <h1 className="title-signin">Endereço</h1>
+          <h1 className="title-signup">Endereço</h1>
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
-          <Form>
+          <Form onSubmit={(e) => handleNextStep(e)}>
             <Col lg="12">
               <FormGroup className="inp-login">
                 <Label for="CEP">CEP</Label>
@@ -156,7 +173,7 @@ const AddressPage = () => {
             </Row>
             <Col className="d-grid">
               <div className="d-flex justify-content-center">
-                <Button className="bt-signin" onClick={() => handleNextStep()}>
+                <Button type="submit" className="bt-signin">
                   <div className="d-flex justify-content-center align-items-center bt-step">
                     Continue
                     <i id="arrow" className="bx bx-right-arrow-alt"></i>

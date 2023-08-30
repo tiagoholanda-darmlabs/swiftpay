@@ -1,10 +1,16 @@
-import AppRoutes from './AppRoutes';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import AppRoutes from "./AppRoutes";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { Provider } from "react-redux";
+import { configureRedux } from "./redux/storeConfig.js/store";
+
+const { store } = configureRedux();
 
 function App() {
   return (
     <div className="App">
+      <Provider store={store}>
         <AppRoutes />
+      </Provider>
     </div>
   );
 }

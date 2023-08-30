@@ -14,11 +14,18 @@ import {
 import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { ChangeStepSinup } from "../../redux/actions/signup.actions";
+
 const SignupPage = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [showConPass, setShowConPass] = useState(false);
+
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
@@ -28,9 +35,15 @@ const SignupPage = () => {
     setShowConPass(!showConPass);
   };
 
-  const handleNextStep = () => {
+  const handleNextStep = (e) => {
     var pathUrl = "/personaldata";
-    window.location = pathUrl;
+    const data = {
+      email: newEmail,
+      password: newPassword
+    }
+    dispatch(ChangeStepSinup(data))
+    navigate(pathUrl)
+    e.preventDefault()
   };
 
   return (
@@ -40,11 +53,11 @@ const SignupPage = () => {
           <div className="d-flex justify-content-center mb-4">
             <img src={logo} alt="logo" className="logo-signin" />
           </div>
-          <h1 className="title-signin">Cadastro</h1>
+          <h1 className="title-signup">Cadastro</h1>
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
-          <Form>
+          <Form onSubmit={(e) => handleNextStep(e)}>
             <FormGroup className="inp-login">
               <Label for="email">Email</Label>
               <Input
@@ -84,10 +97,10 @@ const SignupPage = () => {
               </InputGroup>
             </FormGroup>
             <FormGroup className="mb-0">
-              <Label for="password">Confirme a senha</Label>
+              <Label for="ConPassword">Confirme a senha</Label>
               <InputGroup className="inp-login">
                 <Input
-                  id="password"
+                  id="ConPassword"
                   type={!showConPass ? "password" : "text"}
                   placeholder="confirme senha"
                   required
@@ -109,14 +122,14 @@ const SignupPage = () => {
             <Col className="d-grid">
               <div className="mt-0 mb-4">
                 <FormGroup check>
-                  <Input name="radio1" type="radio" />{" "}
+                  <Input name="radio1" type="radio" required/>{" "}
                   <Label check>
                     Estou de acordo com os <span className="terms">Termos de serviços e política de privacidade</span>
                   </Label>
                 </FormGroup>
               </div>
               <div className="d-flex justify-content-center">
-                <Button className="bt-signin" onClick={() => handleNextStep()}>
+                <Button type="submit" className="bt-signin">
                   <div className="d-flex justify-content-center align-items-center bt-step">
                     Continue
                     <i id="arrow" className="bx bx-right-arrow-alt"></i>

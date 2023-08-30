@@ -48,7 +48,7 @@ const AccounttypePage = () => {
             ></i>
             <span className="c-pointer">Voltar</span>
           </div>
-          <h1 className="title-signin">Tipo de conta</h1>
+          <h1 className="title-signup">Tipo de conta</h1>
           <h5 className="subtitle-singin mb-3">
             Escolha o seu tipo de conta que irá utilizar
           </h5>
