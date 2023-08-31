@@ -29,8 +29,8 @@ const PersonaldataPage = () => {
   const handleNextStep = (e) => {
     var pathUrl = "/address";
     const data = {
-      nomeComplete: newNameComplete,
-      CPF: newCpf,
+      nameComplete: newNameComplete,
+      cpf: newCpf,
       phone: newPhone
     }
     dispatch(ChangeStepPData(data))

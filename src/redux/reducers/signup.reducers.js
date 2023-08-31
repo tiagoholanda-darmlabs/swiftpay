@@ -5,7 +5,7 @@ const initialState = {};
 const StepSignupReducer = (state = initialState, { type, payload }) => {
   switch (type) {
     case actionTypes.CHANGE:
-      return {...state, ...payload};
+      return { ...payload};
     default:
       return state
   }

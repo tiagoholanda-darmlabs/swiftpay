@@ -3,14 +3,18 @@ import { Container, Col, Form, Row, Button, Card, Input } from "reactstrap";
 
 import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { ChangeStepAccount } from "../../redux/actions/acconutType.actions";
+
+import { toast, ToastContainer } from "react-toastify";
 
 const AccounttypePage = () => {
   const [checkSavings, setCheckSavings] = useState(false);
   const [checkChain, setCheckChain] = useState(false);
-  const handleNextStep = () => {
-    var pathUrl = "/vfcode";
-    window.location = pathUrl;
-  };
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleCheckSavings = () => {
     if (!checkChain === false) {
@@ -24,6 +28,29 @@ const AccounttypePage = () => {
       setCheckSavings(false);
     }
     setCheckChain(!checkChain);
+  };
+
+  const handleSubmit = (e) => {
+    var pathUrl = "/vfcode";
+    const savings = { accountSavings: checkSavings };
+    const chain = { accountChain: checkChain };
+    if ((!checkSavings === true) & (!checkChain === true)) {
+      toast.warn("Escolhe o tipo de conta!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
+    } else if (!checkSavings === false) {
+      dispatch(ChangeStepAccount(savings));
+      navigate(pathUrl);
+    } else if (!checkChain === false) {
+      dispatch(ChangeStepAccount(chain));
+      navigate(pathUrl);
+    }
+    e.preventDefault();
   };
 
   const handleBackStep = () => {
@@ -52,7 +79,7 @@ const AccounttypePage = () => {
           <h5 className="subtitle-singin mb-3">
             Escolha o seu tipo de conta que irá utilizar
           </h5>
-          <Form>
+          <Form onSubmit={(e) => handleSubmit(e)}>
             <div className="d-flex justify-content-center mb-4">
               <Card
                 className={`d-flex justify-content-center align-items-center card-acc-type ${
@@ -62,7 +89,8 @@ const AccounttypePage = () => {
               >
                 <Input
                   type="checkbox"
-                  checked={checkChain}
+                  value={checkChain}
+                  onChange={(e) => setCheckChain(e.target.value)}
                   className="d-none"
                 />
                 <div>Conta Corrente</div>
@@ -77,14 +105,15 @@ const AccounttypePage = () => {
               >
                 <Input
                   type="checkbox"
-                  checked={checkSavings}
+                  value={checkSavings}
+                  onChange={(e) => setCheckSavings(e.target.value)}
                   className="d-none"
                 />
                 <div>Conta Poupança</div>
               </Card>
             </div>
             <div className="d-flex justify-content-center">
-              <Button className="bt-signin" onClick={() => handleNextStep()}>
+              <Button type="submit" className="bt-signin">
                 <div className="d-flex justify-content-center align-items-center bt-step">
                   Continue
                   <i id="arrow" className="bx bx-right-arrow-alt"></i>
@@ -94,6 +123,7 @@ const AccounttypePage = () => {
           </Form>
         </Col>
       </Row>
+      <ToastContainer />
     </Container>
   );
 };

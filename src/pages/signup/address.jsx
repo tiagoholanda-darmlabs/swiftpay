@@ -27,27 +27,121 @@ const AddressPage = () => {
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
 
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleNextStep = (e) => {
     var pathUrl = "/accounttype";
     const data = {
-      CEP: newCep,
+      cep: newCep,
       state: newState,
       city: newCity,
-      address: newAddress,
+      road: newAddress,
       number: newNumber,
-      district: newDistrict
-    }
-    dispatch(ChangeStepAddress(data))
-    navigate(pathUrl)
+      district: newDistrict,
+    };
+    dispatch(ChangeStepAddress(data));
+    navigate(pathUrl);
     e.preventDefault();
   };
 
   const handleBackStep = () => {
     var pathUrl = "/personaldata";
     window.location = pathUrl;
+  };
+
+  const searchCEP = () => {
+    const cep = newCep?.replace(/\D/g, "");
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then((res) => res.json())
+      .then((data) => {
+        switch (data.uf) {
+          case "AC":
+            setNewState("Acre");
+            break;
+          case "AL":
+            setNewState("Alagoas");
+            break;
+          case "AP":
+            setNewState("Amapá");
+            break;
+          case "AM":
+            setNewState("Amazonas");
+            break;
+          case "BA":
+            setNewState("Bahia");
+            break;
+          case "CE":
+            setNewState("Ceará");
+            break;
+          case "DF":
+            setNewState("Distrito Federal");
+            break;
+          case "ES":
+            setNewState("Espírito Santo");
+            break;
+          case "GO":
+            setNewState("Goiás");
+            break;
+          case "MA":
+            setNewState("Maranhão");
+            break;
+          case "MT":
+            setNewState("Mato Grosso");
+            break;
+          case "MS":
+            setNewState("Mato Grosso do Sul");
+            break;
+          case "MG":
+            setNewState("Minas Gerais");
+            break;
+          case "PA":
+            setNewState("Pará");
+            break;
+          case "PB":
+            setNewState("Paraíba");
+            break;
+          case "PR":
+            setNewState("Paraná");
+            break;
+          case "PE":
+            setNewState("Pernambuco");
+            break;
+          case "PI":
+            setNewState("Piauí");
+            break;
+          case "RJ":
+            setNewState("Rio de Janeiro");
+            break;
+          case "RN":
+            setNewState("Rio Grande do Norte");
+            break;
+          case "RS":
+            setNewState("Rio Grande do Sul");
+            break;
+          case "RO":
+            setNewState("Rondônia");
+            break;
+          case "RR":
+            setNewState("Roraima");
+            break;
+          case "SC":
+            setNewState("Santa Catarina");
+            break;
+          case "SP":
+            setNewState("São Paulo");
+            break;
+          case "SE":
+            setNewState("Sergipe");
+            break;
+          case "TO":
+            setNewState("Tocantins");
+            break;
+        }
+        setNewCity(data.localidade);
+        setNewAddress(data.logradouro);
+        setNewDistrict(data.bairro);
+      });
   };
 
   return (
@@ -86,7 +180,7 @@ const AddressPage = () => {
                     }
                     required
                   />
-                  <Button className="bt-cep">
+                  <Button className="bt-cep" onClick={() => searchCEP()}>
                     <div className="d-flex align-items-center justify-content-center">
                       <i className="bx bx-search"></i>
                     </div>

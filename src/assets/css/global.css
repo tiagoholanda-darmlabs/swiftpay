@@ -214,6 +214,33 @@
   transform: translateX(-.2rem);
 }
 
+.new-account {
+  margin-top: .7rem;
+  display: flex;
+  justify-content: center;
+}
+
+.new-acc-color {
+  color: var(--color-standard);
+  cursor: pointer;
+}
+
+.new-acc-color:hover {
+  color: #db0080;
+}
+
+.countdown {
+  opacity: .5;
+}
+
+.cd-color {
+  color: var(--color-standard);
+}
+
+.cp-time {
+  cursor: pointer;
+}
+
 @media (max-width: 576px) {
   .box-login {
     padding-left: 2rem !important;
@@ -268,5 +295,13 @@
     width: 19.75rem!important;
     height: 4.4375rem!important;
     flex-shrink: 0!important;
+  }
+
+  .new-account {
+    margin-top: .7rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    display: flex;
+    justify-content: start;
   }
 }

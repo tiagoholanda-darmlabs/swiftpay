@@ -1,5 +1,6 @@
 import AppRoutes from "./AppRoutes";
 import "bootstrap/dist/css/bootstrap.min.css";
+import 'react-toastify/dist/ReactToastify.css';
 import { Provider } from "react-redux";
 import { configureRedux } from "./redux/storeConfig.js/store";
 

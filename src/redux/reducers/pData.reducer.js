@@ -1,11 +1,11 @@
-import { actionTypes } from "../actions/signup.actions";
+import { actionTypes } from "../actions/pData.actions";
 
 const initialState = {};
 
 const StepPDataReducer = (state = initialState, { type, payload }) => {
   switch (type) {
     case actionTypes.CHANGE:
-      return {...state, ...payload};
+      return { ...payload};
     default:
       return state
   }

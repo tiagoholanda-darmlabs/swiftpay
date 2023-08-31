@@ -16,13 +16,18 @@ import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
 const LoginPage = () => {
-    const [newCpf, setNewCpf] = useState("")
-    const [newPassword, setNewPassword] = useState("")
+  const [newCpf, setNewCpf] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
   };
+
+  const handleOpenSingup = () => {
+    var pathUrl = "/signup"
+    window.location = pathUrl
+  }
 
   return (
     <Container className="box-login">
@@ -43,7 +48,9 @@ const LoginPage = () => {
                 type="text"
                 placeholder="000.000.000-00"
                 value={newCpf}
-                onChange={(e) => {setNewCpf(mask(e.target.value, ["999.999.999-99"]))}}
+                onChange={(e) => {
+                  setNewCpf(mask(e.target.value, ["999.999.999-99"]));
+                }}
                 required
               />
             </FormGroup>
@@ -84,6 +91,9 @@ const LoginPage = () => {
               </div>
               <div className="d-flex justify-content-center">
                 <Button className="bt-signin">Entrar</Button>
+              </div>
+              <div className="new-account">
+                Você tem conta?<span className="new-acc-color ms-1" onClick={() => handleOpenSingup()}>Cadastrar</span>
               </div>
             </Col>
           </Form>

@@ -13,6 +13,7 @@ import {
 
 import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
+import { ToastContainer, toast } from "react-toastify";
 
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -21,11 +22,12 @@ import { ChangeStepSinup } from "../../redux/actions/signup.actions";
 const SignupPage = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [newConPassword, setNewConPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [showConPass, setShowConPass] = useState(false);
 
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
@@ -39,11 +41,27 @@ const SignupPage = () => {
     var pathUrl = "/personaldata";
     const data = {
       email: newEmail,
-      password: newPassword
+      password: newPassword,
+    };
+    if (newConPassword === newPassword) {
+      dispatch(ChangeStepSinup(data));
+      navigate(pathUrl);
+    } else {
+      toast.warn("Verifique os campos de senha!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
     }
-    dispatch(ChangeStepSinup(data))
-    navigate(pathUrl)
-    e.preventDefault()
+    e.preventDefault();
+  };
+
+  const handleOpenLogin = () => {
+    var pathUrl = "/login";
+    window.location = pathUrl;
   };
 
   return (
@@ -62,7 +80,7 @@ const SignupPage = () => {
               <Label for="email">Email</Label>
               <Input
                 id="email"
-                type="text"
+                type="email"
                 placeholder="exemple@exemple.com"
                 value={newEmail}
                 onChange={(e) => {
@@ -103,6 +121,8 @@ const SignupPage = () => {
                   id="ConPassword"
                   type={!showConPass ? "password" : "text"}
                   placeholder="confirme senha"
+                  value={newConPassword}
+                  onChange={(e) => setNewConPassword(e.target.value)}
                   required
                 />
                 <Button
@@ -122,9 +142,12 @@ const SignupPage = () => {
             <Col className="d-grid">
               <div className="mt-0 mb-4">
                 <FormGroup check>
-                  <Input name="radio1" type="radio" required/>{" "}
+                  <Input name="radio1" type="radio" required />{" "}
                   <Label check>
-                    Estou de acordo com os <span className="terms">Termos de serviços e política de privacidade</span>
+                    Estou de acordo com os{" "}
+                    <span className="terms">
+                      Termos de serviços e política de privacidade
+                    </span>
                   </Label>
                 </FormGroup>
               </div>
@@ -136,10 +159,20 @@ const SignupPage = () => {
                   </div>
                 </Button>
               </div>
+              <div className="new-account">
+                Você não tem conta?
+                <span
+                  className="new-acc-color ms-1"
+                  onClick={() => handleOpenLogin()}
+                >
+                  Login
+                </span>
+              </div>
             </Col>
           </Form>
         </Col>
       </Row>
+      <ToastContainer />
     </Container>
   );
 };

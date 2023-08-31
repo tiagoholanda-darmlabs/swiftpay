@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Container,
   Col,
@@ -12,18 +12,66 @@ import {
 
 import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
-import {mask} from "remask";
+import { mask } from "remask";
+
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { ChangeStepSinup } from "../../redux/actions/signup.actions";
+import { ChangeStepPData } from "../../redux/actions/pData.actions";
+import { ChangeStepAddress } from "../../redux/actions/address.actions";
+import { ChangeStepAccount } from "../../redux/actions/acconutType.actions";
+import { ToastContainer, toast } from "react-toastify";
 
 const VerificationcodePage = () => {
   const [newCode, setNewCode] = useState("");
-  const handleNextStep = () => {
-    var pathUrl = "/vfcode";
+  const [seconds, setSeconds] = useState(60);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (seconds > 0) {
+        setSeconds(seconds - 1);
+      }
+    }, 1000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [seconds]);
+
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const code_secret = "000-111";
+
+  const handleBackStep = () => {
+    var pathUrl = "/accounttype";
     window.location = pathUrl;
   };
 
-  const handleBackStep = () => {
-    var pathUrl = "/signup";
-    window.location = pathUrl;
+  const handleSubmit = (e) => {
+    var pathUrl = "/";
+    const data = {};
+    if (code_secret === newCode) {
+      dispatch(ChangeStepSinup(data));
+      dispatch(ChangeStepPData(data));
+      dispatch(ChangeStepAddress(data));
+      dispatch(ChangeStepAccount(data));
+      navigate(pathUrl);
+    } else {
+      toast.warn("Código incorreto, verifique!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
+    }
+    e.preventDefault();
+  };
+
+  const handleResertOTP = () => {
+    setSeconds(60);
   };
 
   return (
@@ -44,12 +92,12 @@ const VerificationcodePage = () => {
             <span className="c-pointer">Voltar</span>
           </div>
           <h1 className="title-signin">Código de verificação</h1>
-          <h5 className="subtitle-singin mb-3">
+          <h5 className="subtitle-singin mb-5">
             verifique seu e-mail, o código de verificação foi enviado para seu
             e-mail
           </h5>
-          <Form>
-            <FormGroup className="py-5">
+          <Form onSubmit={(e) => handleSubmit(e)}>
+            <FormGroup>
               <Label for="number">Digite o código de verificação</Label>
               <Input
                 id="number"
@@ -60,8 +108,22 @@ const VerificationcodePage = () => {
                 required
               />
             </FormGroup>
+            <div className={seconds !== 0 ? "countdown mb-5" : "mb-5"}>
+              <span className="cp-time">
+                {seconds > 0 ? (
+                  <>
+                    <span className="cd-color">Reenviar</span> em{" "}
+                    {seconds < 10 ? `0${seconds}s` : `${seconds}s`}
+                  </>
+                ) : (
+                  <span onClick={() => handleResertOTP()}>
+                    <span className="cd-color">Reenviar</span> em 00s
+                  </span>
+                )}
+              </span>
+            </div>
             <div className="d-flex justify-content-center">
-              <Button className="bt-signin" onClick={() => handleNextStep()}>
+              <Button type="submit" className="bt-signin">
                 <div className="d-flex justify-content-center align-items-center bt-step">
                   Cadastrar
                 </div>
@@ -70,6 +132,7 @@ const VerificationcodePage = () => {
           </Form>
         </Col>
       </Row>
+      <ToastContainer />
     </Container>
   );
 };
