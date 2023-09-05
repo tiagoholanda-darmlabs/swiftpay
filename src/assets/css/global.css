@@ -5,11 +5,235 @@
   --box-shadow-focus: 0 0 0 0.15vw #ff00965f;
   --box-shadow-focus-check: 0 0 0 0.1vw #04e7625f;
   --color-standard: #ff0096;
+  --text-color: #222;
+  --sidebar-color: #fff;
   --font-dela: "Dela Gothic One", cursive;
+
+  --tran-02: all 0.2s ease;
+  --tran-03: all 0.3s ease;
+  --tran-04: all 0.4s ease;
+  --tran-05: all 0.5s ease;
 }
 
 * {
   font-family: "Poppins", sans-serif;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  padding: 10px 14px;
+  transition: var(--tran-05);
+  z-index: 100;
+}
+
+.sidebar header {
+  position: relative;
+}
+
+.sidebar header .image-text {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar .text {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sidebar .image {
+  min-width: 3rem;
+  display: flex;
+  align-items: center;
+}
+
+.menu-bar {
+  overflow: hidden!important;
+}
+
+header .image-text .header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-text .name {
+  font-weight: 600;
+}
+
+.header-text .profession {
+  font-weight: -2px;
+  color: #636363!important;
+}
+
+.sidebar.close {
+  width: 78px;
+}
+
+.sidebar li {
+  height: 50px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin-top: .1rem;
+}
+
+.sidebar .icon {
+  min-width: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.sidebar .text,
+.sidebar .icon {
+  color: var(--text-color);
+  transition: var(--tran-03);
+}
+
+.sidebar .text {
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.sidebar.close .text {
+  opacity: 0;
+}
+/* =========================== */
+
+.sidebar header {
+  position: relative;
+}
+
+.sidebar header .image-text {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar header .logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+header .image-text .name {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+header .image-text .profession {
+  font-size: 16px;
+  margin-top: -2px;
+  display: block;
+}
+
+.sidebar header .image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar header .image img {
+  width: 40px;
+}
+
+.sidebar header .toggle {
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  transform: translateY(-50%) rotate(180deg);
+  height: 25px;
+  width: 25px;
+  background-color: var(--color-standard);
+  color: var(--sidebar-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: var(--tran-05);
+}
+
+.sidebar.close .toggle {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+.sidebar .menu {
+  margin-top: 40px;
+}
+
+
+.sidebar li a {
+  list-style: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  width: 100%;
+  border-radius: .5rem;
+  text-decoration: none;
+  box-shadow: none;
+  transition: var(--tran-03);
+}
+
+.sidebar li a:hover {
+  background-color: var(--color-standard);
+}
+
+.li-hover {
+  background-color: var(--color-standard);
+  height: 2.5rem!important;
+  width: 100%;
+  border-radius: .5rem;
+  transition: var(--tran-03);
+  color: #fff!important;
+}
+
+.sidebar li a:hover .icon,
+.sidebar li a:hover .text {
+  color: var(--sidebar-color);
+}
+
+.sidebar .menu-bar {
+  height: calc(100% - 55px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: scroll;
+}
+
+.home {
+  position: absolute;
+  top: 0;
+  left: 250px;
+  height: 100vh;
+  width: calc(100% - 250px);
+  background-color: var(--body-color);
+  transition: var(--tran-05);
+}
+
+.sidebar.close~.home {
+  left: 90px;
+  height: 90vh;
+  width: calc(100% - 78px);
+}
+
+.nav-text {
+  color: var(--text-color)!important;
+}
+
+.nav-desktop {
+  display: block;
+}
+
+.nav-mobile {
+  display: none;
 }
 
 .box-login {
@@ -31,7 +255,8 @@
 
 .title-signup {
   font-family: var(--font-dela);
-  font-size: 2.5rem;
+  font-size: 2.5r
+  em;
 }
 
 .subtitle-singin {
@@ -174,10 +399,10 @@
   height: 5.5625rem !important;
   flex-shrink: 0;
   cursor: pointer;
-  border: var(--color-standard) 1px solid!important;
+  border: var(--color-standard) 1px solid !important;
   font-weight: 500;
-  border-radius: 0.625rem!important;
-  transition: all .4s;
+  border-radius: 0.625rem !important;
+  transition: all 0.4s;
 }
 
 .card-acc-type:hover {
@@ -185,8 +410,8 @@
 }
 
 .card-color {
-  background: rgba(255, 221, 241, 0.49)!important;
-  color: var(--color-standard)!important;
+  background: rgba(255, 221, 241, 0.49) !important;
+  color: var(--color-standard) !important;
 }
 
 .back-step {
@@ -194,7 +419,7 @@
 }
 
 .back-step:hover {
-  transition: all .4s;
+  transition: all 0.4s;
 }
 
 .left-arr {
@@ -202,7 +427,7 @@
 }
 
 .back-step:hover #left-arr {
-  transform: translateX(-.5rem)!important;
+  transform: translateX(-0.5rem) !important;
 }
 
 .c-pointer {
@@ -210,12 +435,12 @@
 }
 
 .c-pointer {
-  transition: all .4s;
-  transform: translateX(-.2rem);
+  transition: all 0.4s;
+  transform: translateX(-0.2rem);
 }
 
 .new-account {
-  margin-top: .7rem;
+  margin-top: 0.7rem;
   display: flex;
   justify-content: center;
 }
@@ -230,7 +455,7 @@
 }
 
 .countdown {
-  opacity: .5;
+  opacity: 0.5;
 }
 
 .cd-color {
@@ -239,6 +464,16 @@
 
 .cp-time {
   cursor: pointer;
+}
+
+.logo-nav {
+  width: 2rem;
+  flex-shrink: 0;
+}
+
+.ft-nav {
+  font-family: var(--font-dela);
+  color: var(--color-standard)!important;
 }
 
 @media (max-width: 576px) {
@@ -292,16 +527,31 @@
   }
 
   .card-acc-type {
-    width: 19.75rem!important;
-    height: 4.4375rem!important;
-    flex-shrink: 0!important;
+    width: 19.75rem !important;
+    height: 4.4375rem !important;
+    flex-shrink: 0 !important;
   }
 
   .new-account {
-    margin-top: .7rem;
+    margin-top: 0.7rem;
     padding-left: 1rem;
     padding-right: 1rem;
     display: flex;
-    justify-content: start;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: block;
+  }
+
+  .home {
+    left: 0!important;
+    height: 100vh;
+    width: 100%!important;
+    background-color: var(--body-color);
+    transition: var(--tran-05);
   }
 }

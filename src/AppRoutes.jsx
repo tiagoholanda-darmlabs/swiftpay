@@ -10,11 +10,17 @@ import PersonaldataPage from './pages/signup/personaldata';
 import AddressPage from './pages/signup/address';
 import AccounttypePage from './pages/signup/accounttype';
 import VerificationcodePage from './pages/signup/verificationcode';
+import HomePage from './pages/home';
 
 const AppRoutes = () => {
     return ( 
         <Router>
             <Routes>
+                <Route
+                    exact
+                    path='/'
+                    element={<HomePage />}
+                />
                 <Route
                     exact
                     path='/login'
