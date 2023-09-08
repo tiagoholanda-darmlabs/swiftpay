@@ -51,7 +51,7 @@
 }
 
 .menu-bar {
-  overflow: hidden!important;
+  overflow: hidden !important;
 }
 
 header .image-text .header-text {
@@ -65,7 +65,7 @@ header .image-text .header-text {
 
 .header-text .profession {
   font-weight: -2px;
-  color: #636363!important;
+  color: #636363 !important;
 }
 
 .sidebar.close {
@@ -77,7 +77,7 @@ header .image-text .header-text {
   list-style: none;
   display: flex;
   align-items: center;
-  margin-top: .1rem;
+  margin-top: 0.1rem;
 }
 
 .sidebar .icon {
@@ -168,7 +168,6 @@ header .image-text .profession {
   margin-top: 40px;
 }
 
-
 .sidebar li a {
   list-style: none;
   background-color: transparent;
@@ -176,7 +175,7 @@ header .image-text .profession {
   align-items: center;
   height: 2.5rem;
   width: 100%;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   text-decoration: none;
   box-shadow: none;
   transition: var(--tran-03);
@@ -188,11 +187,11 @@ header .image-text .profession {
 
 .li-hover {
   background-color: var(--color-standard);
-  height: 2.5rem!important;
+  height: 2.5rem !important;
   width: 100%;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   transition: var(--tran-03);
-  color: #fff!important;
+  color: #fff !important;
 }
 
 .sidebar li a:hover .icon,
@@ -218,14 +217,14 @@ header .image-text .profession {
   transition: var(--tran-05);
 }
 
-.sidebar.close~.home {
+.sidebar.close ~ .home {
   left: 90px;
   height: 90vh;
   width: calc(100% - 78px);
 }
 
 .nav-text {
-  color: var(--text-color)!important;
+  color: var(--text-color) !important;
 }
 
 .nav-desktop {
@@ -233,7 +232,10 @@ header .image-text .profession {
 }
 
 .nav-mobile {
-  display: none;
+  display: none !important;
+  background: rgba(255, 255, 255, 0.59);
+  backdrop-filter: blur(11.1px);
+  -webkit-backdrop-filter: blur(11.1px);
 }
 
 .box-login {
@@ -255,8 +257,7 @@ header .image-text .profession {
 
 .title-signup {
   font-family: var(--font-dela);
-  font-size: 2.5r
-  em;
+  font-size: 2.5r em;
 }
 
 .subtitle-singin {
@@ -319,6 +320,21 @@ header .image-text .profession {
 .show-pass:focus {
   box-shadow: var(--box-shadow-focus) !important;
   border: 1px #ff4cb4 solid !important;
+}
+
+.form-select {
+  transition: 0.4s !important;
+}
+
+.form-select:hover {
+  box-shadow: var(--box-shadow-hover) !important;
+  border: 1px #ff4cb4 solid !important;
+}
+
+.form-select:focus {
+  box-shadow: var(--box-shadow-focus) !important;
+  border: 1px #ff4cb4 solid !important;
+  padding-left: 1rem;
 }
 
 .form-control {
@@ -472,8 +488,70 @@ header .image-text .profession {
 }
 
 .ft-nav {
-  font-family: var(--font-dela);
-  color: var(--color-standard)!important;
+  font-weight: 600 !important;
+  color: var(--color-standard) !important;
+}
+
+.icon-xs {
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.text-xs {
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.p-xs {
+  padding-top: 1.2rem;
+  padding-bottom: 1rem;
+}
+
+.box-add-card {
+  padding-left: 20rem !important;
+  padding-right: 20rem !important;
+}
+
+.card-credit {
+  width: 23rem;
+  height: 13.57013rem !important;
+  flex-shrink: 0;
+  padding: 1.3rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(90deg, #ff6c01 -1.08%, #f72585 55.31%);
+  border: 0 !important;
+  color: #fff !important;
+}
+
+.bg-flag {
+  width: 3.37419rem;
+  height: 2.34725rem;
+  flex-shrink: 0;
+  border-radius: 0.25rem;
+  background: rgba(217, 217, 217, 0.37);
+  backdrop-filter: blur(25px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bg-name {
+  border-radius: 0.25rem;
+  background: rgba(217, 217, 217, 0.37);
+  backdrop-filter: blur(25px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.b-card {
+  margin-top: auto;
+}
+
+.fw-number-card {
+  font-size: 1.15rem;
+  font-weight: 500;
 }
 
 @media (max-width: 576px) {
@@ -544,14 +622,30 @@ header .image-text .profession {
   }
 
   .nav-mobile {
-    display: block;
+    display: block !important;
+    background: rgba(255, 255, 255, 0.59);
+    backdrop-filter: blur(11.1px);
+    -webkit-backdrop-filter: blur(11.1px);
   }
 
   .home {
-    left: 0!important;
+    left: 0 !important;
     height: 100vh;
-    width: 100%!important;
+    width: 100% !important;
     background-color: var(--body-color);
     transition: var(--tran-05);
+  }
+
+  .box-add-card {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .m-xs {
+    margin-bottom: 5rem;
+  }
+
+  .m-xs-create {
+    margin-bottom: 6rem;
   }
 }

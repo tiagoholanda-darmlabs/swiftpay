@@ -56,6 +56,8 @@ const AddressPage = () => {
       .then((res) => res.json())
       .then((data) => {
         switch (data.uf) {
+          default:
+          break
           case "AC":
             setNewState("Acre");
             break;

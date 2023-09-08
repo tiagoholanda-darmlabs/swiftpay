@@ -15,6 +15,8 @@ import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
+import axios from "axios";
+
 const LoginPage = () => {
   const [newCpf, setNewCpf] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -25,9 +27,35 @@ const LoginPage = () => {
   };
 
   const handleOpenSingup = () => {
-    var pathUrl = "/signup"
-    window.location = pathUrl
-  }
+    var pathUrl = "/signup";
+    window.location = pathUrl;
+  };
+
+  const api = axios.create({
+    baseURL: "http://localhost:8080/client/v1/"
+  })
+
+  const handleLoginClient = (e) => {
+    e.preventDefault()
+    const data = {
+      cpf: newCpf,
+      password: newPassword
+    }
+
+    // const response = await fetch("http://localhost:8080/client/v1/login", {
+    //   method: 'POST',
+    //   headers: {'Content-Type': 'application/json'},
+    //   body: JSON.stringify(data)
+    // })
+
+    api
+      .post("login", data)
+      .then((e) => {
+        console.log("Deu Certo! ", e)
+      })
+
+    
+  };
 
   return (
     <Container className="box-login">
@@ -40,7 +68,7 @@ const LoginPage = () => {
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
-          <Form>
+          <Form onSubmit={(e) => handleLoginClient(e)}>
             <FormGroup className="inp-login">
               <Label for="CPF">CPF</Label>
               <Input
@@ -63,6 +91,7 @@ const LoginPage = () => {
                   placeholder="Senha"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
+                  autoComplete="false"
                   required
                 />
                 <Button
@@ -90,10 +119,18 @@ const LoginPage = () => {
                 <span className="forgot">Esqueceu a senha?</span>
               </div>
               <div className="d-flex justify-content-center">
-                <Button className="bt-signin">Entrar</Button>
+                <Button type="submit" className="bt-signin">
+                  Entrar
+                </Button>
               </div>
               <div className="new-account">
-                Você tem conta?<span className="new-acc-color ms-1" onClick={() => handleOpenSingup()}>Cadastrar</span>
+                Você tem conta?
+                <span
+                  className="new-acc-color ms-1"
+                  onClick={() => handleOpenSingup()}
+                >
+                  Cadastrar
+                </span>
               </div>
             </Col>
           </Form>

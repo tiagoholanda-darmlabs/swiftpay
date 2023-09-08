@@ -4,7 +4,7 @@ import {
     NavItem,
     NavLink,
 } from "reactstrap"
-import logo from "../../../assets/img/logo-noname.svg"
+import logo from "../../assets/img/logo-noname.svg"
 
 const Navbar = (pros) => {
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import logo from "../../../assets/img/logo-noname.svg";
+import logo from "../../assets/img/logo-noname.svg"
 
 const Sidebar = () => {
   const [toggle, setToggle] = useState(true)
@@ -30,64 +30,64 @@ const Sidebar = () => {
 
         <div className="menu-bar">
           <div className="menu">
-            <li className={url === "http://localhost:3000/#home" ? "nav-text li-hover" : "nav-text"}>
-              <a href="#home">
+            <li className={url === "http://localhost:3000/" ? "nav-text li-hover" : "nav-text"}>
+              <a href="/">
                 {
-                  url === "http://localhost:3000/#home" ? (
+                  url === "http://localhost:3000/" ? (
                     <i className="bx bxs-home-smile icon text-white"></i>
                   ) : (
                     <i className="bx bx-home-smile icon"></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/#home" ? "text text-white" : "text"}>Início</span>
+                <span className={url === "http://localhost:3000/" ? "text text-white" : "text"}>Início</span>
               </a>
             </li>
-            <li className={url === "http://localhost:3000/#wallet" ? "nav-text li-hover" : "nav-text"}>
-              <a href="#wallet">
+            <li className={url === "http://localhost:3000/wallet" ? "nav-text li-hover" : "nav-text"}>
+              <a href="/wallet">
                 {
-                  url === "http://localhost:3000/#wallet" ? (
+                  url === "http://localhost:3000/wallet" ? (
                     <i class='bx bxs-wallet icon text-white' ></i>
                     ) : (
                       <i class='bx bx-wallet icon' ></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/#wallet" ? "text text-white" : "text"}>Carteira</span>
+                <span className={url === "http://localhost:3000/wallet" ? "text text-white" : "text"}>Carteira</span>
               </a>
             </li>
-            <li className={url === "http://localhost:3000/#card" ? "nav-text li-hover" : "nav-text"}>
-              <a href="#card">
+            <li className={url === "http://localhost:3000/credit" ? "nav-text li-hover" : "nav-text"}>
+              <a href="/credit">
                 {
-                  url === "http://localhost:3000/#card" ? (
+                  url === "http://localhost:3000/credit" ? (
                     <i class='bx bxs-credit-card-alt icon text-white' ></i>
                   ) : (
                     <i class='bx bx-credit-card-alt icon' ></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/#card" ? "text text-white" : "text"}>Cartão</span>
+                <span className={url === "http://localhost:3000/credit" ? "text text-white" : "text"}>Cartão</span>
               </a>
             </li>
-            <li className={url === "http://localhost:3000/#not" ? "nav-text li-hover" : "nav-text"}>
-              <a href="#not">
+            <li className={url === "http://localhost:3000/bell" ? "nav-text li-hover" : "nav-text"}>
+              <a href="/bell">
                 {
-                  url === "http://localhost:3000/#not" ? (
+                  url === "http://localhost:3000/bell" ? (
                     <i class='bx bxs-bell icon text-white' ></i>
                   ) : (
                     <i class='bx bx-bell icon' ></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/#not" ? "text text-white" : "text"}>Notificação</span>
+                <span className={url === "http://localhost:3000/bell" ? "text text-white" : "text"}>Notificação</span>
               </a>
             </li>
-              <li className={url === "http://localhost:3000/#acc" ? "nav-text li-hover" : "nav-text"}>
-              <a href="#acc">
+              <li className={url === "http://localhost:3000/account" ? "nav-text li-hover" : "nav-text"}>
+              <a href="/account">
                 {
-                  url === "http://localhost:3000/#acc" ? (
+                  url === "http://localhost:3000/account" ? (
                     <i class='bx bxs-user icon text-white' ></i>
                     ) : (
                       <i class='bx bx-user icon' ></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/#acc" ? "text text-white" : "text"}>Conta</span>
+                <span className={url === "http://localhost:3000/account" ? "text text-white" : "text"}>Conta</span>
               </a>
             </li>
           </div>

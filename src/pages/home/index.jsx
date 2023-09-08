@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Navbar from "./componets/navbar";
-import Sidebar from "./componets/sidebar";
-import SidebarMobile from "./componets/sidebar.mobile";
+import Navbar from "../components/navbar";
+import Sidebar from "../components/sidebar";
+import SidebarMobile from "../components/sidebar.mobile";
 import { Container } from "reactstrap";
 
 const HomePage = () => {
