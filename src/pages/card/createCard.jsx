@@ -62,7 +62,9 @@ const CreateCardPage = () => {
                     <FormGroup>
                       <Label for="cardType">Tipo do cartão</Label>
                       <Input id="CardType" name="select" type="select">
-                        <option disabled defaultChecked>Selecione </option>
+                        <option disabled defaultChecked>
+                          Selecione{" "}
+                        </option>
                         <option>Crédito</option>
                         <option>Débito</option>
                         <option>Poupança</option>
@@ -124,7 +126,7 @@ const CreateCardPage = () => {
                     </FormGroup>
                   </Col>
                 </Row>
-                <div className="d-flex justify-content-center">
+                <div className="d-flex justify-content-center mb-5">
                   <Button type="submit" className="bt-signin m-xs-create">
                     Adicione
                   </Button>

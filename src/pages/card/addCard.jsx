@@ -111,7 +111,7 @@ const AddCardPage = () => {
                     </FormGroup>
                   </Col>
                 </Row>
-                <div className="d-flex justify-content-center">
+                <div className="d-flex justify-content-center pb-3">
                   <Button type="submit" className="bt-signin m-xs">
                     Adicione
                   </Button>

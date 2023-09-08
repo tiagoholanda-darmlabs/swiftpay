@@ -554,6 +554,93 @@ header .image-text .profession {
   font-weight: 500;
 }
 
+.cardcreate {
+  width: 27.5rem !important;
+  height: 22rem !important;
+  flex-shrink: 0;
+  padding: 1rem;
+}
+
+.title-card-credit {
+  font-size: 0.875rem;
+}
+
+.subtitle-card-credit {
+  font-size: 0.7rem;
+}
+
+.p-card-credit {
+  padding-top: 2rem;
+}
+
+.banner {
+  position: relative;
+  text-align: center;
+  display: flex;
+}
+
+.banner-img {
+  background: rgba(230, 230, 230, 0.4) !important;
+  backdrop-filter: blur(7.5px) !important;
+  border-radius: 3.625rem;
+  border: 1px solid #fff;
+}
+
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(
+    to right,
+    #b20dff,
+    #e80c1e 24.16%,
+    #ff0096 48.87%,
+    #de0ce8 75.26%,
+    #b20dff 87.4%
+  );
+  background-size: 200% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+.fw-banner {
+  font-family: var(--font-dela);
+  font-size: 6rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+
+  
+}
+
+.sfw-banner {
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 1.4rem;
+  text-align: center;
+
+  
+}
+
+.logo-banner {
+  width: 15rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+
 @media (max-width: 576px) {
   .box-login {
     padding-left: 2rem !important;
@@ -647,5 +734,42 @@ header .image-text .profession {
 
   .m-xs-create {
     margin-bottom: 6rem;
+  }
+
+  .title-card-credit {
+    font-size: 0.875rem;
+  }
+
+  .subtitle-card-credit {
+    font-size: 0.7rem;
+  }
+
+  .cardcreate {
+    width: auto !important;
+    height: 22rem !important;
+    flex-shrink: 0;
+    padding: 1rem;
+  }
+
+  .p-footer {
+    padding-bottom: 8rem;
+  }
+
+  .read-more {
+    border-radius: 1rem;
+    background: rgba(217, 217, 217, 0.37) !important;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    backdrop-filter: blur(25px);
+    color: #222 !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    border-radius: 25rem !important;
+    border: 0 !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+  }
+
+  .banner {
+    display: none !important;
   }
 }
