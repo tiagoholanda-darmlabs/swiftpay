@@ -4,7 +4,6 @@ import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import loan from "../../assets/img/Banknote-amico.svg";
-import account from "../../assets/img/Investment data-cuate.svg";
 import CardCredit from "../card/components/cardcredit";
 
 import {
