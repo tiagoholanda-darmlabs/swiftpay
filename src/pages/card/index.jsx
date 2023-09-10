@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
+import Banner from "../components/banner";
 
 import {
   Container,
@@ -18,9 +19,6 @@ import CardCredit from "./components/cardcredit";
 import createCard from "../../assets/img/Credit card-rafiki.svg";
 import addCard from "../../assets/img/Credit card-amico.svg";
 
-import banner from "../../assets/img/banner.svg";
-import logo from "../../assets/img/logo-noname.svg";
-
 const CardCreditPage = () => {
   const [titleNav] = useState("Cartão");
   const [typeCard] = useState("Débito");
@@ -33,60 +31,65 @@ const CardCreditPage = () => {
     setIsShowMore(!isShowMore);
   };
 
+  const handleUrlAddCard = () => {
+    var pathUrl = "http://localhost:3000/addcard";
+    window.location = pathUrl;
+  };
+
+  const handleUrlCreateCard = () => {
+    var pathUrl = "http://localhost:3000/createcard";
+    window.location = pathUrl;
+  };
   return (
     <>
       <Sidebar />
       <section className="home">
         <Navbar titleNav={titleNav} />
-        <div className="banner align-items-center justify-content-center">
-          <div className="blur-banner">
-            <img src={banner} alt="banner" className="banner-img" />
-          </div>
-          <div className="centered d-flex align-items-center">
-            <div>
-              <img src={logo} alt="logo" className="logo-banner" />
-            </div>
-            <div>
-              <span className="fw-banner">SwiftPay</span>
-              <br />
-              <span className="sfw-banner">Banco digital</span>
-            </div>
-          </div>
-        </div>
+        <Banner />
         <Container>
           <div>
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
               <span>Criar cartão</span>
             </div>
-            <div className="mb-2">
-              <CardCredit
-                typeCard={typeCard}
-                name={name}
-                date={date}
-                numberCard={numberCard}
-              />
-            </div>
-            {isShowMore && (
-              <>
-                <div className="mb-2">
-                  <CardCredit
-                    typeCard={typeCard}
-                    name={name}
-                    date={date}
-                    numberCard={numberCard}
-                  />
-                </div>
-                <div className="mb-2">
-                  <CardCredit
-                    typeCard={typeCard}
-                    name={name}
-                    date={date}
-                    numberCard={numberCard}
-                  />
-                </div>
-              </>
-            )}
+            <Row>
+              <Col className="mb-2" lg="4" xs="12">
+                <CardCredit
+                  typeCard={typeCard}
+                  name={name}
+                  date={date}
+                  numberCard={numberCard}
+                />
+              </Col>
+              {isShowMore && (
+                <>
+                  <Col className="mb-2" lg="4" xs="12">
+                    <CardCredit
+                      typeCard={typeCard}
+                      name={name}
+                      date={date}
+                      numberCard={numberCard}
+                    />
+                  </Col>
+                  <Col className="mb-2" lg="4" xs="12">
+                    <CardCredit
+                      typeCard={typeCard}
+                      name={name}
+                      date={date}
+                      numberCard={numberCard}
+                    />
+                  </Col>
+                  <Col className="mb-2" lg="4" xs="12">
+                    <CardCredit
+                      typeCard={typeCard}
+                      name={name}
+                      date={date}
+                      numberCard={numberCard}
+                    />
+                  </Col>
+                </>
+              )}
+            </Row>
           </div>
           <div className="d-flex justify-content-center">
             <Button onClick={toggleReadMoreLess} className="read-more">
@@ -98,12 +101,12 @@ const CardCreditPage = () => {
             </Button>
           </div>
           <Row className="p-footer">
-            <Col ls="4">
+            <Col lg="4">
               <div className="my-4 d-flex align-items-center gap-2">
                 <i className="bx bx-money"></i>
                 <span>Criar cartão</span>
               </div>
-              <Card className="cardcreate p-card-credit">
+              <Card className="cardcreate p-card-credit" onClick={() => handleUrlCreateCard()}>
                 <div className="d-flex align-items-center justify-content-center">
                   <img
                     alt="createCard"
@@ -131,12 +134,12 @@ const CardCreditPage = () => {
                 </CardBody>
               </Card>
             </Col>
-            <Col ls="6">
+            <Col lg="4">
               <div className="my-4 d-flex align-items-center gap-2">
                 <i className="bx bx-money"></i>
                 <span>Adicionar cartão</span>
               </div>
-              <Card className="cardcreate py-5">
+              <Card className="cardcreate py-5" onClick={() => handleUrlAddCard()}>
                 <div className="d-flex align-items-center justify-content-center">
                   <img
                     alt="addcard"

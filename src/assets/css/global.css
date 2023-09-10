@@ -293,6 +293,30 @@ header .image-text .profession {
   transform: scale(0.96) !important;
 }
 
+.bt-account {
+  border-radius: 1.5625rem !important;
+  background: var(--color-standard) !important;
+  border: 0 !important;
+  width: 10rem;
+  height: 2.875rem !important;
+  flex-shrink: 0 !important;
+}
+
+.bt-account:hover,
+.bt-account:focus {
+  background-color: var(--color-standard) !important;
+}
+
+.bt-account:focus-visible {
+  box-shadow: #222222 0 0 0 2px, rgba(255, 255, 255, 0.8) 0 0 0 4px;
+  transition: box-shadow all 0.5s !important;
+}
+
+.bt-account:active {
+  transition: all 0.1s;
+  transform: scale(0.96) !important;
+}
+
 .forgot {
   color: var(--color-standard);
   font-size: 1rem;
@@ -555,10 +579,33 @@ header .image-text .profession {
 }
 
 .cardcreate {
-  width: 27.5rem !important;
+  width: 23rem;
   height: 22rem !important;
   flex-shrink: 0;
   padding: 1rem;
+  border: var(--color-standard) 1px solid !important;
+  cursor: pointer;
+  transition: 1s all;
+}
+
+.cardcreate:hover {
+  background-color: #fcefef;
+}
+
+.cardloan {
+  width: auto;
+  height: 22rem !important;
+  flex-shrink: 0;
+  border: var(--color-standard) 1px solid !important;
+  cursor: pointer;
+  transition: 1s all;
+  padding: 0.1rem;
+}
+
+.roudend {
+  background-color: #04e762 !important;
+  color: #b20dff !important;
+  border-radius: 2rem !important;
 }
 
 .title-card-credit {
@@ -574,12 +621,15 @@ header .image-text .profession {
 }
 
 .banner {
+  padding: 2rem;
   position: relative;
   text-align: center;
   display: flex;
+  overflow: hidden !important;
 }
 
 .banner-img {
+  width: 100%;
   background: rgba(230, 230, 230, 0.4) !important;
   backdrop-filter: blur(7.5px) !important;
   border-radius: 3.625rem;
@@ -613,8 +663,6 @@ header .image-text .profession {
   font-style: normal;
   font-weight: 400;
   line-height: normal;
-
-  
 }
 
 .sfw-banner {
@@ -624,8 +672,6 @@ header .image-text .profession {
   line-height: normal;
   letter-spacing: 1.4rem;
   text-align: center;
-
-  
 }
 
 .logo-banner {
@@ -634,12 +680,103 @@ header .image-text .profession {
   flex-shrink: 0;
 }
 
+.approved {
+  border-radius: 3.0625rem;
+  background: rgba(35, 206, 107, 0.46);
+  color: #0b540d;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  display: flex !important;
+  width: 6.5rem;
+  justify-content: center !important;
+}
+
+.analysis {
+  border-radius: 3.0625rem;
+  background: rgba(255, 245, 0, 0.41);
+  color: #665308;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  display: flex !important;
+  width: 6.5rem;
+  justify-content: center !important;
+}
+
+.disapproved {
+  border-radius: 3.0625rem;
+  background: rgba(255, 0, 21, 0.42);
+  color: #621810;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  display: flex !important;
+  width: 6.5rem;
+  justify-content: center !important;
+}
+
 @keyframes shine {
   to {
     background-position: 200% center;
   }
 }
+.bd-pink {
+  border: var(--color-standard) 1px solid !important;
+}
 
+.read-more {
+  border-radius: 1rem;
+  background: rgba(217, 217, 217, 0.37) !important;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  backdrop-filter: blur(25px);
+  color: #222 !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  border-radius: 25rem !important;
+  border: 0 !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+}
+
+.action-table {
+  background-color: var(--color-standard);
+  color: #fff;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 20rem;
+  cursor: pointer;
+  transition: all .4s;
+}
+
+.action-table:hover {
+  transform: translateY(.1rem)!important;
+}
+
+.card-card-credit {
+  border: 1px var(--color-standard) solid!important;
+}
+
+.card-create {
+  height: 19.8rem!important;
+  border: solid 1px var(--color-standard)!important;
+}
+
+.see-more {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  cursor: pointer;
+  transition: all .4s;
+}
+
+.see-more:hover {
+  transform: translatex(.1rem);
+  opacity: 70%;
+}
 
 @media (max-width: 576px) {
   .box-login {
@@ -771,5 +908,16 @@ header .image-text .profession {
 
   .banner {
     display: none !important;
+  }
+
+  .card-credit {
+    width: auto;
+    height: 13.57013rem !important;
+    flex-shrink: 0;
+    padding: 1.3rem;
+    border-radius: 0.625rem;
+    background: linear-gradient(90deg, #ff6c01 -1.08%, #f72585 55.31%);
+    border: 0 !important;
+    color: #fff !important;
   }
 }

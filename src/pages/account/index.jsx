@@ -2,18 +2,412 @@ import React, { useState } from "react";
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
+import { mask } from "remask";
+import account from "../../assets/img/Investment data-cuate.svg";
 
-import { Container } from "reactstrap";
+import {
+  Container,
+  Card,
+  Form,
+  Label,
+  Input,
+  FormGroup,
+  Button,
+  Col,
+  CardBody,
+  Row,
+  InputGroup,
+  CardTitle,
+  CardSubtitle,
+  Table,
+} from "reactstrap";
 
 const AccountPage = () => {
-  const [titleNav] = useState("Conta")
+  const [titleNav] = useState("Conta");
+  const [newNameComplete, setNewNameComplete] = useState("");
+  const [newCpf, setNewCpf] = useState("");
+  const [newPhone, setNewPhone] = useState("");
+  const [newCep, setNewCep] = useState("");
+  const [newState, setNewState] = useState("");
+  const [newCity, setNewCity] = useState("");
+  const [newAddress, setNewAddress] = useState("");
+  const [newNumber, setNewNumber] = useState("");
+  const [newDistrict, setNewDistrict] = useState("");
+
+  const searchCEP = () => {
+    const cep = newCep?.replace(/\D/g, "");
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then((res) => res.json())
+      .then((data) => {
+        switch (data.uf) {
+          default:
+            break;
+          case "AC":
+            setNewState("Acre");
+            break;
+          case "AL":
+            setNewState("Alagoas");
+            break;
+          case "AP":
+            setNewState("Amapá");
+            break;
+          case "AM":
+            setNewState("Amazonas");
+            break;
+          case "BA":
+            setNewState("Bahia");
+            break;
+          case "CE":
+            setNewState("Ceará");
+            break;
+          case "DF":
+            setNewState("Distrito Federal");
+            break;
+          case "ES":
+            setNewState("Espírito Santo");
+            break;
+          case "GO":
+            setNewState("Goiás");
+            break;
+          case "MA":
+            setNewState("Maranhão");
+            break;
+          case "MT":
+            setNewState("Mato Grosso");
+            break;
+          case "MS":
+            setNewState("Mato Grosso do Sul");
+            break;
+          case "MG":
+            setNewState("Minas Gerais");
+            break;
+          case "PA":
+            setNewState("Pará");
+            break;
+          case "PB":
+            setNewState("Paraíba");
+            break;
+          case "PR":
+            setNewState("Paraná");
+            break;
+          case "PE":
+            setNewState("Pernambuco");
+            break;
+          case "PI":
+            setNewState("Piauí");
+            break;
+          case "RJ":
+            setNewState("Rio de Janeiro");
+            break;
+          case "RN":
+            setNewState("Rio Grande do Norte");
+            break;
+          case "RS":
+            setNewState("Rio Grande do Sul");
+            break;
+          case "RO":
+            setNewState("Rondônia");
+            break;
+          case "RR":
+            setNewState("Roraima");
+            break;
+          case "SC":
+            setNewState("Santa Catarina");
+            break;
+          case "SP":
+            setNewState("São Paulo");
+            break;
+          case "SE":
+            setNewState("Sergipe");
+            break;
+          case "TO":
+            setNewState("Tocantins");
+            break;
+        }
+        setNewCity(data.localidade);
+        setNewAddress(data.logradouro);
+        setNewDistrict(data.bairro);
+      });
+  };
+
   return (
     <>
       <Sidebar />
       <section className="home">
         <Navbar titleNav={titleNav} />
         <Container>
-          <h1>Account</h1>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-user-circle"></i>
+            <span>Dados pessoais</span>
+          </div>
+          <Card className="bd-pink">
+            <CardBody>
+              <Form>
+                <Row>
+                  <Col lg="6">
+                    <FormGroup className="inp-login">
+                      <Label for="nameComplete">Nome Completo</Label>
+                      <Input
+                        id="nameComplete"
+                        type="text"
+                        placeholder="Nome Completo"
+                        value={newNameComplete}
+                        onChange={(e) => {
+                          setNewNameComplete(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="3">
+                    <FormGroup>
+                      <Label for="CPF">CPF</Label>
+                      <Input
+                        id="CPF"
+                        type="text"
+                        placeholder="000.000.000-00"
+                        value={newCpf}
+                        onChange={(e) => {
+                          setNewCpf(mask(e.target.value, ["999.999.999-99"]));
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="3">
+                    <FormGroup>
+                      <Label for="phone">Telefone</Label>
+                      <Input
+                        id="phone"
+                        type="text"
+                        placeholder="(00) 00000-0000"
+                        value={newPhone}
+                        onChange={(e) => {
+                          setNewPhone(
+                            mask(e.target.value, ["(99) 99999-9999"])
+                          );
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col>
+                    <div className="d-flex justify-content-end">
+                      <Button type="submit" className="bt-account">
+                        <div className="d-flex justify-content-center align-items-center bt-step">
+                          Salvar
+                        </div>
+                      </Button>
+                    </div>
+                  </Col>
+                </Row>
+              </Form>
+            </CardBody>
+          </Card>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i class="bx bx-map"></i>
+            <span>Endereço</span>
+          </div>
+          <Card className="bd-pink">
+            <CardBody>
+              <Form>
+                <Row>
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="CEP">CEP</Label>
+                      <InputGroup>
+                        <Input
+                          id="CEP"
+                          type="text"
+                          placeholder="CEP"
+                          value={newCep}
+                          onChange={(e) =>
+                            setNewCep(mask(e.target.value, ["99999-999"]))
+                          }
+                          required
+                        />
+                        <Button className="bt-cep" onClick={() => searchCEP()}>
+                          <div className="d-flex align-items-center justify-content-center">
+                            <i className="bx bx-search"></i>
+                          </div>
+                        </Button>
+                      </InputGroup>
+                    </FormGroup>
+                  </Col>
+
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="state">Estado</Label>
+                      <Input
+                        id="state"
+                        type="text"
+                        placeholder="Estado"
+                        value={newState}
+                        onChange={(e) => {
+                          setNewState(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="city">Cidade</Label>
+                      <Input
+                        id="city"
+                        type="text"
+                        placeholder="Cidade"
+                        value={newCity}
+                        onChange={(e) => {
+                          setNewCity(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                </Row>
+                <Row>
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="Address">Endereço</Label>
+                      <Input
+                        id="Address"
+                        type="text"
+                        placeholder="Rua/avendida/..."
+                        value={newAddress}
+                        onChange={(e) => {
+                          setNewAddress(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="number">Número</Label>
+                      <Input
+                        id="number"
+                        type="number"
+                        placeholder="0000"
+                        value={newNumber}
+                        onChange={(e) => {
+                          setNewNumber(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="4">
+                    <FormGroup>
+                      <Label for="district">Bairro</Label>
+                      <Input
+                        id="district"
+                        type="text"
+                        placeholder="Bairro"
+                        value={newDistrict}
+                        onChange={(e) => {
+                          setNewDistrict(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col className="d-grid">
+                    <div className="d-flex justify-content-end">
+                      <Button type="submit" className="bt-account">
+                        <div className="d-flex justify-content-center align-items-center bt-step">
+                          Salvar
+                        </div>
+                      </Button>
+                    </div>
+                  </Col>
+                </Row>
+              </Form>
+            </CardBody>
+          </Card>
+          <div className="p-footer">
+            <Row>
+              <Col lg="4" xs="12">
+                <div className="my-4 d-flex align-items-center gap-2">
+                  <i className="bx bx-user-plus"></i>
+                  <span>Criar conta</span>
+                </div>
+                <Card className="cardcreate py-5">
+                  <div className="d-flex align-items-center justify-content-center">
+                    <img
+                      alt="addcard"
+                      src={account}
+                      style={{ width: "13rem" }}
+                    />
+                  </div>
+                  <CardBody className="mt-3">
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <CardTitle tag="h5" className="title-card-credit">
+                          Empréstimo disponível
+                        </CardTitle>
+                        <CardSubtitle
+                          className="subtitle-card-credit mb-2 text-muted"
+                          tag="h6"
+                        >
+                          Fazer empréstimo
+                        </CardSubtitle>
+                      </div>
+                      <Button className="bg-transparent border-0">
+                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                      </Button>
+                    </div>
+                  </CardBody>
+                </Card>
+              </Col>
+              <Col lg="8" xs="12">
+                <div className="my-4 d-flex align-items-center gap-2">
+                  <i className="bx bxs-bank"></i>
+                  <span>Contas</span>
+                </div>
+                <Card className="cardloan">
+                  <Table borderless hover>
+                    <thead>
+                      <tr>
+                        <th>Status</th>
+                        <th>Valor</th>
+                        <th className="text-end">Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div className="approved">Aprovado</div>
+                        </td>
+                        <td>R$ 10000,00</td>
+                        <td className="d-flex justify-content-end">
+                          <span className="action-table">Entrar</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div className="analysis">Análise</div>
+                        </td>
+                        <td>R$ 50000,00</td>
+                        <td className="d-flex justify-content-end">
+                          <span className="action-table">Entrar</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div className="disapproved">Reprovado</div>
+                        </td>
+                        <td>R$ 5000,00</td>
+                        <td className="d-flex justify-content-end">
+                          <span className="action-table">Entrar</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </Table>
+                </Card>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </section>
       <SidebarMobile />
