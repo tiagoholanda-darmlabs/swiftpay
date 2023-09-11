@@ -31,11 +31,16 @@ const PersonaldataPage = () => {
     const data = {
       nameComplete: newNameComplete,
       cpf: newCpf,
-      phone: newPhone
+      phone: {
+        number: newPhone.replace(/[0-9-()]{4}[ ]/, ""),
+        ddd: newPhone.replace(/([\s]?(\d{5})[-\s]?(\d{4}))/, "")
+      }
     }
     dispatch(ChangeStepPData(data))
     navigate(pathUrl)
     e.preventDefault()
+    console.log(data)
+    //[^a-zA-Z0-9]
   };
 
   const handleBackStep = () => {

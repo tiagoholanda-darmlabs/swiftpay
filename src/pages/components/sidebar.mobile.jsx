@@ -7,8 +7,8 @@ const SidebarMobile = () => {
     <Nav className="nav-mobile fixed-bottom d-xs-none border border-top px-4 p-xs">
       <div className="d-flex  justify-content-between">
         <div className="d-grid text-center cp-time">
-          <a href="/">
-            {url === "http://10.14.11.165:3000/" ? (
+          <a href="/home">
+            {url === "http://10.14.11.165:3000/home" ? (
               <i className="bx bxs-home-smile icon-xs text-dark"></i>
             ) : (
               <i className="bx bx-home-smile icon-xs text-dark"></i>

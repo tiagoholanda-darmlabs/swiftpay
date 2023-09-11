@@ -30,16 +30,16 @@ const Sidebar = () => {
 
         <div className="menu-bar">
           <div className="menu">
-            <li className={url === "http://localhost:3000/" ? "nav-text li-hover" : "nav-text"}>
+            <li className={url === "http://localhost:3000/home" ? "nav-text li-hover" : "nav-text"}>
               <a href="/">
                 {
-                  url === "http://localhost:3000/" ? (
+                  url === "http://localhost:3000/home" ? (
                     <i className="bx bxs-home-smile icon text-white"></i>
                   ) : (
                     <i className="bx bx-home-smile icon"></i>
                   )
                 }
-                <span className={url === "http://localhost:3000/" ? "text text-white" : "text"}>Início</span>
+                <span className={url === "http://localhost:3000/home" ? "text text-white" : "text"}>Início</span>
               </a>
             </li>
             <li className={url === "http://localhost:3000/wallet" ? "nav-text li-hover" : "nav-text"}>

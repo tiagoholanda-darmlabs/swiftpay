@@ -24,12 +24,12 @@ const AppRoutes = () => {
             <Routes>
                 <Route
                     exact
-                    path='/'
+                    path='/home'
                     element={<HomePage />}
                 />
                 <Route
                     exact
-                    path='/login'
+                    path='/'
                     element={<LoginPage/>}
                 />
                 <Route

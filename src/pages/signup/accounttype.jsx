@@ -32,8 +32,8 @@ const AccounttypePage = () => {
 
   const handleSubmit = (e) => {
     var pathUrl = "/vfcode";
-    const savings = { accountSavings: checkSavings };
-    const chain = { accountChain: checkChain };
+    const savings = { typeAccount: "savings" };
+    const chain = { typeAccount: "chain" };
     if ((!checkSavings === true) & (!checkChain === true)) {
       toast.warn("Escolhe o tipo de conta!", {
         position: "top-right",

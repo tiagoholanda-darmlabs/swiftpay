@@ -15,16 +15,22 @@ import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ChangeStepSinup } from "../../redux/actions/signup.actions";
 import { ChangeStepPData } from "../../redux/actions/pData.actions";
 import { ChangeStepAddress } from "../../redux/actions/address.actions";
 import { ChangeStepAccount } from "../../redux/actions/acconutType.actions";
 import { ToastContainer, toast } from "react-toastify";
+import axios from "axios"
 
 const VerificationcodePage = () => {
   const [newCode, setNewCode] = useState("");
   const [seconds, setSeconds] = useState(60);
+
+  const stepOne = useSelector((session) => session.StepSignupReducer)
+  const stepTwo =  useSelector((session) => session.StepPDataReducer)
+  const stepThree = useSelector((session) => session.StepAddressReducer)
+  const stepFour = useSelector((session) => session.StepAccountTypeReducer)
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -48,15 +54,51 @@ const VerificationcodePage = () => {
     window.location = pathUrl;
   };
 
-  const handleSubmit = (e) => {
+  const api = axios.create({
+    baseURL: "http://localhost:8080/client/v1/"
+  })
+
+
+  const handleSubmit = async(e) => {
+    const body = {
+      cpf: stepTwo.cpf,
+      nameComplete: stepTwo.nameComplete,
+      email: stepOne.email,
+      password: stepOne.password,
+      typeAccount: stepFour.typeAccount,
+      phone: {
+        number: stepTwo.phone.number,
+        ddd: stepTwo.phone.ddd
+      },
+      address: {
+        road: stepThree.road,
+        number: Number(stepThree.number),
+        cep: stepThree.cep,
+        district: stepThree.district,
+        city: stepThree.city,
+        state: stepThree.state
+      }
+    }
     var pathUrl = "/";
-    const data = {};
+    const reset = {}
     if (code_secret === newCode) {
-      dispatch(ChangeStepSinup(data));
-      dispatch(ChangeStepPData(data));
-      dispatch(ChangeStepAddress(data));
-      dispatch(ChangeStepAccount(data));
-      navigate(pathUrl);
+      // dispatch(ChangeStepSinup(reset));
+      // dispatch(ChangeStepPData(reset));
+      // dispatch(ChangeStepAddress(reset));
+      // dispatch(ChangeStepAccount(reset));
+      /* api
+      .post("create", body)
+      .then((e) => {
+        console.log("Deu Certo! ", e)
+      }) */
+        fetch("http://localhost:8080/client/v1/create", {
+             method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(body)
+        }).then((e) => {
+          console.log("Deu Certo! ", e)
+        })
+      //navigate(pathUrl);
     } else {
       toast.warn("Código incorreto, verifique!", {
         position: "top-right",

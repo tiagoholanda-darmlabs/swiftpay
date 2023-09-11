@@ -60,7 +60,7 @@ const SignupPage = () => {
   };
 
   const handleOpenLogin = () => {
-    var pathUrl = "/login";
+    var pathUrl = "/";
     window.location = pathUrl;
   };
 

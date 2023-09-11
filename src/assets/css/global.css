@@ -546,6 +546,8 @@ header .image-text .profession {
   background: linear-gradient(90deg, #ff6c01 -1.08%, #f72585 55.31%);
   border: 0 !important;
   color: #fff !important;
+  animation: 1s open forwards;
+
 }
 
 .bg-flag {
