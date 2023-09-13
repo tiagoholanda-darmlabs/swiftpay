@@ -15,24 +15,35 @@ import {
   CardTitle,
   CardSubtitle,
   Button,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  Label,
+  Input,
+  FormGroup,
+  Form,
 } from "reactstrap";
 
-const HomePage = () => {
+const HomePage = (args) => {
   const [titleNav] = useState("Início");
   const [typeCard] = useState("Débito");
   const [name] = useState("Tiago Bezerra Holanda");
   const [date] = useState("09/2004");
   const [numberCard] = useState("1234 1234 1234 1223");
+  const [modal, setmodal] = useState(false);
+  const [rangeValue, setRangeValue] = useState(500);
 
   const handleUrlLoan = () => {
-    var pathUrl = "http://localhost:3000/createcard";
-    window.location = pathUrl;
+    setmodal(!modal);
   };
 
   const handleUrlCredit = () => {
     var pathUrl = "http://localhost:3000/credit";
     window.location = pathUrl;
   };
+
+  console.log(rangeValue);
 
   return (
     <>
@@ -41,6 +52,46 @@ const HomePage = () => {
         <Navbar titleNav={titleNav} />
         <Banner />
         <Container>
+          <Modal
+            centered
+            isOpen={modal}
+            toggle={() => handleUrlLoan()}
+            {...args}
+            className="border-0"
+          >
+            <ModalHeader
+              toggle={() => handleUrlLoan()}
+              className="border-0 pb-4"
+            >
+              Valor do empréstimo
+            </ModalHeader>
+            <ModalBody className="px-4">
+              <Form>
+                <FormGroup>
+                  <Label for="rangeLoan">
+                    Selecione o valor do seu empréstimo
+                  </Label>
+                  <Input
+                    id="rangeLoan"
+                    min="1"
+                    max="1000"
+                    value={rangeValue}
+                    onChange={(e) => setRangeValue(e.target.value)}
+                    name="range"
+                    type="range"
+                  />
+                </FormGroup>
+              </Form>
+              <div>
+                <span className="bg-range">Valor R$ {rangeValue},00</span>
+              </div>
+            </ModalBody>
+            <ModalFooter className="border-0">
+              <Button className="bt-account" onClick={() => handleUrlLoan()}>
+                Solicitar
+              </Button>
+            </ModalFooter>
+          </Modal>
           <Row>
             <Col className="mb-2" lg="auto" xs="12">
               <div className="my-4 d-flex align-items-center gap-2">
@@ -48,9 +99,12 @@ const HomePage = () => {
                 <span>Cartão</span>
               </div>
               <Card className="card-card-credit pt-4 pb-5 px-2">
-                <span className="see-more pb-1" onClick={() => handleUrlCredit()}>
-                Ver mais
-                <i className='bx bx-right-arrow-alt' ></i>
+                <span
+                  className="see-more pb-1"
+                  onClick={() => handleUrlCredit()}
+                >
+                  Ver mais
+                  <i className="bx bx-right-arrow-alt"></i>
                 </span>
                 <CardCredit
                   typeCard={typeCard}
@@ -65,7 +119,10 @@ const HomePage = () => {
                 <i className="bx bx-money"></i>
                 <span>Empréstimo</span>
               </div>
-              <Card className="card-create py-5" onClick={() => handleUrlLoan()}>
+              <Card
+                className="card-create py-5"
+                onClick={() => handleUrlLoan()}
+              >
                 <div className="d-flex align-items-center justify-content-center">
                   <img alt="addcard" src={loan} style={{ width: "12rem" }} />
                 </div>

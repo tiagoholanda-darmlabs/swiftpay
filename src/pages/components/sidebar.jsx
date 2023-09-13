@@ -12,7 +12,7 @@ const Sidebar = () => {
   }
   return (
     <>
-      <nav className={toggle === false ? "sidebar nav-desktop border border-end" : "sidebar nav-desktop close border border-end"}>
+      <nav className={toggle === true ? "sidebar nav-desktop border border-end" : "sidebar nav-desktop close border border-end"}>
         <header>
           <div className="image-text">
             <span className="image">

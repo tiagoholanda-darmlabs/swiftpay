@@ -13,6 +13,7 @@ import {
 import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
+import { ToastContainer, toast } from "react-toastify";
 
 import { useDispatch } from "react-redux";
 import { ChangeStepPData } from "../../redux/actions/pData.actions";
@@ -23,24 +24,45 @@ const PersonaldataPage = () => {
   const [newCpf, setNewCpf] = useState("");
   const [newPhone, setNewPhone] = useState("");
 
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleNextStep = (e) => {
-    var pathUrl = "/address";
-    const data = {
-      nameComplete: newNameComplete,
-      cpf: newCpf,
-      phone: {
-        number: newPhone.replace(/[0-9-()]{4}[ ]/, ""),
-        ddd: newPhone.replace(/([\s]?(\d{5})[-\s]?(\d{4}))/, "")
+    if (newCpf.length === 14) {
+      if (newPhone.length === 15) {
+        var pathUrl = "/address";
+        const data = {
+          nameComplete: newNameComplete,
+          cpf: newCpf,
+          phone: {
+            number: newPhone.replace(/[0-9-()]{4}[ ]/, ""),
+            ddd: newPhone.replace(/([\s]?(\d{5})[-\s]?(\d{4}))/, ""),
+          },
+        };
+        dispatch(ChangeStepPData(data));
+        navigate(pathUrl);
+        console.log(data);
+      } else {
+        toast.warn("Telefone inválido, verifique!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       }
+    } else {
+      toast.warn("CPF inválido, verifique!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
     }
-    dispatch(ChangeStepPData(data))
-    navigate(pathUrl)
-    e.preventDefault()
-    console.log(data)
-    //[^a-zA-Z0-9]
+    e.preventDefault();
   };
 
   const handleBackStep = () => {
@@ -122,6 +144,7 @@ const PersonaldataPage = () => {
           </Form>
         </Col>
       </Row>
+      <ToastContainer />
     </Container>
   );
 };

@@ -55,7 +55,7 @@ const VerificationcodePage = () => {
   };
 
   const api = axios.create({
-    baseURL: "http://localhost:8080/client/v1/"
+    baseURL: "http://localhost:8080/client/v1"
   })
 
 
@@ -65,7 +65,11 @@ const VerificationcodePage = () => {
       nameComplete: stepTwo.nameComplete,
       email: stepOne.email,
       password: stepOne.password,
-      typeAccount: stepFour.typeAccount,
+      account: {
+        typeAccount: stepFour.typeAccount,
+        nameComplete: stepTwo.nameComplete,
+        cpf: stepTwo.cpf,
+      },
       phone: {
         number: stepTwo.phone.number,
         ddd: stepTwo.phone.ddd
@@ -79,26 +83,30 @@ const VerificationcodePage = () => {
         state: stepThree.state
       }
     }
-    var pathUrl = "/";
     const reset = {}
     if (code_secret === newCode) {
-      // dispatch(ChangeStepSinup(reset));
-      // dispatch(ChangeStepPData(reset));
-      // dispatch(ChangeStepAddress(reset));
-      // dispatch(ChangeStepAccount(reset));
-      /* api
-      .post("create", body)
+      api
+      .post("", body)
       .then((e) => {
-        console.log("Deu Certo! ", e)
-      }) */
-        fetch("http://localhost:8080/client/v1/create", {
-             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(body)
-        }).then((e) => {
-          console.log("Deu Certo! ", e)
-        })
-      //navigate(pathUrl);
+        toast.success("Cadastro realizado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
+        dispatch(ChangeStepSinup(reset));
+        dispatch(ChangeStepPData(reset));
+        dispatch(ChangeStepAddress(reset));
+        dispatch(ChangeStepAccount(reset));  
+        setTimeout(() => {
+          navigate("/home");
+        }, 1000);
+      })
+      .catch((error) => {
+        console.log(error)
+      })
     } else {
       toast.warn("Código incorreto, verifique!", {
         position: "top-right",

@@ -3,6 +3,8 @@ import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
+import CardCredit from "./components/cardcredit";
+import ApprovalCard from "./approvalCard";
 
 import {
   Container,
@@ -14,7 +16,6 @@ import {
   CardSubtitle,
   Button,
 } from "reactstrap";
-import CardCredit from "./components/cardcredit";
 
 import createCard from "../../assets/img/Credit card-rafiki.svg";
 import addCard from "../../assets/img/Credit card-amico.svg";
@@ -47,6 +48,11 @@ const CardCreditPage = () => {
         <Navbar titleNav={titleNav} />
         <Banner />
         <Container>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-credit-card"></i>
+            <span>Aprovação de cartão</span>
+          </div>
+          <ApprovalCard />
           <div>
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
@@ -106,7 +112,10 @@ const CardCreditPage = () => {
                 <i className="bx bx-money"></i>
                 <span>Criar cartão</span>
               </div>
-              <Card className="cardcreate p-card-credit" onClick={() => handleUrlCreateCard()}>
+              <Card
+                className="cardcreate p-card-credit"
+                onClick={() => handleUrlCreateCard()}
+              >
                 <div className="d-flex align-items-center justify-content-center">
                   <img
                     alt="createCard"
@@ -139,7 +148,10 @@ const CardCreditPage = () => {
                 <i className="bx bx-money"></i>
                 <span>Adicionar cartão</span>
               </div>
-              <Card className="cardcreate py-5" onClick={() => handleUrlAddCard()}>
+              <Card
+                className="cardcreate py-5"
+                onClick={() => handleUrlAddCard()}
+              >
                 <div className="d-flex align-items-center justify-content-center">
                   <img
                     alt="addcard"

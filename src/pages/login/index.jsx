@@ -16,11 +16,19 @@ import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { ChangeToken } from "../../redux/actions/token.action";
+
+import { ToastContainer, toast } from "react-toastify";
 
 const LoginPage = () => {
   const [newCpf, setNewCpf] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
@@ -32,31 +40,47 @@ const LoginPage = () => {
   };
 
   const api = axios.create({
-    baseURL: "http://localhost:8080/client/v1/"
-  })
+    baseURL: "http://localhost:8080/client/v1/",
+  });
 
   const handleLoginClient = (e) => {
-    e.preventDefault()
+    e.preventDefault();
     const data = {
       cpf: newCpf,
-      password: newPassword
-    }
-
-    // const response = await fetch("http://localhost:8080/client/v1/login", {
-    //   method: 'POST',
-    //   headers: {'Content-Type': 'application/json'},
-    //   body: JSON.stringify(data)
-    // })
+      password: newPassword,
+    };
 
     api
       .post("login", data)
       .then((e) => {
-        console.log("Deu Certo! ", e)
+        console.log(e)
+        if (e.data !== undefined) {
+          const token = { token: e.data };
+          dispatch(ChangeToken(token));
+          toast.success("Login realizado com sucesso!", {
+            position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+          });
+          setTimeout(() => {
+            navigate("/home");
+          }, 1000);
+        }
       })
-
-    
+      .catch((error) => {
+        toast.error(`Erro ao realizar o login, reinicie a página. Se o problema persistir contate-nos`, {
+          position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+        });
+      });
   };
-
   return (
     <Container className="box-login">
       <Row className="d-flex align-items-center justify-content-center max-screen">
@@ -136,6 +160,7 @@ const LoginPage = () => {
           </Form>
         </Col>
       </Row>
+      <ToastContainer />
     </Container>
   );
 };

@@ -4,6 +4,7 @@ import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 import account from "../../assets/img/Investment data-cuate.svg";
+import ApprovalAccount from "./approvalAccount";
 
 import {
   Container,
@@ -136,6 +137,11 @@ const AccountPage = () => {
       <section className="home">
         <Navbar titleNav={titleNav} />
         <Container>
+        <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-money"></i>
+            <span>Aprovação de conta</span>
+          </div>
+          <ApprovalAccount />
           <div className="my-4 d-flex align-items-center gap-2">
             <i className="bx bx-user-circle"></i>
             <span>Dados pessoais</span>
@@ -370,7 +376,7 @@ const AccountPage = () => {
                     <thead>
                       <tr>
                         <th>Status</th>
-                        <th>Valor</th>
+                        <th>Tipo</th>
                         <th className="text-end">Ação</th>
                       </tr>
                     </thead>
@@ -379,7 +385,7 @@ const AccountPage = () => {
                         <td>
                           <div className="approved">Aprovado</div>
                         </td>
-                        <td>R$ 10000,00</td>
+                        <td>Corrente</td>
                         <td className="d-flex justify-content-end">
                           <span className="action-table">Entrar</span>
                         </td>
@@ -388,7 +394,7 @@ const AccountPage = () => {
                         <td>
                           <div className="analysis">Análise</div>
                         </td>
-                        <td>R$ 50000,00</td>
+                        <td>Corrente</td>
                         <td className="d-flex justify-content-end">
                           <span className="action-table">Entrar</span>
                         </td>
@@ -397,7 +403,7 @@ const AccountPage = () => {
                         <td>
                           <div className="disapproved">Reprovado</div>
                         </td>
-                        <td>R$ 5000,00</td>
+                        <td>Corrente</td>
                         <td className="d-flex justify-content-end">
                           <span className="action-table">Entrar</span>
                         </td>

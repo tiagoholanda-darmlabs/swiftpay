@@ -38,16 +38,27 @@ const SignupPage = () => {
   };
 
   const handleNextStep = (e) => {
-    var pathUrl = "/personaldata";
-    const data = {
-      email: newEmail,
-      password: newPassword,
-    };
-    if (newConPassword === newPassword) {
-      dispatch(ChangeStepSinup(data));
-      navigate(pathUrl);
+    if (newPassword.length >= 8 && newConPassword.length >= 8) {
+      var pathUrl = "/personaldata";
+      const data = {
+        email: newEmail,
+        password: newPassword,
+      };
+      if (newConPassword === newPassword) {
+        dispatch(ChangeStepSinup(data));
+        navigate(pathUrl);
+      } else {
+        toast.warn("Verifique os campos de senha!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
+      }
     } else {
-      toast.warn("Verifique os campos de senha!", {
+      toast.warn("Senha mínino 8 dígito, verifique!", {
         position: "top-right",
         theme: "colored",
         draggable: false,

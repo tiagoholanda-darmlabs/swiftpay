@@ -4,7 +4,7 @@ import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import loan from "../../assets/img/Banknote-amico.svg";
-
+import ApprovalLoan from "./approvalLoan";
 
 import {
   Container,
@@ -15,16 +15,26 @@ import {
   Card,
   CardBody,
   Row,
-  Table
+  Table,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  Label,
+  Input,
+  FormGroup,
+  Form,
 } from "reactstrap";
 
-const WalletPage = () => {
+const WalletPage = (args) => {
   const [titleNav] = useState("Carteira");
+  const [modal, setmodal] = useState(false);
+  const [rangeValue, setRangeValue] = useState(500);
 
   const handleUrlLoan = () => {
-    var pathUrl = "http://localhost:3000/createcard";
-    window.location = pathUrl;
+    setmodal(!modal);
   };
+  
   return (
     <>
       <Sidebar />
@@ -32,6 +42,51 @@ const WalletPage = () => {
         <Navbar titleNav={titleNav} />
         <Banner />
         <Container>
+          <Modal
+            centered
+            isOpen={modal}
+            toggle={() => handleUrlLoan()}
+            {...args}
+            className="border-0"
+          >
+            <ModalHeader
+              toggle={() => handleUrlLoan()}
+              className="border-0 pb-4"
+            >
+              Valor do empréstimo
+            </ModalHeader>
+            <ModalBody className="px-4">
+              <Form>
+                <FormGroup>
+                  <Label for="rangeLoan">
+                    Selecione o valor do seu empréstimo
+                  </Label>
+                  <Input
+                    id="rangeLoan"
+                    min="1"
+                    max="1000"
+                    value={rangeValue}
+                    onChange={(e) => setRangeValue(e.target.value)}
+                    name="range"
+                    type="range"
+                  />
+                </FormGroup>
+              </Form>
+              <div>
+                <span className="bg-range">Valor R$ {rangeValue},00</span>
+              </div>
+            </ModalBody>
+            <ModalFooter className="border-0">
+              <Button className="bt-account" onClick={() => handleUrlLoan()}>
+                Solicitar
+              </Button>
+            </ModalFooter>
+          </Modal>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-money"></i>
+            <span>Aprovação de Empréstimo</span>
+          </div>
+          <ApprovalLoan />
           <Row className="p-footer">
             <Col lg="4">
               <div className="my-4 d-flex align-items-center gap-2">
@@ -79,27 +134,21 @@ const WalletPage = () => {
                   <tbody>
                     <tr>
                       <td>
-                        <div className="approved">
-                          Aprovado
-                        </div>
+                        <div className="approved">Aprovado</div>
                       </td>
                       <td>R$ 10000,00</td>
                       <td className="d-flex justify-content-end">12/08/2021</td>
                     </tr>
                     <tr>
                       <td>
-                      <div className="analysis">
-                          Análise
-                        </div>
+                        <div className="analysis">Análise</div>
                       </td>
                       <td>R$ 50000,00</td>
                       <td className="d-flex justify-content-end">12/08/2021</td>
                     </tr>
                     <tr>
                       <td>
-                      <div className="disapproved">
-                          Reprovado
-                        </div>
+                        <div className="disapproved">Reprovado</div>
                       </td>
                       <td>R$ 5000,00</td>
                       <td className="d-flex justify-content-end">12/08/2021</td>
