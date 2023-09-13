@@ -19,11 +19,12 @@ import {
 const AddCardPage = () => {
   const [titleNav] = useState("Cartão");
   const [card, setCard] = useState({
-    number: "",
-    expiry: "",
+    numberCard: "",
+    validityDate: "",
     cvc: "",
-    name: "",
+    nameComplete: "",
     focus: "",
+    issuer: ""
   });
 
   const handleInputChange = (evt) => {
@@ -35,6 +36,12 @@ const AddCardPage = () => {
   const handleInputFocus = (e) => {
     setCard((prev) => ({ ...prev, focus: e.target.name }));
   };
+
+  const handleAddCard = (e) => {
+    console.log(card)
+    e.preventDefault()
+  }
+
   return (
     <>
       <Sidebar />
@@ -48,26 +55,27 @@ const AddCardPage = () => {
           <Row className="d-flex align-items-center">
             <Col lg="6">
               <Cards
-                number={card.number}
-                expiry={card.expiry}
+                number={card.numberCard}
+                expiry={card.validityDate}
                 cvc={card.cvc}
-                name={card.name}
+                name={card.nameComplete}
                 focused={card.focus}
               />
             </Col>
             <Col lg="6">
-              <Form className="mt-5">
+              <Form className="mt-5" onSubmit={(e) => handleAddCard(e)}>
                 <Row>
                   <Col lg="12">
                     <FormGroup className="">
-                      <Label for="number">Número do cartão</Label>
+                      <Label for="numberCard">Número do cartão</Label>
                       <Input
                         type="text"
-                        name="number"
+                        name="numberCard"
                         placeholder="0000 0000 0000 0000"
-                        value={mask(card.number, ["9999 9999 9999 999999"])}
+                        value={mask(card.numberCard, ["9999 9999 9999 999999"])}
                         onChange={handleInputChange}
                         onFocus={handleInputFocus}
+                        required
                       />
                     </FormGroup>
                   </Col>
@@ -76,24 +84,26 @@ const AddCardPage = () => {
                       <Label for="nameComplete">Nome completo</Label>
                       <Input
                         type="text"
-                        name="name"
+                        name="nameComplete"
                         placeholder="Nome Completo"
-                        value={card.name}
+                        value={card.nameComplete}
                         onChange={handleInputChange}
                         onFocus={handleInputFocus}
+                        required
                       />
                     </FormGroup>
                   </Col>
                   <Col lg="6">
                     <FormGroup className="">
-                      <Label for="expiry">Data de validade</Label>
+                      <Label for="validityDate">Data de validade</Label>
                       <Input
                         type="text"
-                        name="expiry"
+                        name="validityDate"
                         placeholder="Mês/Ano"
-                        value={mask(card.expiry, ["99/9999"])}
+                        value={mask(card.validityDate, ["99/9999"])}
                         onChange={handleInputChange}
                         onFocus={handleInputFocus}
+                        required
                       />
                     </FormGroup>
                   </Col>
@@ -107,6 +117,7 @@ const AddCardPage = () => {
                         value={mask(card.cvc, ["9999"])}
                         onChange={handleInputChange}
                         onFocus={handleInputFocus}
+                        required
                       />
                     </FormGroup>
                   </Col>

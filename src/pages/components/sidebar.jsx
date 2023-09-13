@@ -31,7 +31,7 @@ const Sidebar = () => {
         <div className="menu-bar">
           <div className="menu">
             <li className={url === "http://localhost:3000/home" ? "nav-text li-hover" : "nav-text"}>
-              <a href="/">
+              <a href="/home">
                 {
                   url === "http://localhost:3000/home" ? (
                     <i className="bx bxs-home-smile icon text-white"></i>

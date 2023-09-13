@@ -597,7 +597,6 @@ header .image-text .profession {
   width: auto;
   height: 22rem !important;
   flex-shrink: 0;
-  border: var(--color-standard) 1px solid !important;
   cursor: pointer;
   transition: 1s all;
   padding: 0.1rem;
@@ -804,28 +803,47 @@ table {
 
 table caption {
   font-size: 1.5em;
-  margin: .5em 0 .75em;
+  margin: 0.5em 0 0.75em;
 }
 
 table tr {
   background-color: #fff;
   border: 0;
-  padding: .35em;
+  padding: 0.35em;
 }
 
 table th,
 table td {
-  padding: .625em;
+  padding: 1rem;
   text-align: center;
 }
 
 table th {
-  font-size: .85em;
-  letter-spacing: .1em;
+  font-size: 0.90em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
+.bg-appoval {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  border-radius: 20rem!important;
+  border: 0!important;
+}
+
+
 @media (max-width: 576px) {
+  .bg-appoval {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .tb-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   table {
     border: 0;
   }
@@ -833,7 +851,7 @@ table th {
   table caption {
     font-size: 1.3em;
   }
-  
+
   table thead {
     border: none;
     clip: rect(0 0 0 0);
@@ -844,20 +862,20 @@ table th {
     position: absolute;
     width: 1px;
   }
-  
+
   table tr {
     border-bottom: 1px solid #ddd;
     display: block;
-    margin-bottom: .625em;
+    margin-bottom: 0.625em;
   }
-  
+
   table td {
     border-bottom: 1px solid #ddd;
     display: block;
-    font-size: .8em;
+    font-size: 0.9em;
     text-align: right;
   }
-  
+
   table td::before {
     /*
     * aria-label has no advantage, it won't be read inside a table
@@ -868,11 +886,11 @@ table th {
     font-weight: bold;
     text-transform: uppercase;
   }
-  
+
   table td:last-child {
     border-bottom: 0;
   }
-  
+
   .card-scroll {
     overflow: scroll;
   }

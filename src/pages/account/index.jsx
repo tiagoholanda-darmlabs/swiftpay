@@ -21,9 +21,13 @@ import {
   CardTitle,
   CardSubtitle,
   Table,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader
 } from "reactstrap";
 
-const AccountPage = () => {
+const AccountPage = (args) => {
   const [titleNav] = useState("Conta");
   const [newNameComplete, setNewNameComplete] = useState("");
   const [newCpf, setNewCpf] = useState("");
@@ -34,6 +38,12 @@ const AccountPage = () => {
   const [newAddress, setNewAddress] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
+  const [modal, setmodal] = useState(false);
+  const [rangeValue, setRangeValue] = useState(500);
+
+  const handleUrlLoan = () => {
+    setmodal(!modal);
+  };
 
   const searchCEP = () => {
     const cep = newCep?.replace(/\D/g, "");
@@ -137,7 +147,47 @@ const AccountPage = () => {
       <section className="home">
         <Navbar titleNav={titleNav} />
         <Container>
-        <div className="my-4 d-flex align-items-center gap-2">
+          <Modal
+            centered
+            isOpen={modal}
+            toggle={() => handleUrlLoan()}
+            {...args}
+            className="border-0"
+          >
+            <ModalHeader
+              toggle={() => handleUrlLoan()}
+              className="border-0 pb-4"
+            >
+              Valor do empréstimo
+            </ModalHeader>
+            <ModalBody className="px-4">
+              <Form>
+                <FormGroup>
+                  <Label for="rangeLoan">
+                    Selecione o valor do seu empréstimo
+                  </Label>
+                  <Input
+                    id="rangeLoan"
+                    min="1"
+                    max="1000"
+                    value={rangeValue}
+                    onChange={(e) => setRangeValue(e.target.value)}
+                    name="range"
+                    type="range"
+                  />
+                </FormGroup>
+              </Form>
+              <div>
+                <span className="bg-range">Valor R$ {rangeValue},00</span>
+              </div>
+            </ModalBody>
+            <ModalFooter className="border-0">
+              <Button className="bt-account" onClick={() => handleUrlLoan()}>
+                Solicitar
+              </Button>
+            </ModalFooter>
+          </Modal>
+          <div className="my-4 d-flex align-items-center gap-2">
             <i className="bx bx-money"></i>
             <span>Aprovação de conta</span>
           </div>
@@ -366,12 +416,12 @@ const AccountPage = () => {
                   </CardBody>
                 </Card>
               </Col>
-              <Col lg="8" xs="12">
+              <Col lg="4" xs="12">
                 <div className="my-4 d-flex align-items-center gap-2">
                   <i className="bx bxs-bank"></i>
                   <span>Contas</span>
                 </div>
-                <Card className="cardloan">
+                <Card className="cardloan card-scroll">
                   <Table borderless hover>
                     <thead>
                       <tr>
@@ -410,6 +460,32 @@ const AccountPage = () => {
                       </tr>
                     </tbody>
                   </Table>
+                </Card>
+              </Col>
+              <Col lg="4" xs="12">
+                <div className="my-4 d-flex align-items-center gap-2">
+                  <i className="bx bx-user-plus"></i>
+                  <span>Criar agência</span>
+                </div>
+                <Card className="card-agency" onClick={() => handleUrlLoan()}>
+                  <CardBody>
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <CardTitle tag="h5" className="title-card-credit">
+                          Agência
+                        </CardTitle>
+                        <CardSubtitle
+                          className="subtitle-card-credit mb-2 text-muted"
+                          tag="h6"
+                        >
+                          Crie um agência
+                        </CardSubtitle>
+                      </div>
+                      <Button className="bg-transparent border-0">
+                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                      </Button>
+                    </div>
+                  </CardBody>
                 </Card>
               </Col>
             </Row>

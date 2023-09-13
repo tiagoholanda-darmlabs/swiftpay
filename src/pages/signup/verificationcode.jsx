@@ -21,16 +21,16 @@ import { ChangeStepPData } from "../../redux/actions/pData.actions";
 import { ChangeStepAddress } from "../../redux/actions/address.actions";
 import { ChangeStepAccount } from "../../redux/actions/acconutType.actions";
 import { ToastContainer, toast } from "react-toastify";
-import axios from "axios"
+import axios from "axios";
 
 const VerificationcodePage = () => {
   const [newCode, setNewCode] = useState("");
-  const [seconds, setSeconds] = useState(60);
+  const [seconds, setSeconds] = useState(0);
 
-  const stepOne = useSelector((session) => session.StepSignupReducer)
-  const stepTwo =  useSelector((session) => session.StepPDataReducer)
-  const stepThree = useSelector((session) => session.StepAddressReducer)
-  const stepFour = useSelector((session) => session.StepAccountTypeReducer)
+  const stepOne = useSelector((session) => session.StepSignupReducer);
+  const stepTwo = useSelector((session) => session.StepPDataReducer);
+  const stepThree = useSelector((session) => session.StepAddressReducer);
+  const stepFour = useSelector((session) => session.StepAccountTypeReducer);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -55,11 +55,10 @@ const VerificationcodePage = () => {
   };
 
   const api = axios.create({
-    baseURL: "http://localhost:8080/client/v1"
-  })
+    baseURL: "http://localhost:8080/",
+  });
 
-
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     const body = {
       cpf: stepTwo.cpf,
       nameComplete: stepTwo.nameComplete,
@@ -72,7 +71,7 @@ const VerificationcodePage = () => {
       },
       phone: {
         number: stepTwo.phone.number,
-        ddd: stepTwo.phone.ddd
+        ddd: stepTwo.phone.ddd,
       },
       address: {
         road: stepThree.road,
@@ -80,33 +79,33 @@ const VerificationcodePage = () => {
         cep: stepThree.cep,
         district: stepThree.district,
         city: stepThree.city,
-        state: stepThree.state
-      }
-    }
-    const reset = {}
+        state: stepThree.state,
+      },
+    };
+    const reset = {};
     if (code_secret === newCode) {
-      api
-      .post("", body)
-      .then((e) => {
-        toast.success("Cadastro realizado com sucesso!", {
-          position: "top-right",
-          theme: "colored",
-          draggable: false,
-          pauseOnHover: false,
-          hideProgressBar: true,
-          autoClose: 1500,
-        });
-        dispatch(ChangeStepSinup(reset));
-        dispatch(ChangeStepPData(reset));
-        dispatch(ChangeStepAddress(reset));
-        dispatch(ChangeStepAccount(reset));  
-        setTimeout(() => {
-          navigate("/home");
-        }, 1000);
-      })
-      .catch((error) => {
-        console.log(error)
-      })
+      /* api
+        .post("client/v1/", body)
+        .then((e) => {
+          toast.success("Cadastro realizado com sucesso!", {
+            position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+          });
+          dispatch(ChangeStepSinup(reset));
+          dispatch(ChangeStepPData(reset));
+          dispatch(ChangeStepAddress(reset));
+          dispatch(ChangeStepAccount(reset));
+          setTimeout(() => {
+            navigate("/home");
+          }, 1000);
+        })
+        .catch((error) => {
+          console.log(error);
+        }); */
     } else {
       toast.warn("Código incorreto, verifique!", {
         position: "top-right",
@@ -121,7 +120,27 @@ const VerificationcodePage = () => {
   };
 
   const handleResertOTP = () => {
-    setSeconds(60);
+    const arr = "123456789";
+    var arr_n = "";
+    for (let i = 0; i < 6; i++) {
+      arr_n += arr[Math.floor(Math.random() * arr.length)];
+    }
+    var code = Number(arr_n)
+    const data = {
+      name: stepTwo.nameComplete,
+      code: code,
+      to: stepOne.email,
+      subject: "Verificação de email"
+    }
+    api
+      .post("email/v1/", data)
+      .then((e) => {
+        console.log("Deu Certo!")
+      })
+      .catch((error) => {
+        console.log(error)
+      })
+    setSeconds(0);
   };
 
   return (

@@ -40,7 +40,7 @@ const LoginPage = () => {
   };
 
   const api = axios.create({
-    baseURL: "http://localhost:8080/client/v1/",
+    baseURL: "http://localhost:8080/login/v1/",
   });
 
   const handleLoginClient = (e) => {
@@ -51,7 +51,7 @@ const LoginPage = () => {
     };
 
     api
-      .post("login", data)
+      .post("", data)
       .then((e) => {
         console.log(e)
         if (e.data !== undefined) {

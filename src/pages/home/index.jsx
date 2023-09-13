@@ -43,7 +43,6 @@ const HomePage = (args) => {
     window.location = pathUrl;
   };
 
-  console.log(rangeValue);
 
   return (
     <>
