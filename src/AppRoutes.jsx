@@ -17,6 +17,7 @@ import BellPage from './pages/bell';
 import AccountPage from './pages/account';
 import AddCardPage from './pages/card/addCard';
 import CreateCardPage from './pages/card/createCard';
+import App from './pages/card/createCard';
 
 const AppRoutes = () => {
     return ( 
