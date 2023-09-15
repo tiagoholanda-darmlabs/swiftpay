@@ -26,6 +26,7 @@ import axios from "axios";
 const VerificationcodePage = () => {
   const [newCode, setNewCode] = useState("");
   const [seconds, setSeconds] = useState(0);
+  const [id, setId] = useState("");
 
   const stepOne = useSelector((session) => session.StepSignupReducer);
   const stepTwo = useSelector((session) => session.StepPDataReducer);
@@ -46,8 +47,6 @@ const VerificationcodePage = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  const code_secret = "000-111";
 
   const handleBackStep = () => {
     var pathUrl = "/accounttype";
@@ -83,10 +82,30 @@ const VerificationcodePage = () => {
       },
     };
     const reset = {};
-    if (code_secret === newCode) {
-      /* api
+    if (id !== undefined && id !== null) {
+      await api
+        .get(`email/v1/${id}`)
+        .then((res) => {
+          const codeToString = newCode.split("-", 2);
+          if (String(res.data.code) === codeToString[0] + codeToString[1]) {
+            console.log("Deu Certo");
+          } else {
+            toast.warn("Código incorreto, verifique!", {
+              position: "top-right",
+              theme: "colored",
+              draggable: false,
+              pauseOnHover: false,
+              hideProgressBar: true,
+              autoClose: 1500,
+            });
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }api
         .post("client/v1/", body)
-        .then((e) => {
+        .then(() => {
           toast.success("Cadastro realizado com sucesso!", {
             position: "top-right",
             theme: "colored",
@@ -105,41 +124,27 @@ const VerificationcodePage = () => {
         })
         .catch((error) => {
           console.log(error);
-        }); */
-    } else {
-      toast.warn("Código incorreto, verifique!", {
-        position: "top-right",
-        theme: "colored",
-        draggable: false,
-        pauseOnHover: false,
-        hideProgressBar: true,
-        autoClose: 1500,
-      });
-    }
+        });
+
     e.preventDefault();
   };
 
-  const handleResertOTP = () => {
+  const handleResertOTP = async () => {
     const arr = "123456789";
     var arr_n = "";
     for (let i = 0; i < 6; i++) {
       arr_n += arr[Math.floor(Math.random() * arr.length)];
     }
-    var code = Number(arr_n)
+    var code = Number(arr_n);
     const data = {
       name: stepTwo.nameComplete,
       code: code,
       to: stepOne.email,
-      subject: "Verificação de email"
-    }
-    api
-      .post("email/v1/", data)
-      .then((e) => {
-        console.log("Deu Certo!")
-      })
-      .catch((error) => {
-        console.log(error)
-      })
+      subject: "Verificação de email",
+    };
+    const id = await api.post("email/v1/", data);
+    console.log("resposta do post ", id);
+    setId(id.data);
     setSeconds(0);
   };
 

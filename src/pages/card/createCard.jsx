@@ -17,6 +17,7 @@ import {
 } from "reactstrap";
 
 import "react-credit-cards/es/styles-compiled.css";
+import axios from "axios";
 
 export default class CreateCardPage extends React.Component {
   state = {
@@ -61,7 +62,27 @@ export default class CreateCardPage extends React.Component {
       }, {});
 
     this.setState({ formData });
-    console.log(formData);
+
+    const data = {
+      numberCard: this.state.number,
+      cvc: this.state.cvc,
+      nameComplete: this.state.name,
+      typeIssuer: this.state.issuer,
+      validityDate: this.state.expiry
+    }
+
+    const api = axios.create({
+      baseURL: "http://localhost:8080/client/v1"
+    })
+
+    api
+    .post("card/add", data)
+    .then((e) => {
+      console.log("Deu certo", e)
+    })
+    .catch((error) => {
+      console.log(error)
+    })
   };
 
   render() {
@@ -75,7 +96,7 @@ export default class CreateCardPage extends React.Component {
           <Container>
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
-              <span>Adicionar cartão</span>
+              <span>Criar cartão</span>
             </div>
             <Row className="d-flex align-items-center">
               <Col lg="6">

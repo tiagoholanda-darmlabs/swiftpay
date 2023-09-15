@@ -4,6 +4,8 @@ import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
+import axios from "axios";
+import { useSelector } from "react-redux";
 
 import {
   Form,
@@ -18,6 +20,10 @@ import {
 
 import "react-credit-cards/es/styles-compiled.css";
 
+function Token() {
+  const tokendata = useSelector((session) => session.TokenReducer.data);
+  console.log(tokendata);
+}
 export default class AddCardPage extends React.Component {
   state = {
     number: "",
@@ -27,6 +33,7 @@ export default class AddCardPage extends React.Component {
     issuer: "",
     focused: "",
     formData: null,
+    reduxstate: {},
   };
 
   handleCallback = ({ issuer }) => {
@@ -41,7 +48,7 @@ export default class AddCardPage extends React.Component {
 
   handleInputChange = ({ target }) => {
     if (target.name === "number") {
-      target.value = mask(target.value, ["9999 9999 9999 9999"])
+      target.value = mask(target.value, ["9999 9999 9999 9999"]);
     } else if (target.name === "expiry") {
       target.value = mask(target.value, ["99/99"]);
     } else if (target.name === "cvc") {
@@ -61,12 +68,38 @@ export default class AddCardPage extends React.Component {
       }, {});
 
     this.setState({ formData });
-    console.log(formData);
+
+    const data = {
+      numberCard: this.state.number,
+      cvc: this.state.cvc,
+      nameComplete: this.state.name,
+      typeIssuer: this.state.issuer,
+      validityDate: this.state.expiry,
+      isActive: true
+    };
+
+    const api = axios.create({
+      baseURL: "http://localhost:8080/client/v1/",
+    });
+    const token = localStorage.getItem("token")
+    api
+      .post("cards/add", data, {
+        headers: {
+          Authorization: token,
+        }
+      })
+      .then((e) => {
+        console.log("Deu certo", e);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   render() {
-    const titleNav = "Cartão"
+    const titleNav = "Cartão";
     const { name, number, expiry, cvc, focused, issuer } = this.state;
+
     return (
       <>
         <Sidebar />
@@ -89,11 +122,7 @@ export default class AddCardPage extends React.Component {
                 />
               </Col>
               <Col lg="6">
-                <Form
-                  className="mt-5"
-                  ref={(c) => (this.form = c)}
-                  onSubmit={this.handleSubmit}
-                >
+                <Form className="mt-5" onSubmit={this.handleSubmit}>
                   <Row>
                     <Col lg="12">
                       <FormGroup className="">

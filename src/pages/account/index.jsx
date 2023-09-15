@@ -20,12 +20,12 @@ import {
   InputGroup,
   CardTitle,
   CardSubtitle,
-  Table,
   Modal,
   ModalBody,
   ModalFooter,
-  ModalHeader
+  ModalHeader,
 } from "reactstrap";
+import { useNavigate } from "react-router-dom";
 
 const AccountPage = (args) => {
   const [titleNav] = useState("Conta");
@@ -38,11 +38,26 @@ const AccountPage = (args) => {
   const [newAddress, setNewAddress] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
-  const [modal, setmodal] = useState(false);
-  const [rangeValue, setRangeValue] = useState(500);
+  const [modal, setModal] = useState(false);
+  const [modalAccount, setModalAccount] = useState(false);
+  const [agency, setAgency] = useState("");
 
-  const handleUrlLoan = () => {
-    setmodal(!modal);
+  const navigate = useNavigate()
+
+  const handleOpenModalAgency = () => {
+    setModal(true);
+  };
+
+  const handleCloseModalAgency = () => {
+    setModal(false);
+  };
+
+  const handleOpenModalCreate = () => {
+    setModalAccount(true);
+  };
+
+  const handleCloseModalCreate = () => {
+    setModalAccount(false);
   };
 
   const searchCEP = () => {
@@ -141,6 +156,16 @@ const AccountPage = (args) => {
       });
   };
 
+  const handleSubmitAgency = (e) => {
+    console.log(agency);
+    e.preventDefault();
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token")
+    navigate("/")
+  }
+
   return (
     <>
       <Sidebar />
@@ -148,44 +173,71 @@ const AccountPage = (args) => {
         <Navbar titleNav={titleNav} />
         <Container>
           <Modal
+            isOpen={modalAccount}
+            toggle={() => handleCloseModalCreate()}
+            {...args}
+            className="border-0"
+          >
+            <Form onSubmit={(e) => handleSubmitAgency(e)}>
+              <ModalBody
+                toggle={handleCloseModalCreate}
+                className="text-center p-4"
+              >
+                <h5 className="mb-0">Crie uma nova conta</h5>
+                <p>
+                  Libere uma nova conta para você e terá mais vantagem em nosso
+                  banco
+                </p>
+              </ModalBody>
+              <ModalFooter className="p-0 flex-nowrap">
+                <Button className="bt-delete text-success br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end">
+                  Solicitar
+                </Button>{" "}
+                <Button
+                  className="bt-delete text-dark fs-6 br-bt-cancel col-6 py-3 m-0"
+                  onClick={() => handleCloseModalCreate()}
+                >
+                  Cancelar
+                </Button>
+              </ModalFooter>
+            </Form>
+          </Modal>
+          <Modal
             centered
             isOpen={modal}
-            toggle={() => handleUrlLoan()}
+            toggle={() => handleCloseModalAgency()}
             {...args}
             className="border-0"
           >
             <ModalHeader
-              toggle={() => handleUrlLoan()}
+              toggle={() => handleCloseModalAgency()}
               className="border-0 pb-4"
             >
-              Valor do empréstimo
+              Crie agência
             </ModalHeader>
-            <ModalBody className="px-4">
-              <Form>
+            <Form onSubmit={(e) => handleSubmitAgency(e)}>
+              <ModalBody className="px-4">
                 <FormGroup>
-                  <Label for="rangeLoan">
-                    Selecione o valor do seu empréstimo
-                  </Label>
+                  <Label for="rangeLoan">Digite uma nova agência</Label>
                   <Input
-                    id="rangeLoan"
-                    min="1"
-                    max="1000"
-                    value={rangeValue}
-                    onChange={(e) => setRangeValue(e.target.value)}
-                    name="range"
-                    type="range"
+                    type="text"
+                    name="number"
+                    placeholder="00000-0"
+                    value={agency}
+                    onChange={(e) =>
+                      setAgency(mask(e.target.value, ["99999-9"]))
+                    }
+                    autoComplete="off"
+                    required
                   />
                 </FormGroup>
-              </Form>
-              <div>
-                <span className="bg-range">Valor R$ {rangeValue},00</span>
-              </div>
-            </ModalBody>
-            <ModalFooter className="border-0">
-              <Button className="bt-account" onClick={() => handleUrlLoan()}>
-                Solicitar
-              </Button>
-            </ModalFooter>
+              </ModalBody>
+              <ModalFooter className="border-0">
+                <Button type="submit" className="bt-account">
+                  Criar
+                </Button>
+              </ModalFooter>
+            </Form>
           </Modal>
           <div className="my-4 d-flex align-items-center gap-2">
             <i className="bx bx-money"></i>
@@ -388,7 +440,10 @@ const AccountPage = (args) => {
                   <i className="bx bx-user-plus"></i>
                   <span>Criar conta</span>
                 </div>
-                <Card className="cardcreate py-5">
+                <Card
+                  className="cardcreate py-5"
+                  onClick={() => handleOpenModalCreate()}
+                >
                   <div className="d-flex align-items-center justify-content-center">
                     <img
                       alt="addcard"
@@ -400,13 +455,13 @@ const AccountPage = (args) => {
                     <div className="d-flex align-items-center justify-content-between">
                       <div>
                         <CardTitle tag="h5" className="title-card-credit">
-                          Empréstimo disponível
+                          Crie uma nova conta
                         </CardTitle>
                         <CardSubtitle
                           className="subtitle-card-credit mb-2 text-muted"
                           tag="h6"
                         >
-                          Fazer empréstimo
+                          Fazer conta
                         </CardSubtitle>
                       </div>
                       <Button className="bg-transparent border-0">
@@ -422,44 +477,53 @@ const AccountPage = (args) => {
                   <span>Contas</span>
                 </div>
                 <Card className="cardloan card-scroll">
-                  <Table borderless hover>
+                  <table>
                     <thead>
                       <tr>
-                        <th>Status</th>
-                        <th>Tipo</th>
-                        <th className="text-end">Ação</th>
+                        <th>Nome</th>
+                        <th>Número</th>
+                        <th>Ação</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td>
-                          <div className="approved">Aprovado</div>
-                        </td>
-                        <td>Corrente</td>
-                        <td className="d-flex justify-content-end">
-                          <span className="action-table">Entrar</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
+                        <td
+                          data-label="Status"
+                          className="d-flex justify-content-between"
+                        >
                           <div className="analysis">Análise</div>
                         </td>
-                        <td>Corrente</td>
-                        <td className="d-flex justify-content-end">
+                        <td data-label="Tipo">Corrente</td>
+                        <td data-label="Ação" className="tb-mobile">
                           <span className="action-table">Entrar</span>
                         </td>
                       </tr>
                       <tr>
-                        <td>
+                        <td
+                          data-label="Status"
+                          className="d-flex justify-content-between"
+                        >
+                          <div className="approved">Aprovado</div>
+                        </td>
+                        <td data-label="Tipo">Corrente</td>
+                        <td data-label="Ação" className="tb-mobile">
+                          <span className="action-table">Entrar</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          data-label="Status"
+                          className="d-flex justify-content-between"
+                        >
                           <div className="disapproved">Reprovado</div>
                         </td>
-                        <td>Corrente</td>
-                        <td className="d-flex justify-content-end">
+                        <td data-label="Tipo">Corrente</td>
+                        <td data-label="Ação" className="tb-mobile">
                           <span className="action-table">Entrar</span>
                         </td>
                       </tr>
                     </tbody>
-                  </Table>
+                  </table>
                 </Card>
               </Col>
               <Col lg="4" xs="12">
@@ -467,7 +531,10 @@ const AccountPage = (args) => {
                   <i className="bx bx-user-plus"></i>
                   <span>Criar agência</span>
                 </div>
-                <Card className="card-agency" onClick={() => handleUrlLoan()}>
+                <Card
+                  className="card-agency"
+                  onClick={() => handleOpenModalAgency()}
+                >
                   <CardBody>
                     <div className="d-flex align-items-center justify-content-between">
                       <div>
@@ -480,6 +547,75 @@ const AccountPage = (args) => {
                         >
                           Crie um agência
                         </CardSubtitle>
+                      </div>
+                      <Button className="bg-transparent border-0">
+                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                      </Button>
+                    </div>
+                  </CardBody>
+                </Card>
+                <div className="my-4 d-flex align-items-center gap-2">
+                  <i className="bx bx-user-plus"></i>
+                  <span>Cadastrar</span>
+                </div>
+                <Card
+                  className="card-agency mb-4"
+                  onClick={() => handleOpenModalAgency()}
+                >
+                  <CardBody>
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <CardTitle tag="h5" className="title-card-credit">
+                          Funcionário
+                        </CardTitle>
+                        <CardSubtitle
+                          className="subtitle-card-credit mb-2 text-muted"
+                          tag="h6"
+                        >
+                          Cadastre os funcionários
+                        </CardSubtitle>
+                      </div>
+                      <Button className="bg-transparent border-0">
+                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                      </Button>
+                    </div>
+                  </CardBody>
+                </Card>
+                <Card
+                  className="card-agency"
+                  onClick={() => handleOpenModalAgency()}
+                >
+                  <CardBody>
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <CardTitle tag="h5" className="title-card-credit">
+                          Administrador
+                        </CardTitle>
+                        <CardSubtitle
+                          className="subtitle-card-credit mb-2 text-muted"
+                          tag="h6"
+                        >
+                          Cadastre administrador
+                        </CardSubtitle>
+                      </div>
+                      <Button className="bg-transparent border-0">
+                        <i class="bx bx-logout text-dark"></i>
+                      </Button>
+                    </div>
+                  </CardBody>
+                </Card>
+              </Col>
+              <Col lg="12">
+                <Card
+                  className="card-agency my-5"
+                  onClick={() => handleLogout()}
+                >
+                  <CardBody>
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div>
+                        <CardTitle tag="h5" className="title-card-credit">
+                          Sair
+                        </CardTitle>
                       </div>
                       <Button className="bg-transparent border-0">
                         <i class="bx bx-right-arrow-alt text-dark"></i>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "reactstrap";
+import { Card, Button, Row, Col } from "reactstrap";
 
 const ApprovalAccount = () => {
   return (
@@ -7,42 +7,27 @@ const ApprovalAccount = () => {
       <table>
         <thead>
           <tr>
-            <th>Account</th>
-            <th>Due Date</th>
-            <th>Amount</th>
-            <th>Period</th>
+            <th>CPF</th>
+            <th>Agência</th>
+            <th>Tipo</th>
+            <th>Emissão</th>
+            <th>Aprovar</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-label="Account">Visa - 3412</td>
-            <td data-label="Due Date">04/01/2016</td>
-            <td data-label="Amount">$1,190</td>
-            <td data-label="Period">03/01/2016 - 03/31/2016</td>
-          </tr>
-          <tr>
-            <td data-label="Account">
-              Visa - 6076
+            <td data-label="CPF">000.000.000-00</td>
+            <td data-label="Agência">00000-0</td>
+            <td data-label="Tipo">Corrente</td>
+            <td data-label="Emissão">03/01/2016</td>
+            <td data-label="Aprovar">
+              <Row className="d-flex justify-content-center">
+                <Col>
+                  <Button className="bg-appoval me-2 bg-success">Sim</Button>
+                  <Button className="bg-appoval bg-danger">Não</Button>
+                </Col>
+              </Row>
             </td>
-            <td data-label="Due Date">03/01/2016</td>
-            <td data-label="Amount">$2,443</td>
-            <td data-label="Period">02/01/2016 - 02/29/2016</td>
-          </tr>
-          <tr>
-            <td data-label="Account">
-              Corporate AMEX
-            </td>
-            <td data-label="Due Date">03/01/2016</td>
-            <td data-label="Amount">$1,181</td>
-            <td data-label="Period">02/01/2016 - 02/29/2016</td>
-          </tr>
-          <tr>
-            <td data-label="Acount">
-              Visa - 3412
-            </td>
-            <td data-label="Due Date">02/01/2016</td>
-            <td data-label="Amount">$842</td>
-            <td data-label="Period">01/01/2016 - 01/31/2016</td>
           </tr>
         </tbody>
       </table>

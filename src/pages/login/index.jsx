@@ -55,8 +55,8 @@ const LoginPage = () => {
       .then((e) => {
         console.log(e)
         if (e.data !== undefined) {
-          const token = { token: e.data };
-          dispatch(ChangeToken(token));
+          const token = e.data ;
+          localStorage.setItem("token", token)
           toast.success("Login realizado com sucesso!", {
             position: "top-right",
             theme: "colored",
