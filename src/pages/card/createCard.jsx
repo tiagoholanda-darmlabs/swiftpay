@@ -19,6 +19,29 @@ import {
 import "react-credit-cards/es/styles-compiled.css";
 import axios from "axios";
 
+const options = [
+  {
+    label: "Crédito",
+    value: "credit",
+  },
+  {
+    label: "Débito",
+    value: "debit",
+  },
+  {
+    label: "Poupança",
+    value: "savings",
+  },
+  {
+    label: "Credito e Débito",
+    value: "credit and debit",
+  },
+  {
+    label: "Poupança e Débito",
+    value: "savings and debit",
+  },
+];
+
 export default class CreateCardPage extends React.Component {
   state = {
     number: "",
@@ -28,8 +51,10 @@ export default class CreateCardPage extends React.Component {
     issuer: "",
     focused: "",
     formData: null,
-  };
+    typeCard: ""
 
+  };
+  
   handleCallback = ({ issuer }) => {
     this.setState({ issuer });
   };
@@ -62,32 +87,43 @@ export default class CreateCardPage extends React.Component {
       }, {});
 
     this.setState({ formData });
+    console.log(this.state)
 
     const data = {
       numberCard: this.state.number,
-      cvc: this.state.cvc,
+      typeCard: this.state.typeCard,
+      cvc: parseInt(this.state.cvc),
       nameComplete: this.state.name,
       typeIssuer: this.state.issuer,
-      validityDate: this.state.expiry
-    }
+      validityDate: this.state.expiry,
+      isActive: false
+    };
+
+    console.log(data)
 
     const api = axios.create({
-      baseURL: "http://localhost:8080/client/v1"
-    })
+      baseURL: "http://localhost:8080/client/v1",
+    });
 
+    const token = localStorage.getItem("token")
+    console.log(token)
     api
-    .post("card/add", data)
-    .then((e) => {
-      console.log("Deu certo", e)
-    })
-    .catch((error) => {
-      console.log(error)
-    })
+      .post("cards/add", data, {
+        headers: {
+          Authorization: token,
+        }
+      })
+      .then((e) => {
+        console.log("Deu certo", e);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   render() {
     const titleNav = "Cartão";
-    const { name, number, expiry, cvc, focused, issuer } = this.state;
+    const { name, number, expiry, cvc, focused, issuer, typeCard} = this.state;
     return (
       <>
         <Sidebar />
@@ -119,15 +155,13 @@ export default class CreateCardPage extends React.Component {
                     <Col lg="12">
                       <FormGroup>
                         <Label for="cardType">Tipo do cartão</Label>
-                        <Input id="CardType" name="select" type="select">
-                          <option disabled defaultChecked>
+                        <Input id="CardType" value={options.value} onChange={this.handleInputChange} name="typeCard" type="select">
+                          <option disabled>
                             Selecione{" "}
                           </option>
-                          <option>Crédito</option>
-                          <option>Débito</option>
-                          <option>Poupança</option>
-                          <option>Credito e Débito</option>
-                          <option>Poupança e Débito</option>
+                          {options.map((option) => (
+                            <option value={option.value}>{option.label}</option>
+                          ))}
                         </Input>
                       </FormGroup>
                     </Col>
