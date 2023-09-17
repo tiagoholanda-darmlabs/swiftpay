@@ -111,7 +111,7 @@ const WalletPage = (args) => {
                       </CardSubtitle>
                     </div>
                     <Button className="bg-transparent border-0">
-                      <i class="bx bx-right-arrow-alt text-dark"></i>
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
                     </Button>
                   </div>
                 </CardBody>

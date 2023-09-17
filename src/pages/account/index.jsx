@@ -60,6 +60,14 @@ const AccountPage = (args) => {
     setModalAccount(false);
   };
 
+  const handleAddOffial = () => {
+    navigate("/addofficial")
+  }
+
+  const handleAddAdmin = () => {
+    navigate("/addadmin")
+  }
+
   const searchCEP = () => {
     const cep = newCep?.replace(/\D/g, "");
     fetch(`https://viacep.com.br/ws/${cep}/json/`)
@@ -313,7 +321,7 @@ const AccountPage = (args) => {
             </CardBody>
           </Card>
           <div className="my-4 d-flex align-items-center gap-2">
-            <i class="bx bx-map"></i>
+            <i className="bx bx-map"></i>
             <span>Endereço</span>
           </div>
           <Card className="bd-pink">
@@ -465,7 +473,7 @@ const AccountPage = (args) => {
                         </CardSubtitle>
                       </div>
                       <Button className="bg-transparent border-0">
-                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                        <i className="bx bx-right-arrow-alt text-dark"></i>
                       </Button>
                     </div>
                   </CardBody>
@@ -549,7 +557,7 @@ const AccountPage = (args) => {
                         </CardSubtitle>
                       </div>
                       <Button className="bg-transparent border-0">
-                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                        <i className="bx bx-right-arrow-alt text-dark"></i>
                       </Button>
                     </div>
                   </CardBody>
@@ -560,7 +568,7 @@ const AccountPage = (args) => {
                 </div>
                 <Card
                   className="card-agency mb-4"
-                  onClick={() => handleOpenModalAgency()}
+                  onClick={() => handleAddOffial()}
                 >
                   <CardBody>
                     <div className="d-flex align-items-center justify-content-between">
@@ -576,14 +584,14 @@ const AccountPage = (args) => {
                         </CardSubtitle>
                       </div>
                       <Button className="bg-transparent border-0">
-                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                        <i className="bx bx-right-arrow-alt text-dark"></i>
                       </Button>
                     </div>
                   </CardBody>
                 </Card>
                 <Card
-                  className="card-agency"
-                  onClick={() => handleOpenModalAgency()}
+                  className="card-agency cursor-p"
+                  onClick={() => handleAddAdmin()}
                 >
                   <CardBody>
                     <div className="d-flex align-items-center justify-content-between">
@@ -599,7 +607,7 @@ const AccountPage = (args) => {
                         </CardSubtitle>
                       </div>
                       <Button className="bg-transparent border-0">
-                        <i class="bx bx-logout text-dark"></i>
+                        <i className="bx bx-right-arrow-alt text-dark"></i>
                       </Button>
                     </div>
                   </CardBody>
@@ -618,7 +626,7 @@ const AccountPage = (args) => {
                         </CardTitle>
                       </div>
                       <Button className="bg-transparent border-0">
-                        <i class="bx bx-right-arrow-alt text-dark"></i>
+                        <i className="bx bx-right-arrow-alt text-dark"></i>
                       </Button>
                     </div>
                   </CardBody>

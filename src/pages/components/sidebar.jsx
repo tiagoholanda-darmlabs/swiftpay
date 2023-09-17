@@ -46,9 +46,9 @@ const Sidebar = () => {
               <a href="/wallet">
                 {
                   url === "http://localhost:3000/wallet" ? (
-                    <i class='bx bxs-wallet icon text-white' ></i>
+                    <i className='bx bxs-wallet icon text-white' ></i>
                     ) : (
-                      <i class='bx bx-wallet icon' ></i>
+                      <i className='bx bx-wallet icon' ></i>
                   )
                 }
                 <span className={url === "http://localhost:3000/wallet" ? "text text-white" : "text"}>Carteira</span>
@@ -58,9 +58,9 @@ const Sidebar = () => {
               <a href="/credit">
                 {
                   url === "http://localhost:3000/credit" ? (
-                    <i class='bx bxs-credit-card-alt icon text-white' ></i>
+                    <i className='bx bxs-credit-card-alt icon text-white' ></i>
                   ) : (
-                    <i class='bx bx-credit-card-alt icon' ></i>
+                    <i className='bx bx-credit-card-alt icon' ></i>
                   )
                 }
                 <span className={url === "http://localhost:3000/credit" ? "text text-white" : "text"}>Cartão</span>
@@ -70,9 +70,9 @@ const Sidebar = () => {
               <a href="/bell">
                 {
                   url === "http://localhost:3000/bell" ? (
-                    <i class='bx bxs-bell icon text-white' ></i>
+                    <i className='bx bxs-bell icon text-white' ></i>
                   ) : (
-                    <i class='bx bx-bell icon' ></i>
+                    <i className='bx bx-bell icon' ></i>
                   )
                 }
                 <span className={url === "http://localhost:3000/bell" ? "text text-white" : "text"}>Notificação</span>
@@ -82,9 +82,9 @@ const Sidebar = () => {
               <a href="/account">
                 {
                   url === "http://localhost:3000/account" ? (
-                    <i class='bx bxs-user icon text-white' ></i>
+                    <i className='bx bxs-user icon text-white' ></i>
                     ) : (
-                      <i class='bx bx-user icon' ></i>
+                      <i className='bx bx-user icon' ></i>
                   )
                 }
                 <span className={url === "http://localhost:3000/account" ? "text text-white" : "text"}>Conta</span>

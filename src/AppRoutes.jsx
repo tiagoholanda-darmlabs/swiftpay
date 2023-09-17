@@ -15,8 +15,7 @@ import AddCardPage from "./pages/card/addCard";
 import CreateCardPage from "./pages/card/createCard";
 import AddOfficialPage from "./pages/account/addOfficial";
 import AddAdminPage from "./pages/account/addAdmin";
-import Teste from "./pages/card/teste";
-import ProtectedRoutes from "./authRoute";
+/* import ProtectedRoutes from "./authRoute"; */
 
 const AppRoutes = () => {
   return (
@@ -27,7 +26,7 @@ const AppRoutes = () => {
         <Route exact path="/personaldata" element={<PersonaldataPage />} />
         <Route exact path="/address" element={<AddressPage />} />
         <Route exact path="/accounttype" element={<AccounttypePage />} />
-        <Route element={<ProtectedRoutes />}>
+        {/* <Route element={<ProtectedRoutes />}> */}
         <Route exact path="/vfcode" element={<VerificationcodePage />} />
         <Route exact path="/home" element={<HomePage />} />
         <Route exact path="/wallet" element={<WalletPage />} />
@@ -38,8 +37,7 @@ const AppRoutes = () => {
         <Route exact path="/createcard" element={<CreateCardPage />} />
         <Route exact path="/addofficial" element={<AddOfficialPage />} />
         <Route exact path="/addadmin" element={<AddAdminPage />} />
-        </Route>
-        <Route exact path="/teste" element={<Teste />} />
+        {/* </Route> */}
       </Routes>
     </Router>
   );

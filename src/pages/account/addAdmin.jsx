@@ -4,6 +4,7 @@ import SidebarMobile from "../components/sidebar.mobile";
 import Navbar from "../components/navbar";
 import { Container, Row, Col, Form, FormGroup, Label, Input, InputGroup, Button} from "reactstrap";
 import { ToastContainer } from "react-toastify";
+import axios from "axios";
 
 const AddAdminPage = () => {
   const [titleNav] = useState("Cadastro de administrador");
@@ -24,6 +25,31 @@ const AddAdminPage = () => {
     setShowConPass(!showConPass);
   };
 
+  const api = axios.create({
+    baseURL: "http://localhost:8080"
+  })
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const data = {
+      nameComplete: newNameComplete,
+      rg: newRg,
+      cpf: newCpf,
+      agency: newAgency,
+      password: newPassword
+    }
+    
+    api
+    .post("", data)
+    .then((e) => {
+      console.log("Deu certo")
+    })
+    .catch((error) => {
+      console.log(error)
+    })
+
+  }
+
   return (
     <>
       <Sidebar />
@@ -36,7 +62,7 @@ const AddAdminPage = () => {
               <h5 className="subtitle-singin">
                 Por favor insira seus dados acessar sua conta
               </h5>
-              <Form>
+              <Form onSubmit={(e) => handleSubmit(e)}>
                 <FormGroup className="inp-login">
                   <Label for="nameComplete">Nome completo</Label>
                   <Input

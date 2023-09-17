@@ -100,9 +100,9 @@ const CardCreditPage = () => {
           <div className="d-flex justify-content-center">
             <Button onClick={toggleReadMoreLess} className="read-more">
               {isShowMore ? (
-                <i class="bx bx-chevron-up"></i>
+                <i className="bx bx-chevron-up"></i>
               ) : (
-                <i class="bx bx-chevron-down"></i>
+                <i className="bx bx-chevron-down"></i>
               )}
             </Button>
           </div>
@@ -137,7 +137,7 @@ const CardCreditPage = () => {
                       </CardSubtitle>
                     </div>
                     <Button className="bg-transparent border-0">
-                      <i class="bx bx-right-arrow-alt text-dark"></i>
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
                     </Button>
                   </div>
                 </CardBody>
@@ -173,7 +173,7 @@ const CardCreditPage = () => {
                       </CardSubtitle>
                     </div>
                     <Button className="bg-transparent border-0">
-                      <i class="bx bx-right-arrow-alt text-dark"></i>
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
                     </Button>
                   </div>
                 </CardBody>
