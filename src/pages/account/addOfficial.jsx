@@ -17,6 +17,7 @@ import {
   Row,
   InputGroup,
 } from "reactstrap";
+import axios from "axios";
 
 const AddofficialPage = () => {
   const [titleNav] = useState("Cadastro de Funcionário");
@@ -139,6 +140,43 @@ const AddofficialPage = () => {
     setShowConPass(!showConPass);
   };
 
+  const api = axios.create({
+    baseURL: "http://localhost:8080/",
+  });
+
+  const handleSubmit = () => {
+    const data = {
+      cpf: newCpf,
+      rg: newRg,
+      nameComplete: newNameComplete,
+      email: newEmail,
+      password: newPassword,
+      address: {
+        road: newAddress,
+        number: newNumber,
+        cep: newCep,
+        district: newDistrict,
+        city: newCity,
+        state: newState,
+      },
+    };
+
+    const token = localStorage.getItem("token");
+
+    api
+      .post("", data, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        console.log("Deu Certo!");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <>
       <Sidebar />
@@ -149,118 +187,131 @@ const AddofficialPage = () => {
             <Card className="mb-3">
               <CardHeader tag="h6">Cadastrar funcionários</CardHeader>
               <CardBody>
-                <FormGroup className="inp-login">
-                  <Label for="nameComplete">Nome completo</Label>
-                  <Input
-                    id="nameComplete"
-                    type="text"
-                    placeholder="Nome completo"
-                    value={newNameComplete}
-                    onChange={(e) => {
-                      setNewNameComplete(e.target.value);
-                    }}
-                    required
-                  />
-                </FormGroup>
-                <FormGroup className="inp-login">
-                  <Label for="rg">RG</Label>
-                  <Input
-                    id="rg"
-                    type="text"
-                    placeholder="00000000000"
-                    value={newRg}
-                    onChange={(e) => {
-                      setNewRg(e.target.value);
-                    }}
-                    required
-                  />
-                </FormGroup>
-                <FormGroup className="inp-login">
-                  <Label for="cpf">CPF</Label>
-                  <Input
-                    id="cpf"
-                    type="text"
-                    placeholder="000.000.000-00"
-                    value={newCpf}
-                    onChange={(e) => {
-                      setNewCpf(e.target.value);
-                    }}
-                    required
-                  />
-                </FormGroup>
-                <FormGroup className="inp-login">
-                  <Label for="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="text"
-                    placeholder="exemplo@exemplo.com"
-                    value={newEmail}
-                    onChange={(e) => {
-                      setNewEmail(e.target.value);
-                    }}
-                    required
-                  />
-                </FormGroup>
-
-                <FormGroup className="mb-0">
-                  <Label for="password">Senha</Label>
-                  <InputGroup className="inp-login">
-                    <Input
-                      id="password"
-                      type={!showPass ? "password" : "text"}
-                      placeholder="Senha"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      required
-                    />
-                    <Button
-                      className="show-pass"
-                      onClick={() => handleShowAndHide()}
-                    >
-                      <div className="d-flex align-items-center justify-content-center">
-                        {!showPass ? (
-                          <i className="bx bx-show"></i>
-                        ) : (
-                          <i className="bx bx-hide"></i>
-                        )}
-                      </div>
-                    </Button>
-                  </InputGroup>
-                </FormGroup>
-                <FormGroup className="mb-0">
-                  <Label for="ConPassword">Confirme a senha</Label>
-                  <InputGroup className="inp-login">
-                    <Input
-                      id="ConPassword"
-                      type={!showConPass ? "password" : "text"}
-                      placeholder="confirme senha"
-                      value={newConPassword}
-                      onChange={(e) => setNewConPassword(e.target.value)}
-                      required
-                    />
-                    <Button
-                      className="show-pass"
-                      onClick={() => handleShowAndHideCon()}
-                    >
-                      <div className="d-flex align-items-center justify-content-center">
-                        {!showConPass ? (
-                          <i className="bx bx-show"></i>
-                        ) : (
-                          <i className="bx bx-hide"></i>
-                        )}
-                      </div>
-                    </Button>
-                  </InputGroup>
-                </FormGroup>
+                <Row>
+                  <Col lg="12">
+                    <FormGroup>
+                      <Label for="nameComplete">Nome completo</Label>
+                      <Input
+                        id="nameComplete"
+                        type="text"
+                        placeholder="Nome completo"
+                        value={newNameComplete}
+                        onChange={(e) => {
+                          setNewNameComplete(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup>
+                      <Label for="rg">RG</Label>
+                      <Input
+                        id="rg"
+                        type="text"
+                        placeholder="00000000000"
+                        value={newRg}
+                        onChange={(e) => {
+                          setNewRg(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup>
+                      <Label for="cpf">CPF</Label>
+                      <Input
+                        id="cpf"
+                        type="text"
+                        placeholder="000.000.000-00"
+                        value={newCpf}
+                        onChange={(e) => {
+                          setNewCpf(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="12">
+                    <FormGroup>
+                      <Label for="email">Email</Label>
+                      <Input
+                        id="email"
+                        type="text"
+                        placeholder="exemplo@exemplo.com"
+                        value={newEmail}
+                        onChange={(e) => {
+                          setNewEmail(e.target.value);
+                        }}
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup className="mb-0">
+                      <Label for="password">Senha</Label>
+                      <InputGroup>
+                        <Input
+                          id="password"
+                          type={!showPass ? "password" : "text"}
+                          placeholder="Senha"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          required
+                        />
+                        <Button
+                          className="show-pass"
+                          onClick={() => handleShowAndHide()}
+                        >
+                          <div className="d-flex align-items-center justify-content-center">
+                            {!showPass ? (
+                              <i className="bx bx-show"></i>
+                            ) : (
+                              <i className="bx bx-hide"></i>
+                            )}
+                          </div>
+                        </Button>
+                      </InputGroup>
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup className="mb-0">
+                      <Label for="ConPassword">Confirme a senha</Label>
+                      <InputGroup>
+                        <Input
+                          id="ConPassword"
+                          type={!showConPass ? "password" : "text"}
+                          placeholder="confirme senha"
+                          value={newConPassword}
+                          onChange={(e) => setNewConPassword(e.target.value)}
+                          required
+                        />
+                        <Button
+                          className="show-pass"
+                          onClick={() => handleShowAndHideCon()}
+                        >
+                          <div className="d-flex align-items-center justify-content-center">
+                            {!showConPass ? (
+                              <i className="bx bx-show"></i>
+                            ) : (
+                              <i className="bx bx-hide"></i>
+                            )}
+                          </div>
+                        </Button>
+                      </InputGroup>
+                    </FormGroup>
+                  </Col>
+                </Row>
               </CardBody>
             </Card>
             <Card>
               <CardHeader tag="h6">Endereço</CardHeader>
               <CardBody>
                 <Col lg="12">
-                  <FormGroup className="inp-login">
+                  <FormGroup>
                     <Label for="CEP">CEP</Label>
-                    <InputGroup className="inp-login">
+                    <InputGroup>
                       <Input
                         id="CEP"
                         type="text"
@@ -311,7 +362,7 @@ const AddofficialPage = () => {
                     </FormGroup>
                   </Col>
                 </Row>
-                <FormGroup className="inp-login">
+                <FormGroup>
                   <Label for="Address">Endereço</Label>
                   <Input
                     id="Address"

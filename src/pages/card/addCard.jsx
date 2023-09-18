@@ -20,10 +20,6 @@ import {
 
 import "react-credit-cards/es/styles-compiled.css";
 
-function Token() {
-  const tokendata = useSelector((session) => session.TokenReducer.data);
-  console.log(tokendata);
-}
 export default class AddCardPage extends React.Component {
   state = {
     number: "",

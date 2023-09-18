@@ -5,6 +5,12 @@ import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import CardCredit from "./components/cardcredit";
 import ApprovalCard from "./approvalCard";
+import { ToastContainer, toast } from "react-toastify";
+import mastercard from "../../assets/img/mastercard.svg";
+import visa from "../../assets/img/bxl-visa.svg";
+import elo from "../../assets/img/logo_banner_a10b957a03.png";
+import hipercard1 from "../../assets/img/2000px-Hipercard_logo.svg.png";
+import hipercard2 from "../../assets/img/hipercard_payment_method_icon_142755.png";
 
 import {
   Container,
@@ -19,14 +25,16 @@ import {
 
 import createCard from "../../assets/img/Credit card-rafiki.svg";
 import addCard from "../../assets/img/Credit card-amico.svg";
+import axios from "axios";
 
 const CardCreditPage = () => {
   const [titleNav] = useState("Cartão");
-  const [typeCard] = useState("Débito");
+  const [typeCard, setTypeCard] = useState("");
   const [name] = useState("Tiago Bezerra Holanda");
   const [date] = useState("09/2004");
   const [numberCard] = useState("1234 1234 1234 1223");
   const [isShowMore, setIsShowMore] = useState(false);
+  const [stateCards, setStateCards] = useState([]);
 
   const toggleReadMoreLess = () => {
     setIsShowMore(!isShowMore);
@@ -41,6 +49,25 @@ const CardCreditPage = () => {
     var pathUrl = "http://localhost:3000/createcard";
     window.location = pathUrl;
   };
+  const api = axios.create({
+    baseURL: "http://localhost:8080/",
+  });
+
+  const token = localStorage.getItem("token");
+
+  api
+    .get("client/v1/cards/cpf/111.111.111-11", {
+      headers: {
+        Authorization: token,
+      },
+    })
+    .then((e) => {
+      setStateCards(e.data);
+    })
+    .catch((e) => {
+      return;
+    });
+
   return (
     <>
       <Sidebar />
@@ -59,14 +86,41 @@ const CardCreditPage = () => {
               <span>Criar cartão</span>
             </div>
             <Row>
-              <Col className="mb-2" lg="4" xs="12">
-                <CardCredit
-                  typeCard={typeCard}
-                  name={name}
-                  date={date}
-                  numberCard={numberCard}
-                />
-              </Col>
+              {Array.isArray(stateCards) && stateCards !== undefined ? (
+                stateCards.map((data, index) => (
+                  <Col className="mb-2" lg="4" xs="12" key={index}>
+                    <CardCredit
+                      typeCard={
+                        data.typeCard.type === "savings"
+                          ? "Poupança"
+                          : data.typeCard.type === "debit"
+                          ? "Débito"
+                          : data.typeCard.type === "credit"
+                          ? "Crédito"
+                          : data.typeCard.type === "credit and debit"
+                          ? "Crédito e Débito"
+                          : "Poupança e Débito"
+                      }
+                      name={data.nameComplete}
+                      date={data.validatyDate}
+                      numberCard={data.numberCard}
+                      typeIssuer={
+                        data.typeIssuer === "mastercard"
+                          ? mastercard
+                          : data.typeIssuer === "visa"
+                          ? visa
+                          : data.typeIssuer === "hipercard"
+                          ? hipercard1
+                          : elo
+                      }
+                    />
+                  </Col>
+                ))
+              ) : (
+                <Col className="text-center mb-5">
+                  <h4>Nenhum resultado encontrado.</h4>
+                </Col>
+              )}
               {isShowMore && (
                 <>
                   <Col className="mb-2" lg="4" xs="12">
@@ -75,6 +129,7 @@ const CardCreditPage = () => {
                       name={name}
                       date={date}
                       numberCard={numberCard}
+                      typeIssuer={elo}
                     />
                   </Col>
                   <Col className="mb-2" lg="4" xs="12">
@@ -180,6 +235,7 @@ const CardCreditPage = () => {
               </Card>
             </Col>
           </Row>
+          <ToastContainer />
         </Container>
       </section>
       <SidebarMobile />

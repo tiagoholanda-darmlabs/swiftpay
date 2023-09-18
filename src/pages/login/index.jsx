@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { AuthContext } from "../../context/auth";
 import {
   Container,
   Col,
@@ -18,11 +19,11 @@ import { mask } from "remask";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { ChangeToken } from "../../redux/actions/token.action";
 
 import { ToastContainer, toast } from "react-toastify";
 
 const LoginPage = () => {
+  const {authenticated, login} = useContext(AuthContext)
   const [newCpf, setNewCpf] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
@@ -50,36 +51,11 @@ const LoginPage = () => {
       password: newPassword,
     };
 
-    api
-      .post("", data)
-      .then((e) => {
-        console.log(e)
-        if (e.data !== undefined) {
-          const token = e.data ;
-          localStorage.setItem("token", token)
-          toast.success("Login realizado com sucesso!", {
-            position: "top-right",
-            theme: "colored",
-            draggable: false,
-            pauseOnHover: false,
-            hideProgressBar: true,
-            autoClose: 1500,
-          });
-          setTimeout(() => {
-            navigate("/home");
-          }, 1000);
-        }
-      })
-      .catch((error) => {
-        toast.error(`Erro ao realizar o login, reinicie a página. Se o problema persistir contate-nos`, {
-          position: "top-right",
-            theme: "colored",
-            draggable: false,
-            pauseOnHover: false,
-            hideProgressBar: true,
-            autoClose: 1500,
-        });
-      });
+    console.log("submit", data)
+
+    login(newCpf, newPassword)
+
+    
   };
   return (
     <Container className="box-login">
@@ -92,6 +68,7 @@ const LoginPage = () => {
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
+          <p>{String(authenticated)}</p>
           <Form onSubmit={(e) => handleLoginClient(e)}>
             <FormGroup className="inp-login">
               <Label for="CPF">CPF</Label>

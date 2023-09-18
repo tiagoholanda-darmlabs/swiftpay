@@ -19,6 +19,14 @@
   font-family: "Poppins", sans-serif;
 }
 
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -439,7 +447,6 @@ header .image-text .profession {
   height: 5.5625rem !important;
   flex-shrink: 0;
   cursor: pointer;
-  border: var(--color-standard) 1px solid !important;
   font-weight: 500;
   border-radius: 0.625rem !important;
   transition: all 0.4s;
@@ -580,11 +587,10 @@ header .image-text .profession {
 }
 
 .cardcreate {
-  width: 23rem;
+  width: auto;
   height: 22rem !important;
   flex-shrink: 0;
   padding: 1rem;
-  border: var(--color-standard) 1px solid !important;
   cursor: pointer;
   transition: 1s all;
 }
@@ -724,9 +730,6 @@ header .image-text .profession {
     background-position: 200% center;
   }
 }
-.bd-pink {
-  border: var(--color-standard) 1px solid !important;
-}
 
 .read-more {
   border-radius: 1rem;
@@ -756,13 +759,8 @@ header .image-text .profession {
   transform: translateY(0.1rem) !important;
 }
 
-.card-card-credit {
-  border: 1px var(--color-standard) solid !important;
-}
-
 .card-create {
   height: 19.8rem !important;
-  border: solid 1px var(--color-standard) !important;
 }
 
 .see-more {

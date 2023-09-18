@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 import account from "../../assets/img/Investment data-cuate.svg";
 import ApprovalAccount from "./approvalAccount";
+import { AuthContext } from "../../context/auth";
 
 import {
   Container,
@@ -41,6 +42,7 @@ const AccountPage = (args) => {
   const [modal, setModal] = useState(false);
   const [modalAccount, setModalAccount] = useState(false);
   const [agency, setAgency] = useState("");
+  const {logout} = useContext(AuthContext)
 
   const navigate = useNavigate()
 
@@ -171,7 +173,7 @@ const AccountPage = (args) => {
 
   const handleLogout = () => {
     localStorage.removeItem("token")
-    navigate("/")
+    logout()
   }
 
   return (

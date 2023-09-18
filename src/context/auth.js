@@ -1,0 +1,57 @@
+import React, { useState, createContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { toast } from "react-toastify";
+
+export const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const recoveredUser = localStorage.getItem("user");
+
+    if (recoveredUser) {
+      setUser(JSON.parse(recoveredUser));
+    }
+
+    setLoading(false);
+  }, []);
+
+  const api = axios.create({
+    baseURL: "http://localhost:8080/",
+  });
+  const login = async (cpf, password) => {
+    const response = await api.post("login/v1/", { cpf, password });
+
+    console.log("login", response);
+
+    const loggedUser = { cpf };
+    const token = response.data;
+
+    localStorage.setItem("user", JSON.stringify(loggedUser));
+    localStorage.setItem("token", token);
+
+    api.defaults.headers.Authorization = token;
+
+    setUser(loggedUser);
+    navigate("/home");
+  };
+  const logout = () => {
+    console.log("logout");
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    api.defaults.headers.Authorization = null
+    setUser(null);
+    navigate("/");
+  };
+  return (
+    <AuthContext.Provider
+      value={{ authenticated: !!user, user, loading, login, logout }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
