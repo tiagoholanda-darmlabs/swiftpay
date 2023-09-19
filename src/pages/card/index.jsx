@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "../components/navbar";
 import Sidebar from "../components/sidebar";
 import SidebarMobile from "../components/sidebar.mobile";
@@ -26,13 +26,10 @@ import {
 import createCard from "../../assets/img/Credit card-rafiki.svg";
 import addCard from "../../assets/img/Credit card-amico.svg";
 import axios from "axios";
+import jwtDecode from "jwt-decode";
 
 const CardCreditPage = () => {
   const [titleNav] = useState("Cartão");
-  const [typeCard, setTypeCard] = useState("");
-  const [name] = useState("Tiago Bezerra Holanda");
-  const [date] = useState("09/2004");
-  const [numberCard] = useState("1234 1234 1234 1223");
   const [isShowMore, setIsShowMore] = useState(false);
   const [stateCards, setStateCards] = useState([]);
 
@@ -55,18 +52,20 @@ const CardCreditPage = () => {
 
   const token = localStorage.getItem("token");
 
-  api
-    .get("client/v1/cards/cpf/111.111.111-11", {
-      headers: {
-        Authorization: token,
-      },
-    })
-    .then((e) => {
-      setStateCards(e.data);
-    })
-    .catch((e) => {
-      return;
-    });
+  useEffect(() => {
+    api
+      .get(`client/v1/cards/`, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        setStateCards(e.data);
+      })
+      .catch((e) => {
+      console.log(e);
+      });
+  }, []);
 
   return (
     <>
@@ -91,7 +90,9 @@ const CardCreditPage = () => {
                   <Col className="mb-2" lg="4" xs="12" key={index}>
                     <CardCredit
                       typeCard={
-                        data.typeCard.type === "savings"
+                        data.typeCard?.type !== null
+                          ? ""
+                          : data.typeCard.type === "savings"
                           ? "Poupança"
                           : data.typeCard.type === "debit"
                           ? "Débito"
@@ -99,19 +100,32 @@ const CardCreditPage = () => {
                           ? "Crédito"
                           : data.typeCard.type === "credit and debit"
                           ? "Crédito e Débito"
-                          : "Poupança e Débito"
+                          : data.typeCard.type === "savings and debit"
+                          ? "Poupança e Débito"
+                          : " "
                       }
                       name={data.nameComplete}
                       date={data.validatyDate}
                       numberCard={data.numberCard}
                       typeIssuer={
-                        data.typeIssuer === "mastercard"
-                          ? mastercard
-                          : data.typeIssuer === "visa"
-                          ? visa
-                          : data.typeIssuer === "hipercard"
-                          ? hipercard1
-                          : elo
+                        data.typeIssuer === "mastercard" ? (
+                          <img src={mastercard} alt="mastercard" />
+                        ) : data.typeIssuer === "visa" ? (
+                          <img
+                            src={visa}
+                            alt="visa"
+                            className="text-white"
+                            style={{ width: "2rem" }}
+                          />
+                        ) : data.typeIssuer === "hipercard" ? (
+                          <img
+                            src={hipercard2}
+                            alt="elo"
+                            style={{ width: "3.5rem" }}
+                          />
+                        ) : (
+                          <img src={elo} alt="elo" style={{ width: "2rem" }} />
+                        )
                       }
                     />
                   </Col>
@@ -121,38 +135,9 @@ const CardCreditPage = () => {
                   <h4>Nenhum resultado encontrado.</h4>
                 </Col>
               )}
-              {isShowMore && (
-                <>
-                  <Col className="mb-2" lg="4" xs="12">
-                    <CardCredit
-                      typeCard={typeCard}
-                      name={name}
-                      date={date}
-                      numberCard={numberCard}
-                      typeIssuer={elo}
-                    />
-                  </Col>
-                  <Col className="mb-2" lg="4" xs="12">
-                    <CardCredit
-                      typeCard={typeCard}
-                      name={name}
-                      date={date}
-                      numberCard={numberCard}
-                    />
-                  </Col>
-                  <Col className="mb-2" lg="4" xs="12">
-                    <CardCredit
-                      typeCard={typeCard}
-                      name={name}
-                      date={date}
-                      numberCard={numberCard}
-                    />
-                  </Col>
-                </>
-              )}
             </Row>
           </div>
-          <div className="d-flex justify-content-center">
+          {/* <div className="d-flex justify-content-center">
             <Button onClick={toggleReadMoreLess} className="read-more">
               {isShowMore ? (
                 <i className="bx bx-chevron-up"></i>
@@ -160,7 +145,7 @@ const CardCreditPage = () => {
                 <i className="bx bx-chevron-down"></i>
               )}
             </Button>
-          </div>
+          </div> */}
           <Row className="p-footer">
             <Col lg="4">
               <div className="my-4 d-flex align-items-center gap-2">

@@ -1,7 +1,31 @@
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { Card, Button, Row, Col } from "reactstrap";
 
 const ApprovalCard = () => {
+  const [approveCards, setApproveCards] = useState([]);
+  const api = axios.create({
+    baseURL: "http://localhost:8080/",
+  });
+
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    api
+      .get("approve/v1/cards/getAll", { headers: { Authorization: token } })
+      .then((e) => {
+        var arr = [];
+        for (var i = 0; i < e.data.length; i++) {
+          if (e.data[i].isApproved === false) {
+            arr.push(e.data[i])
+          }
+        }
+        setApproveCards(arr);
+      })
+      .catch((err) => console.log(err));
+  }, []);
+
+
   return (
     <Card className="cardloan card-scroll">
       <table>
@@ -14,19 +38,31 @@ const ApprovalCard = () => {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td data-label="Nome">Tiago Bezerra Holanda</td>
-            <td data-label="Número">1234 1234 1234 1234</td>
-            <td data-label="Validade">03/2030</td>
-            <td data-label="Aprovar" className="tb-mobile">
-              <Row className="d-flex justify-content-center">
-                <Col>
-                  <Button className="bg-appoval me-2 bg-success">Sim</Button>
-                  <Button  className="bg-appoval bg-danger">Não</Button>
-                </Col>
-              </Row>
+          {Array.isArray(approveCards) && approveCards !== undefined ? (
+            approveCards.map((data, index) => (
+              <tr key={index}>
+                <td data-label="Nome">{data.card.nameComplete}</td>
+                <td data-label="Número">{data.card.numberCard}</td>
+                <td data-label="Validade">{data.card.validityDate}</td>
+                <td data-label="Aprovar" className="tb-mobile">
+                  <Row className="d-flex justify-content-center">
+                    <Col>
+                      <Button className="bg-appoval me-2 bg-success">
+                        Sim
+                      </Button>
+                      <Button className="bg-appoval bg-danger">Não</Button>
+                    </Col>
+                  </Row>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <td data-label="Vazio">
+              <Col className="text-center mb-5">
+                Nenhum resultado encontrado.
+              </Col>
             </td>
-          </tr>
+          )}
         </tbody>
       </table>
     </Card>

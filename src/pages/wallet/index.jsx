@@ -5,6 +5,7 @@ import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import loan from "../../assets/img/Banknote-amico.svg";
 import ApprovalLoan from "./approvalLoan";
+import RequestLoan from "./requestLoan";
 
 import {
   Container,
@@ -25,6 +26,8 @@ import {
   FormGroup,
   Form,
 } from "reactstrap";
+import axios from "axios";
+import { mask } from "remask";
 
 const WalletPage = (args) => {
   const [titleNav] = useState("Carteira");
@@ -34,7 +37,26 @@ const WalletPage = (args) => {
   const handleUrlLoan = () => {
     setmodal(!modal);
   };
+
+  const api = axios.create({
+    baseURL: "http://localhost:8080/",
+  });
+
+  const token = localStorage.getItem("token");
   
+
+  const handleSubmitBorrowing = (env) => {
+    env.preventDefault();
+    api
+      .post("borrowing/v1/", {"quantity": rangeValue * 100}, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => console.log(e))
+      .catch((err) => console.log("Deu ruim", err));
+  };
+
   return (
     <>
       <Sidebar />
@@ -49,14 +71,14 @@ const WalletPage = (args) => {
             {...args}
             className="border-0"
           >
-            <ModalHeader
-              toggle={() => handleUrlLoan()}
-              className="border-0 pb-4"
-            >
-              Valor do empréstimo
-            </ModalHeader>
-            <ModalBody className="px-4">
-              <Form>
+            <Form onSubmit={(e) => handleSubmitBorrowing(e)}>
+              <ModalHeader
+                toggle={() => handleUrlLoan()}
+                className="border-0 pb-4"
+              >
+                Valor do empréstimo
+              </ModalHeader>
+              <ModalBody className="px-4">
                 <FormGroup>
                   <Label for="rangeLoan">
                     Selecione o valor do seu empréstimo
@@ -69,24 +91,41 @@ const WalletPage = (args) => {
                     onChange={(e) => setRangeValue(e.target.value)}
                     name="range"
                     type="range"
+
                   />
                 </FormGroup>
-              </Form>
-              <div>
-                <span className="bg-range">Valor R$ {rangeValue},00</span>
-              </div>
-            </ModalBody>
-            <ModalFooter className="border-0">
-              <Button className="bt-account" onClick={() => handleUrlLoan()}>
-                Solicitar
-              </Button>
-            </ModalFooter>
+                <div>
+                  <FormGroup>
+                    <Label for="valueRange">Valor</Label>
+                    <Input
+                      id="valueRange"
+                      type="number"
+                      placeholder="Valor"
+                      max={1000}
+                      value={rangeValue}
+                      onChange={(e) => {
+                        setRangeValue(mask(e.target.value, ["9999"]));
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </div>
+              </ModalBody>
+              <ModalFooter className="border-0">
+                <Button className="bt-account">Solicitar</Button>
+              </ModalFooter>
+            </Form>
           </Modal>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-money"></i>
+            <span>Pedidos de Empréstimo</span>
+          </div>
+          <ApprovalLoan />
           <div className="my-4 d-flex align-items-center gap-2">
             <i className="bx bx-money"></i>
             <span>Aprovação de Empréstimo</span>
           </div>
-          <ApprovalLoan />
+          <RequestLoan />
           <Row className="p-footer">
             <Col lg="4">
               <div className="my-4 d-flex align-items-center gap-2">

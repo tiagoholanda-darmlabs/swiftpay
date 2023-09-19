@@ -144,7 +144,8 @@ const AddofficialPage = () => {
     baseURL: "http://localhost:8080/",
   });
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault()
     const data = {
       cpf: newCpf,
       rg: newRg,
@@ -164,7 +165,7 @@ const AddofficialPage = () => {
     const token = localStorage.getItem("token");
 
     api
-      .post("", data, {
+      .post("official/v1", data, {
         headers: {
           Authorization: token,
         },

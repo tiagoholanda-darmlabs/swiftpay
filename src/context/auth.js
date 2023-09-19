@@ -24,14 +24,18 @@ export const AuthProvider = ({ children }) => {
     baseURL: "http://localhost:8080/",
   });
   const login = async (cpf, password) => {
-    const response = await api.post("login/v1/", { cpf, password });
+    const response = await api
+      .post("login/v1/", { cpf, password })
+      .catch((error) => {
+        return;
+      });
 
     console.log("login", response);
 
     const loggedUser = { cpf };
     const token = response.data;
 
-    localStorage.setItem("user", JSON.stringify(loggedUser));
+    localStorage.setItem("user", JSON.stringify(loggedUser), loggedUser.cpf);
     localStorage.setItem("token", token);
 
     api.defaults.headers.Authorization = token;
@@ -43,7 +47,7 @@ export const AuthProvider = ({ children }) => {
     console.log("logout");
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    api.defaults.headers.Authorization = null
+    api.defaults.headers.Authorization = null;
     setUser(null);
     navigate("/");
   };

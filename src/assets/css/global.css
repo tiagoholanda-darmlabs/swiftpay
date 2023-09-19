@@ -788,7 +788,8 @@ header .image-text .profession {
 }
 
 .card-scroll {
-  overflow: visible;
+  overflow: scroll;
+  width: auto;
 }
 
 table {

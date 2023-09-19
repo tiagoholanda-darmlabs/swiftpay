@@ -9,7 +9,7 @@ const CardCredit = (pros) => {
       <div className="d-flex justify-content-between align-items-center">
         {typeCard}
         <div className="bg-flag">
-          <img src={typeIssuer} alt="issuer" />
+        {typeIssuer}
         </div>
       </div>
       <div className="b-card mb-2 fw-number-card">{numberCard}</div>
