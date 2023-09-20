@@ -1,7 +1,6 @@
 import React from "react";
 import Card from "react-credit-cards";
-import Navbar from "../components/navbar";
-import Sidebar from "../components/sidebar";
+import Navbar from "../components/navbarClient";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 
@@ -51,10 +50,9 @@ export default class CreateCardPage extends React.Component {
     issuer: "",
     focused: "",
     formData: null,
-    typeCard: ""
-
+    typeCard: "",
   };
-  
+
   handleCallback = ({ issuer }) => {
     this.setState({ issuer });
   };
@@ -87,7 +85,7 @@ export default class CreateCardPage extends React.Component {
       }, {});
 
     this.setState({ formData });
-    console.log(this.state)
+    console.log(this.state);
 
     const data = {
       numberCard: this.state.number,
@@ -96,22 +94,22 @@ export default class CreateCardPage extends React.Component {
       nameComplete: this.state.name,
       typeIssuer: this.state.issuer,
       validityDate: this.state.expiry,
-      isActive: false
+      isActive: false,
     };
 
-    console.log(data)
+    console.log(data);
 
     const api = axios.create({
       baseURL: "http://localhost:8080/client/v1",
     });
 
-    const token = localStorage.getItem("token")
-    console.log(token)
+    const token = localStorage.getItem("token");
+    console.log(token);
     api
       .post("cards/add", data, {
         headers: {
           Authorization: token,
-        }
+        },
       })
       .then((e) => {
         console.log("Deu certo", e);
@@ -122,121 +120,121 @@ export default class CreateCardPage extends React.Component {
   };
 
   render() {
-    const titleNav = "Cartão";
-    const { name, number, expiry, cvc, focused, issuer, typeCard} = this.state;
+    const { name, number, expiry, cvc, focused, issuer } = this.state;
     return (
       <>
-        <Sidebar />
-        <section className="home">
-          <Navbar titleNav={titleNav} />
-          <Container>
-            <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
-              <span>Criar cartão</span>
-            </div>
-            <Row className="d-flex align-items-center">
-              <Col lg="6">
-                <Card
-                  number={number}
-                  expiry={expiry}
-                  cvc={cvc}
-                  name={name}
-                  focused={focused}
-                  callback={this.handleCallback}
-                />
-              </Col>
-              <Col lg="6">
-                <Form
-                  className="mt-5"
-                  ref={(c) => (this.form = c)}
-                  onSubmit={this.handleSubmit}
-                >
-                  <Row>
-                    <Col lg="12">
-                      <FormGroup>
-                        <Label for="cardType">Tipo do cartão</Label>
-                        <Input id="CardType" value={options.value} onChange={this.handleInputChange} name="typeCard" type="select">
-                          <option disabled>
-                            Selecione{" "}
-                          </option>
-                          {options.map((option) => (
-                            <option value={option.value}>{option.label}</option>
-                          ))}
-                        </Input>
-                      </FormGroup>
-                    </Col>
-                    <Col lg="12">
-                      <FormGroup className="">
-                        <Label for="number">Número do cartão</Label>
-                        <Input
-                          type="text"
-                          name="number"
-                          placeholder="0000 0000 0000 0000"
-                          value={mask(number, ["9999 9999 9999 9999"])}
-                          onChange={this.handleInputChange}
-                          onFocus={this.handleInputFocus}
-                          autoComplete="off"
-                          required
-                        />
-                      </FormGroup>
-                    </Col>
-                    <Col lg="12">
-                      <FormGroup className="">
-                        <Label for="name">Nome completo</Label>
-                        <Input
-                          type="text"
-                          name="name"
-                          placeholder="Nome Completo"
-                          value={name}
-                          onChange={this.handleInputChange}
-                          onFocus={this.handleInputFocus}
-                          autoComplete="off"
-                          required
-                        />
-                      </FormGroup>
-                    </Col>
-                    <Col lg="6">
-                      <FormGroup className="">
-                        <Label for="expiry">Data de validade</Label>
-                        <Input
-                          type="text"
-                          name="expiry"
-                          placeholder="Mês/Ano"
-                          value={mask(expiry, ["99/99"])}
-                          onChange={this.handleInputChange}
-                          onFocus={this.handleInputFocus}
-                          autoComplete="off"
-                          required
-                        />
-                      </FormGroup>
-                    </Col>
-                    <Col lg="6">
-                      <FormGroup className="">
-                        <Label for="cvc">CVC</Label>
-                        <Input
-                          type="number"
-                          name="cvc"
-                          placeholder="000"
-                          value={mask(cvc, ["999"])}
-                          onChange={this.handleInputChange}
-                          onFocus={this.handleInputFocus}
-                          autoComplete="off"
-                          required
-                        />
-                      </FormGroup>
-                      <input type="hidden" name="issuer" value={issuer} />
-                    </Col>
-                  </Row>
-                  <div className="d-flex justify-content-center pb-3">
-                    <Button type="submit" className="bt-signin m-xs">
-                      Adicione
-                    </Button>
-                  </div>
-                </Form>
-              </Col>
-            </Row>
-          </Container>
-        </section>
+        <Navbar />
+        <Container>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-money"></i>
+            <span>Criar cartão</span>
+          </div>
+          <Row className="d-flex align-items-center">
+            <Col lg="6">
+              <Card
+                number={number}
+                expiry={expiry}
+                cvc={cvc}
+                name={name}
+                focused={focused}
+                callback={this.handleCallback}
+              />
+            </Col>
+            <Col lg="6">
+              <Form
+                className="mt-5"
+                ref={(c) => (this.form = c)}
+                onSubmit={this.handleSubmit}
+              >
+                <Row>
+                  <Col lg="12">
+                    <FormGroup>
+                      <Label for="cardType">Tipo do cartão</Label>
+                      <Input
+                        id="CardType"
+                        value={options.value}
+                        onChange={this.handleInputChange}
+                        name="typeCard"
+                        type="select"
+                      >
+                        <option disabled>Selecione </option>
+                        {options.map((option) => (
+                          <option value={option.value}>{option.label}</option>
+                        ))}
+                      </Input>
+                    </FormGroup>
+                  </Col>
+                  <Col lg="12">
+                    <FormGroup className="">
+                      <Label for="number">Número do cartão</Label>
+                      <Input
+                        type="text"
+                        name="number"
+                        placeholder="0000 0000 0000 0000"
+                        value={mask(number, ["9999 9999 9999 9999"])}
+                        onChange={this.handleInputChange}
+                        onFocus={this.handleInputFocus}
+                        autoComplete="off"
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="12">
+                    <FormGroup className="">
+                      <Label for="name">Nome completo</Label>
+                      <Input
+                        type="text"
+                        name="name"
+                        placeholder="Nome Completo"
+                        value={name}
+                        onChange={this.handleInputChange}
+                        onFocus={this.handleInputFocus}
+                        autoComplete="off"
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup className="">
+                      <Label for="expiry">Data de validade</Label>
+                      <Input
+                        type="text"
+                        name="expiry"
+                        placeholder="Mês/Ano"
+                        value={mask(expiry, ["99/99"])}
+                        onChange={this.handleInputChange}
+                        onFocus={this.handleInputFocus}
+                        autoComplete="off"
+                        required
+                      />
+                    </FormGroup>
+                  </Col>
+                  <Col lg="6">
+                    <FormGroup className="">
+                      <Label for="cvc">CVC</Label>
+                      <Input
+                        type="number"
+                        name="cvc"
+                        placeholder="000"
+                        value={mask(cvc, ["999"])}
+                        onChange={this.handleInputChange}
+                        onFocus={this.handleInputFocus}
+                        autoComplete="off"
+                        required
+                      />
+                    </FormGroup>
+                    <input type="hidden" name="issuer" value={issuer} />
+                  </Col>
+                </Row>
+                <div className="d-flex justify-content-center pb-3">
+                  <Button type="submit" className="bt-signin m-xs">
+                    Adicione
+                  </Button>
+                </div>
+              </Form>
+            </Col>
+          </Row>
+        </Container>
         <SidebarMobile />
       </>
     );

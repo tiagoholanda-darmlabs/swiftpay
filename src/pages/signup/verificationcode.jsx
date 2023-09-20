@@ -119,11 +119,18 @@ const VerificationcodePage = () => {
           dispatch(ChangeStepAddress(reset));
           dispatch(ChangeStepAccount(reset));
           setTimeout(() => {
-            navigate("/home");
+            navigate("/");
           }, 1000);
         })
-        .catch((error) => {
-          console.log(error);
+        .catch(() => {
+          toast.error("Ocorreu um erro no cadastro!", {
+            position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+          });
         });
 
     e.preventDefault();

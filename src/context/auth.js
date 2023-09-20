@@ -24,24 +24,39 @@ export const AuthProvider = ({ children }) => {
     baseURL: "http://localhost:8080/",
   });
   const login = async (cpf, password) => {
-    const response = await api
+    await api
       .post("login/v1/", { cpf, password })
-      .catch((error) => {
-        return;
+      .then((e) => {
+        const loggedUser = { cpf };
+        const token = e.data;
+
+        localStorage.setItem("user", JSON.stringify(loggedUser));
+        localStorage.setItem("token", token);
+
+        api.defaults.headers.Authorization = token;
+        toast.success("Login realizado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
+        setUser(loggedUser);
+        setTimeout(() => {
+          navigate("/home");
+        }, 1000);
+      })
+      .catch(() => {
+        toast.error("Login não autorizado!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       });
-
-    console.log("login", response);
-
-    const loggedUser = { cpf };
-    const token = response.data;
-
-    localStorage.setItem("user", JSON.stringify(loggedUser), loggedUser.cpf);
-    localStorage.setItem("token", token);
-
-    api.defaults.headers.Authorization = token;
-
-    setUser(loggedUser);
-    navigate("/home");
   };
   const logout = () => {
     console.log("logout");

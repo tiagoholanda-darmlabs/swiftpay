@@ -16,20 +16,13 @@ import "../../assets/css/global.css";
 import logo from "../../assets/img/logo.svg";
 import { mask } from "remask";
 
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
 const LoginPage = () => {
-  const {authenticated, login} = useContext(AuthContext)
+  const { authenticated, login } = useContext(AuthContext);
   const [newCpf, setNewCpf] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
-
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
@@ -40,23 +33,11 @@ const LoginPage = () => {
     window.location = pathUrl;
   };
 
-  const api = axios.create({
-    baseURL: "http://localhost:8080/login/v1/",
-  });
-
   const handleLoginClient = (e) => {
     e.preventDefault();
-    const data = {
-      cpf: newCpf,
-      password: newPassword,
-    };
-
-    console.log("submit", data)
-
-    login(newCpf, newPassword)
-
-    
+    login(newCpf, newPassword);
   };
+
   return (
     <Container className="box-login">
       <Row className="d-flex align-items-center justify-content-center max-screen">

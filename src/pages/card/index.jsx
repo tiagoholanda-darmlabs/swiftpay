@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/navbar";
-import Sidebar from "../components/sidebar";
+import Navbar from "../components/navbarClient";
 import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import CardCredit from "./components/cardcredit";
 import ApprovalCard from "./approvalCard";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import mastercard from "../../assets/img/mastercard.svg";
 import visa from "../../assets/img/bxl-visa.svg";
 import elo from "../../assets/img/logo_banner_a10b957a03.png";
-import hipercard1 from "../../assets/img/2000px-Hipercard_logo.svg.png";
 import hipercard2 from "../../assets/img/hipercard_payment_method_icon_142755.png";
 
 import {
@@ -29,23 +27,10 @@ import axios from "axios";
 import jwtDecode from "jwt-decode";
 
 const CardCreditPage = () => {
-  const [titleNav] = useState("Cartão");
-  const [isShowMore, setIsShowMore] = useState(false);
+  // const [isShowMore, setIsShowMore] = useState(false);
   const [stateCards, setStateCards] = useState([]);
+  const [iss, setIss] = useState("");
 
-  const toggleReadMoreLess = () => {
-    setIsShowMore(!isShowMore);
-  };
-
-  const handleUrlAddCard = () => {
-    var pathUrl = "http://localhost:3000/addcard";
-    window.location = pathUrl;
-  };
-
-  const handleUrlCreateCard = () => {
-    var pathUrl = "http://localhost:3000/createcard";
-    window.location = pathUrl;
-  };
   const api = axios.create({
     baseURL: "http://localhost:8080/",
   });
@@ -53,6 +38,8 @@ const CardCreditPage = () => {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
+    const issToken = jwtDecode(token);
+    setIss(issToken.iss);
     api
       .get(`client/v1/cards/`, {
         headers: {
@@ -63,81 +50,100 @@ const CardCreditPage = () => {
         setStateCards(e.data);
       })
       .catch((e) => {
-      console.log(e);
+        console.log(e);
       });
-  }, []);
+  }, [api, token]);
+
+  /* const toggleReadMoreLess = () => {
+    setIsShowMore(!isShowMore);
+  }; */
+
+  const handleUrlAddCard = () => {
+    var pathUrl = "http://localhost:3000/addcard";
+    window.location = pathUrl;
+  };
+
+  const handleUrlCreateCard = () => {
+    var pathUrl = "http://localhost:3000/createcard";
+    window.location = pathUrl;
+  };
 
   return (
     <>
-      <Sidebar />
-      <section className="home">
-        <Navbar titleNav={titleNav} />
-        <Banner />
-        <Container>
-          <div className="my-4 d-flex align-items-center gap-2">
-            <i className="bx bx-credit-card"></i>
-            <span>Aprovação de cartão</span>
-          </div>
-          <ApprovalCard />
-          <div>
+      <Navbar />
+      <Banner />
+      <Container>
+        {iss === "ROLE_CLIENT" ? (
+          ""
+        ) : (
+          <>
             <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
-              <span>Criar cartão</span>
+              <i className="bx bx-credit-card"></i>
+              <span>Aprovação de cartão</span>
             </div>
-            <Row>
-              {Array.isArray(stateCards) && stateCards !== undefined ? (
-                stateCards.map((data, index) => (
-                  <Col className="mb-2" lg="4" xs="12" key={index}>
-                    <CardCredit
-                      typeCard={
-                        data.typeCard?.type !== null
-                          ? ""
-                          : data.typeCard.type === "savings"
-                          ? "Poupança"
-                          : data.typeCard.type === "debit"
-                          ? "Débito"
-                          : data.typeCard.type === "credit"
-                          ? "Crédito"
-                          : data.typeCard.type === "credit and debit"
-                          ? "Crédito e Débito"
-                          : data.typeCard.type === "savings and debit"
-                          ? "Poupança e Débito"
-                          : " "
-                      }
-                      name={data.nameComplete}
-                      date={data.validatyDate}
-                      numberCard={data.numberCard}
-                      typeIssuer={
-                        data.typeIssuer === "mastercard" ? (
-                          <img src={mastercard} alt="mastercard" />
-                        ) : data.typeIssuer === "visa" ? (
-                          <img
-                            src={visa}
-                            alt="visa"
-                            className="text-white"
-                            style={{ width: "2rem" }}
-                          />
-                        ) : data.typeIssuer === "hipercard" ? (
-                          <img
-                            src={hipercard2}
-                            alt="elo"
-                            style={{ width: "3.5rem" }}
-                          />
-                        ) : (
-                          <img src={elo} alt="elo" style={{ width: "2rem" }} />
-                        )
-                      }
-                    />
-                  </Col>
-                ))
-              ) : (
-                <Col className="text-center mb-5">
-                  <h4>Nenhum resultado encontrado.</h4>
-                </Col>
-              )}
-            </Row>
+            <ApprovalCard />
+          </>
+        )}
+
+        <div>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-money"></i>
+            <span>Criar cartão</span>
           </div>
-          {/* <div className="d-flex justify-content-center">
+          <Row>
+            {Array.isArray(stateCards) && stateCards !== undefined ? (
+              stateCards.map((data, index) => (
+                <Col className="mb-2" lg="4" xs="12" key={index}>
+                  <CardCredit
+                    typeCard={
+                      data.typeCard?.type !== null
+                        ? ""
+                        : data.typeCard.type === "savings"
+                        ? "Poupança"
+                        : data.typeCard.type === "debit"
+                        ? "Débito"
+                        : data.typeCard.type === "credit"
+                        ? "Crédito"
+                        : data.typeCard.type === "credit and debit"
+                        ? "Crédito e Débito"
+                        : data.typeCard.type === "savings and debit"
+                        ? "Poupança e Débito"
+                        : " "
+                    }
+                    name={data.nameComplete}
+                    date={data.validatyDate}
+                    numberCard={data.numberCard}
+                    typeIssuer={
+                      data.typeIssuer === "mastercard" ? (
+                        <img src={mastercard} alt="mastercard" />
+                      ) : data.typeIssuer === "visa" ? (
+                        <img
+                          src={visa}
+                          alt="visa"
+                          className="text-white"
+                          style={{ width: "2rem" }}
+                        />
+                      ) : data.typeIssuer === "hipercard" ? (
+                        <img
+                          src={hipercard2}
+                          alt="elo"
+                          style={{ width: "3.5rem" }}
+                        />
+                      ) : (
+                        <img src={elo} alt="elo" style={{ width: "2rem" }} />
+                      )
+                    }
+                  />
+                </Col>
+              ))
+            ) : (
+              <Col className="text-center mb-5">
+                <h4>Nenhum resultado encontrado.</h4>
+              </Col>
+            )}
+          </Row>
+        </div>
+        {/* <div className="d-flex justify-content-center">
             <Button onClick={toggleReadMoreLess} className="read-more">
               {isShowMore ? (
                 <i className="bx bx-chevron-up"></i>
@@ -146,83 +152,82 @@ const CardCreditPage = () => {
               )}
             </Button>
           </div> */}
-          <Row className="p-footer">
-            <Col lg="4">
-              <div className="my-4 d-flex align-items-center gap-2">
-                <i className="bx bx-money"></i>
-                <span>Criar cartão</span>
+        <Row className="p-footer">
+          <Col lg="4">
+            <div className="my-4 d-flex align-items-center gap-2">
+              <i className="bx bx-money"></i>
+              <span>Criar cartão</span>
+            </div>
+            <Card
+              className="cardcreate p-card-credit"
+              onClick={() => handleUrlCreateCard()}
+            >
+              <div className="d-flex align-items-center justify-content-center">
+                <img
+                  alt="createCard"
+                  src={createCard}
+                  style={{ width: "18.25rem" }}
+                />
               </div>
-              <Card
-                className="cardcreate p-card-credit"
-                onClick={() => handleUrlCreateCard()}
-              >
-                <div className="d-flex align-items-center justify-content-center">
-                  <img
-                    alt="createCard"
-                    src={createCard}
-                    style={{ width: "18.25rem" }}
-                  />
-                </div>
-                <CardBody className="mt-3">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <CardTitle tag="h5" className="title-card-credit">
-                        Crie o cartão do nosso banco
-                      </CardTitle>
-                      <CardSubtitle
-                        className="subtitle-card-credit mb-2 text-muted"
-                        tag="h6"
-                      >
-                        Crie seu cartão personalizado
-                      </CardSubtitle>
-                    </div>
-                    <Button className="bg-transparent border-0">
-                      <i className="bx bx-right-arrow-alt text-dark"></i>
-                    </Button>
+              <CardBody className="mt-3">
+                <div className="d-flex align-items-center justify-content-between">
+                  <div>
+                    <CardTitle tag="h5" className="title-card-credit">
+                      Crie o cartão do nosso banco
+                    </CardTitle>
+                    <CardSubtitle
+                      className="subtitle-card-credit mb-2 text-muted"
+                      tag="h6"
+                    >
+                      Crie seu cartão personalizado
+                    </CardSubtitle>
                   </div>
-                </CardBody>
-              </Card>
-            </Col>
-            <Col lg="4">
-              <div className="my-4 d-flex align-items-center gap-2">
-                <i className="bx bx-money"></i>
-                <span>Adicionar cartão</span>
+                  <Button className="bg-transparent border-0">
+                    <i className="bx bx-right-arrow-alt text-dark"></i>
+                  </Button>
+                </div>
+              </CardBody>
+            </Card>
+          </Col>
+          <Col lg="4">
+            <div className="my-4 d-flex align-items-center gap-2">
+              <i className="bx bx-money"></i>
+              <span>Adicionar cartão</span>
+            </div>
+            <Card
+              className="cardcreate py-5"
+              onClick={() => handleUrlAddCard()}
+            >
+              <div className="d-flex align-items-center justify-content-center">
+                <img
+                  alt="addcard"
+                  src={addCard}
+                  style={{ width: "20.25rem" }}
+                />
               </div>
-              <Card
-                className="cardcreate py-5"
-                onClick={() => handleUrlAddCard()}
-              >
-                <div className="d-flex align-items-center justify-content-center">
-                  <img
-                    alt="addcard"
-                    src={addCard}
-                    style={{ width: "20.25rem" }}
-                  />
-                </div>
-                <CardBody className="mt-3">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div>
-                      <CardTitle tag="h5" className="title-card-credit">
-                        Adicione seus cartões de outros bancos
-                      </CardTitle>
-                      <CardSubtitle
-                        className="subtitle-card-credit mb-2 text-muted"
-                        tag="h6"
-                      >
-                        Adicione e facilite o acesso do seus cartões
-                      </CardSubtitle>
-                    </div>
-                    <Button className="bg-transparent border-0">
-                      <i className="bx bx-right-arrow-alt text-dark"></i>
-                    </Button>
+              <CardBody className="mt-3">
+                <div className="d-flex align-items-center justify-content-between">
+                  <div>
+                    <CardTitle tag="h5" className="title-card-credit">
+                      Adicione seus cartões de outros bancos
+                    </CardTitle>
+                    <CardSubtitle
+                      className="subtitle-card-credit mb-2 text-muted"
+                      tag="h6"
+                    >
+                      Adicione e facilite o acesso do seus cartões
+                    </CardSubtitle>
                   </div>
-                </CardBody>
-              </Card>
-            </Col>
-          </Row>
-          <ToastContainer />
-        </Container>
-      </section>
+                  <Button className="bg-transparent border-0">
+                    <i className="bx bx-right-arrow-alt text-dark"></i>
+                  </Button>
+                </div>
+              </CardBody>
+            </Card>
+          </Col>
+        </Row>
+        <ToastContainer />
+      </Container>
       <SidebarMobile />
     </>
   );

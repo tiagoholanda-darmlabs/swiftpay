@@ -1,6 +1,5 @@
-import React, { useState, useContext } from "react";
-import Navbar from "../components/navbar";
-import Sidebar from "../components/sidebar";
+import React, { useState, useContext, useEffect } from "react";
+import Navbar from "../components/navbarClient";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 import account from "../../assets/img/Investment data-cuate.svg";
@@ -27,9 +26,9 @@ import {
   ModalHeader,
 } from "reactstrap";
 import { useNavigate } from "react-router-dom";
+import jwtDecode from "jwt-decode";
 
 const AccountPage = (args) => {
-  const [titleNav] = useState("Conta");
   const [newNameComplete, setNewNameComplete] = useState("");
   const [newCpf, setNewCpf] = useState("");
   const [newPhone, setNewPhone] = useState("");
@@ -42,9 +41,17 @@ const AccountPage = (args) => {
   const [modal, setModal] = useState(false);
   const [modalAccount, setModalAccount] = useState(false);
   const [agency, setAgency] = useState("");
-  const {logout} = useContext(AuthContext)
+  const [iss, setIss] = useState("");
+  const { logout } = useContext(AuthContext);
 
-  const navigate = useNavigate()
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    const issToken = jwtDecode(token);
+    setIss(issToken.iss);
+  }, [token]);
+
+  const navigate = useNavigate();
 
   const handleOpenModalAgency = () => {
     setModal(true);
@@ -63,12 +70,12 @@ const AccountPage = (args) => {
   };
 
   const handleAddOffial = () => {
-    navigate("/addofficial")
-  }
+    navigate("/addofficial");
+  };
 
   const handleAddAdmin = () => {
-    navigate("/addadmin")
-  }
+    navigate("/addadmin");
+  };
 
   const searchCEP = () => {
     const cep = newCep?.replace(/\D/g, "");
@@ -172,370 +179,369 @@ const AccountPage = (args) => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("token")
-    logout()
-  }
+    localStorage.removeItem("token");
+    logout();
+  };
 
   return (
     <>
-      <Sidebar />
-      <section className="home">
-        <Navbar titleNav={titleNav} />
-        <Container>
-          <Modal
-            isOpen={modalAccount}
-            toggle={() => handleCloseModalCreate()}
-            {...args}
-            className="border-0"
-          >
-            <Form onSubmit={(e) => handleSubmitAgency(e)}>
-              <ModalBody
-                toggle={handleCloseModalCreate}
-                className="text-center p-4"
-              >
-                <h5 className="mb-0">Crie uma nova conta</h5>
-                <p>
-                  Libere uma nova conta para você e terá mais vantagem em nosso
-                  banco
-                </p>
-              </ModalBody>
-              <ModalFooter className="p-0 flex-nowrap">
-                <Button className="bt-delete text-success br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end">
-                  Solicitar
-                </Button>{" "}
-                <Button
-                  className="bt-delete text-dark fs-6 br-bt-cancel col-6 py-3 m-0"
-                  onClick={() => handleCloseModalCreate()}
-                >
-                  Cancelar
-                </Button>
-              </ModalFooter>
-            </Form>
-          </Modal>
-          <Modal
-            centered
-            isOpen={modal}
-            toggle={() => handleCloseModalAgency()}
-            {...args}
-            className="border-0"
-          >
-            <ModalHeader
-              toggle={() => handleCloseModalAgency()}
-              className="border-0 pb-4"
+      <Navbar />
+      <Container>
+        <Modal
+          isOpen={modalAccount}
+          toggle={() => handleCloseModalCreate()}
+          {...args}
+          className="border-0"
+        >
+          <Form onSubmit={(e) => handleSubmitAgency(e)}>
+            <ModalBody
+              toggle={handleCloseModalCreate}
+              className="text-center p-4"
             >
-              Crie agência
-            </ModalHeader>
-            <Form onSubmit={(e) => handleSubmitAgency(e)}>
-              <ModalBody className="px-4">
-                <FormGroup>
-                  <Label for="rangeLoan">Digite uma nova agência</Label>
-                  <Input
-                    type="text"
-                    name="number"
-                    placeholder="00000-0"
-                    value={agency}
-                    onChange={(e) =>
-                      setAgency(mask(e.target.value, ["99999-9"]))
-                    }
-                    autoComplete="off"
-                    required
-                  />
-                </FormGroup>
-              </ModalBody>
-              <ModalFooter className="border-0">
-                <Button type="submit" className="bt-account">
-                  Criar
-                </Button>
-              </ModalFooter>
-            </Form>
-          </Modal>
-          <div className="my-4 d-flex align-items-center gap-2">
-            <i className="bx bx-money"></i>
-            <span>Aprovação de conta</span>
-          </div>
-          <ApprovalAccount />
-          <div className="my-4 d-flex align-items-center gap-2">
-            <i className="bx bx-user-circle"></i>
-            <span>Dados pessoais</span>
-          </div>
-          <Card className="bd-pink">
-            <CardBody>
-              <Form>
-                <Row>
-                  <Col lg="6">
-                    <FormGroup className="inp-login">
-                      <Label for="nameComplete">Nome Completo</Label>
-                      <Input
-                        id="nameComplete"
-                        type="text"
-                        placeholder="Nome Completo"
-                        value={newNameComplete}
-                        onChange={(e) => {
-                          setNewNameComplete(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col lg="3">
-                    <FormGroup>
-                      <Label for="CPF">CPF</Label>
-                      <Input
-                        id="CPF"
-                        type="text"
-                        placeholder="000.000.000-00"
-                        value={newCpf}
-                        onChange={(e) => {
-                          setNewCpf(mask(e.target.value, ["999.999.999-99"]));
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col lg="3">
-                    <FormGroup>
-                      <Label for="phone">Telefone</Label>
-                      <Input
-                        id="phone"
-                        type="text"
-                        placeholder="(00) 00000-0000"
-                        value={newPhone}
-                        onChange={(e) => {
-                          setNewPhone(
-                            mask(e.target.value, ["(99) 99999-9999"])
-                          );
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col>
-                    <div className="d-flex justify-content-end">
-                      <Button type="submit" className="bt-account">
-                        <div className="d-flex justify-content-center align-items-center bt-step">
-                          Salvar
-                        </div>
-                      </Button>
-                    </div>
-                  </Col>
-                </Row>
-              </Form>
-            </CardBody>
-          </Card>
-          <div className="my-4 d-flex align-items-center gap-2">
-            <i className="bx bx-map"></i>
-            <span>Endereço</span>
-          </div>
-          <Card className="bd-pink">
-            <CardBody>
-              <Form>
-                <Row>
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="CEP">CEP</Label>
-                      <InputGroup>
-                        <Input
-                          id="CEP"
-                          type="text"
-                          placeholder="CEP"
-                          value={newCep}
-                          onChange={(e) =>
-                            setNewCep(mask(e.target.value, ["99999-999"]))
-                          }
-                          required
-                        />
-                        <Button className="bt-cep" onClick={() => searchCEP()}>
-                          <div className="d-flex align-items-center justify-content-center">
-                            <i className="bx bx-search"></i>
-                          </div>
-                        </Button>
-                      </InputGroup>
-                    </FormGroup>
-                  </Col>
-
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="state">Estado</Label>
-                      <Input
-                        id="state"
-                        type="text"
-                        placeholder="Estado"
-                        value={newState}
-                        onChange={(e) => {
-                          setNewState(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="city">Cidade</Label>
-                      <Input
-                        id="city"
-                        type="text"
-                        placeholder="Cidade"
-                        value={newCity}
-                        onChange={(e) => {
-                          setNewCity(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                </Row>
-                <Row>
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="Address">Endereço</Label>
-                      <Input
-                        id="Address"
-                        type="text"
-                        placeholder="Rua/avendida/..."
-                        value={newAddress}
-                        onChange={(e) => {
-                          setNewAddress(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="number">Número</Label>
-                      <Input
-                        id="number"
-                        type="number"
-                        placeholder="0000"
-                        value={newNumber}
-                        onChange={(e) => {
-                          setNewNumber(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col lg="4">
-                    <FormGroup>
-                      <Label for="district">Bairro</Label>
-                      <Input
-                        id="district"
-                        type="text"
-                        placeholder="Bairro"
-                        value={newDistrict}
-                        onChange={(e) => {
-                          setNewDistrict(e.target.value);
-                        }}
-                        required
-                      />
-                    </FormGroup>
-                  </Col>
-                  <Col className="d-grid">
-                    <div className="d-flex justify-content-end">
-                      <Button type="submit" className="bt-account">
-                        <div className="d-flex justify-content-center align-items-center bt-step">
-                          Salvar
-                        </div>
-                      </Button>
-                    </div>
-                  </Col>
-                </Row>
-              </Form>
-            </CardBody>
-          </Card>
-          <div className="p-footer">
-            <Row>
-              <Col lg="4" xs="12">
-                <div className="my-4 d-flex align-items-center gap-2">
-                  <i className="bx bx-user-plus"></i>
-                  <span>Criar conta</span>
-                </div>
-                <Card
-                  className="cardcreate py-5"
-                  onClick={() => handleOpenModalCreate()}
-                >
-                  <div className="d-flex align-items-center justify-content-center">
-                    <img
-                      alt="addcard"
-                      src={account}
-                      style={{ width: "13rem" }}
+              <h5 className="mb-0">Crie uma nova conta</h5>
+              <p>
+                Libere uma nova conta para você e terá mais vantagem em nosso
+                banco
+              </p>
+            </ModalBody>
+            <ModalFooter className="p-0 flex-nowrap">
+              <Button className="bt-delete text-success br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end">
+                Solicitar
+              </Button>{" "}
+              <Button
+                className="bt-delete text-dark fs-6 br-bt-cancel col-6 py-3 m-0"
+                onClick={() => handleCloseModalCreate()}
+              >
+                Cancelar
+              </Button>
+            </ModalFooter>
+          </Form>
+        </Modal>
+        <Modal
+          centered
+          isOpen={modal}
+          toggle={() => handleCloseModalAgency()}
+          {...args}
+          className="border-0"
+        >
+          <ModalHeader
+            toggle={() => handleCloseModalAgency()}
+            className="border-0 pb-4"
+          >
+            Crie agência
+          </ModalHeader>
+          <Form onSubmit={(e) => handleSubmitAgency(e)}>
+            <ModalBody className="px-4">
+              <FormGroup>
+                <Label for="rangeLoan">Digite uma nova agência</Label>
+                <Input
+                  type="text"
+                  name="number"
+                  placeholder="00000-0"
+                  value={agency}
+                  onChange={(e) => setAgency(mask(e.target.value, ["99999-9"]))}
+                  autoComplete="off"
+                  required
+                />
+              </FormGroup>
+            </ModalBody>
+            <ModalFooter className="border-0">
+              <Button type="submit" className="bt-account">
+                Criar
+              </Button>
+            </ModalFooter>
+          </Form>
+        </Modal>
+        {iss === "ROLE_CLIENT" ? (
+          ""
+        ) : (
+          <>
+            <div className="my-4 d-flex align-items-center gap-2">
+              <i className="bx bx-money"></i>
+              <span>Aprovação de conta</span>
+            </div>
+            <ApprovalAccount />
+          </>
+        )}
+        <div className="my-4 d-flex align-items-center gap-2">
+          <i className="bx bx-user-circle"></i>
+          <span>Dados pessoais</span>
+        </div>
+        <Card className="bd-pink">
+          <CardBody>
+            <Form>
+              <Row>
+                <Col lg="6">
+                  <FormGroup className="inp-login">
+                    <Label for="nameComplete">Nome Completo</Label>
+                    <Input
+                      id="nameComplete"
+                      type="text"
+                      placeholder="Nome Completo"
+                      value={newNameComplete}
+                      onChange={(e) => {
+                        setNewNameComplete(e.target.value);
+                      }}
+                      required
                     />
-                  </div>
-                  <CardBody className="mt-3">
-                    <div className="d-flex align-items-center justify-content-between">
-                      <div>
-                        <CardTitle tag="h5" className="title-card-credit">
-                          Crie uma nova conta
-                        </CardTitle>
-                        <CardSubtitle
-                          className="subtitle-card-credit mb-2 text-muted"
-                          tag="h6"
-                        >
-                          Fazer conta
-                        </CardSubtitle>
+                  </FormGroup>
+                </Col>
+                <Col lg="3">
+                  <FormGroup>
+                    <Label for="CPF">CPF</Label>
+                    <Input
+                      id="CPF"
+                      type="text"
+                      placeholder="000.000.000-00"
+                      value={newCpf}
+                      onChange={(e) => {
+                        setNewCpf(mask(e.target.value, ["999.999.999-99"]));
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col lg="3">
+                  <FormGroup>
+                    <Label for="phone">Telefone</Label>
+                    <Input
+                      id="phone"
+                      type="text"
+                      placeholder="(00) 00000-0000"
+                      value={newPhone}
+                      onChange={(e) => {
+                        setNewPhone(mask(e.target.value, ["(99) 99999-9999"]));
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col>
+                  <div className="d-flex justify-content-end">
+                    <Button type="submit" className="bt-account">
+                      <div className="d-flex justify-content-center align-items-center bt-step">
+                        Salvar
                       </div>
-                      <Button className="bg-transparent border-0">
-                        <i className="bx bx-right-arrow-alt text-dark"></i>
+                    </Button>
+                  </div>
+                </Col>
+              </Row>
+            </Form>
+          </CardBody>
+        </Card>
+        <div className="my-4 d-flex align-items-center gap-2">
+          <i className="bx bx-map"></i>
+          <span>Endereço</span>
+        </div>
+        <Card className="bd-pink">
+          <CardBody>
+            <Form>
+              <Row>
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="CEP">CEP</Label>
+                    <InputGroup>
+                      <Input
+                        id="CEP"
+                        type="text"
+                        placeholder="CEP"
+                        value={newCep}
+                        onChange={(e) =>
+                          setNewCep(mask(e.target.value, ["99999-999"]))
+                        }
+                        required
+                      />
+                      <Button className="bt-cep" onClick={() => searchCEP()}>
+                        <div className="d-flex align-items-center justify-content-center">
+                          <i className="bx bx-search"></i>
+                        </div>
                       </Button>
-                    </div>
-                  </CardBody>
-                </Card>
-              </Col>
-              <Col lg="4" xs="12">
-                <div className="my-4 d-flex align-items-center gap-2">
-                  <i className="bx bxs-bank"></i>
-                  <span>Contas</span>
+                    </InputGroup>
+                  </FormGroup>
+                </Col>
+
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="state">Estado</Label>
+                    <Input
+                      id="state"
+                      type="text"
+                      placeholder="Estado"
+                      value={newState}
+                      onChange={(e) => {
+                        setNewState(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="city">Cidade</Label>
+                    <Input
+                      id="city"
+                      type="text"
+                      placeholder="Cidade"
+                      value={newCity}
+                      onChange={(e) => {
+                        setNewCity(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+              </Row>
+              <Row>
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="Address">Endereço</Label>
+                    <Input
+                      id="Address"
+                      type="text"
+                      placeholder="Rua/avendida/..."
+                      value={newAddress}
+                      onChange={(e) => {
+                        setNewAddress(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="number">Número</Label>
+                    <Input
+                      id="number"
+                      type="number"
+                      placeholder="0000"
+                      value={newNumber}
+                      onChange={(e) => {
+                        setNewNumber(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col lg="4">
+                  <FormGroup>
+                    <Label for="district">Bairro</Label>
+                    <Input
+                      id="district"
+                      type="text"
+                      placeholder="Bairro"
+                      value={newDistrict}
+                      onChange={(e) => {
+                        setNewDistrict(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col className="d-grid">
+                  <div className="d-flex justify-content-end">
+                    <Button type="submit" className="bt-account">
+                      <div className="d-flex justify-content-center align-items-center bt-step">
+                        Salvar
+                      </div>
+                    </Button>
+                  </div>
+                </Col>
+              </Row>
+            </Form>
+          </CardBody>
+        </Card>
+        <div className="p-footer">
+          <Row>
+            <Col lg="4" xs="12">
+              <div className="my-4 d-flex align-items-center gap-2">
+                <i className="bx bx-user-plus"></i>
+                <span>Criar conta</span>
+              </div>
+              <Card
+                className="cardcreate py-5"
+                onClick={() => handleOpenModalCreate()}
+              >
+                <div className="d-flex align-items-center justify-content-center">
+                  <img alt="addcard" src={account} style={{ width: "13rem" }} />
                 </div>
-                <Card className="cardloan card-scroll">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Nome</th>
-                        <th>Número</th>
-                        <th>Ação</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td
-                          data-label="Status"
-                          className="d-flex justify-content-between"
-                        >
-                          <div className="analysis">Análise</div>
-                        </td>
-                        <td data-label="Tipo">Corrente</td>
-                        <td data-label="Ação" className="tb-mobile">
-                          <span className="action-table">Entrar</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td
-                          data-label="Status"
-                          className="d-flex justify-content-between"
-                        >
-                          <div className="approved">Aprovado</div>
-                        </td>
-                        <td data-label="Tipo">Corrente</td>
-                        <td data-label="Ação" className="tb-mobile">
-                          <span className="action-table">Entrar</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td
-                          data-label="Status"
-                          className="d-flex justify-content-between"
-                        >
-                          <div className="disapproved">Reprovado</div>
-                        </td>
-                        <td data-label="Tipo">Corrente</td>
-                        <td data-label="Ação" className="tb-mobile">
-                          <span className="action-table">Entrar</span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </Card>
-              </Col>
+                <CardBody className="mt-3">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div>
+                      <CardTitle tag="h5" className="title-card-credit">
+                        Crie uma nova conta
+                      </CardTitle>
+                      <CardSubtitle
+                        className="subtitle-card-credit mb-2 text-muted"
+                        tag="h6"
+                      >
+                        Fazer conta
+                      </CardSubtitle>
+                    </div>
+                    <Button className="bg-transparent border-0">
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
+                    </Button>
+                  </div>
+                </CardBody>
+              </Card>
+            </Col>
+            <Col lg="4" xs="12">
+              <div className="my-4 d-flex align-items-center gap-2">
+                <i className="bx bxs-bank"></i>
+                <span>Contas</span>
+              </div>
+              <Card className="cardloan card-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Número</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td
+                        data-label="Status"
+                        className="d-flex justify-content-between"
+                      >
+                        <div className="analysis">Análise</div>
+                      </td>
+                      <td data-label="Tipo">Corrente</td>
+                      <td data-label="Ação" className="tb-mobile">
+                        <span className="action-table">Entrar</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        data-label="Status"
+                        className="d-flex justify-content-between"
+                      >
+                        <div className="approved">Aprovado</div>
+                      </td>
+                      <td data-label="Tipo">Corrente</td>
+                      <td data-label="Ação" className="tb-mobile">
+                        <span className="action-table">Entrar</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        data-label="Status"
+                        className="d-flex justify-content-between"
+                      >
+                        <div className="disapproved">Reprovado</div>
+                      </td>
+                      <td data-label="Tipo">Corrente</td>
+                      <td data-label="Ação" className="tb-mobile">
+                        <span className="action-table">Entrar</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </Card>
+            </Col>
+            {iss === "ROLE_CLIENT" ? (
+              ""
+            ) : (
               <Col lg="4" xs="12">
                 <div className="my-4 d-flex align-items-center gap-2">
                   <i className="bx bx-user-plus"></i>
@@ -615,29 +621,27 @@ const AccountPage = (args) => {
                   </CardBody>
                 </Card>
               </Col>
-              <Col lg="12">
-                <Card
-                  className="card-agency my-5"
-                  onClick={() => handleLogout()}
-                >
-                  <CardBody>
-                    <div className="d-flex align-items-center justify-content-between">
-                      <div>
-                        <CardTitle tag="h5" className="title-card-credit">
-                          Sair
-                        </CardTitle>
-                      </div>
-                      <Button className="bg-transparent border-0">
-                        <i className="bx bx-right-arrow-alt text-dark"></i>
-                      </Button>
+            )}
+
+            <Col lg="12">
+              <Card className="card-agency my-5" onClick={() => handleLogout()}>
+                <CardBody>
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div>
+                      <CardTitle tag="h5" className="title-card-credit">
+                        Sair
+                      </CardTitle>
                     </div>
-                  </CardBody>
-                </Card>
-              </Col>
-            </Row>
-          </div>
-        </Container>
-      </section>
+                    <Button className="bg-transparent border-0">
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
+                    </Button>
+                  </div>
+                </CardBody>
+              </Card>
+            </Col>
+          </Row>
+        </div>
+      </Container>
       <SidebarMobile />
     </>
   );

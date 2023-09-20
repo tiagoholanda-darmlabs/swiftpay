@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Card, Row, Col, Button } from "reactstrap";
+import { toast } from "react-toastify";
 
 const RequestLoan = () => {
   const [stateLoan, setStateLoan] = useState([]);
@@ -22,7 +23,7 @@ const RequestLoan = () => {
       .catch((err) => {
         console.log(err);
       });
-  }, []);
+  }, [api]);
 
   const handleApproveLoan = (data) => {
     console.log(data);
@@ -33,11 +34,25 @@ const RequestLoan = () => {
           Authorization: token,
         },
       })
-      .then((e) => {
-        console.log("Deu crt");
+      .then(() => {
+        toast.success("Aprovação realizado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       })
-      .catch((err) => {
-        console.log(err);
+      .catch(() => {
+        toast.error("Cadastro realizado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       });
   };
 

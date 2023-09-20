@@ -818,7 +818,7 @@ table td {
 }
 
 table th {
-  font-size: 0.90em;
+  font-size: 0.9em;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -826,8 +826,8 @@ table th {
 .bg-appoval {
   padding-left: 1rem !important;
   padding-right: 1rem !important;
-  border-radius: 20rem!important;
-  border: 0!important;
+  border-radius: 20rem !important;
+  border: 0 !important;
 }
 
 .bt-delete {
@@ -838,6 +838,52 @@ table th {
 .bt-delete:hover {
   background-color: rgb(240, 240, 240) !important;
   border: 0 !important;
+}
+
+.nav-lg {
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px !important;
+}
+
+.font-nav {
+  font-family: var(--font-dela);
+  color: #ff0096;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.font-nav-off {
+  font-family: var(--font-dela);
+  color: #ff0096;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.subfont-nav {
+  color: #000;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.icon {
+  margin-right: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.font-items {
+  font-size: 1.1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.active-item {
+  color: var(--color-standard)!important;
 }
 
 @media (max-width: 576px) {

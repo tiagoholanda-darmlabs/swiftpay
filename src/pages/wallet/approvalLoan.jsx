@@ -1,9 +1,11 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Card, Row, Col, Button } from "reactstrap";
+import { toast } from "react-toastify";
 
 const ApprovalLoan = () => {
   const [stateLoan, setStateLoan] = useState([]);
+  
   const api = axios.create({
     baseURL: "http://localhost:8080/",
   });
@@ -19,13 +21,19 @@ const ApprovalLoan = () => {
       .then((e) => {
         setStateLoan(e.data);
       })
-      .catch((err) => {
-        console.log(err);
+      .catch(() => {
+        toast.error("Cadastro realizado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       });
-  }, []);
+  }, [api]);
 
   const handleApproveLoan = (data) => {
-    console.log(data)
     const token = localStorage.getItem("token");
     api
       .put(`approve/v1/borrowing/true/${data}`, {
@@ -42,7 +50,20 @@ const ApprovalLoan = () => {
   };
 
   const handleToDenyLoan = (data) => {
-  }
+    const token = localStorage.getItem("token");
+    api
+      .put(`approve/v1/borrowing/false/${data}`, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        console.log("Deu crt");
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   return (
     <Card className="cardloan card-scroll">
@@ -63,10 +84,18 @@ const ApprovalLoan = () => {
                 <td data-label="Aprovar" className="tb-mobile">
                   <Row className="d-flex justify-content-center">
                     <Col>
-                      <Button className="bg-appoval me-2 bg-success" onClick={() => handleApproveLoan(data.id)}>
+                      <Button
+                        className="bg-appoval me-2 bg-success"
+                        onClick={() => handleApproveLoan(data.id)}
+                      >
                         Sim
                       </Button>
-                      <Button className="bg-appoval bg-danger">Não</Button>
+                      <Button
+                        className="bg-appoval bg-danger"
+                        onClick={() => handleToDenyLoan(data.id)}
+                      >
+                        Não
+                      </Button>
                     </Col>
                   </Row>
                 </td>

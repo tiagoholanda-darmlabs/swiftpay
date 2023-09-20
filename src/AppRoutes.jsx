@@ -14,7 +14,6 @@ import VerificationcodePage from "./pages/signup/verificationcode";
 import HomePage from "./pages/home";
 import WalletPage from "./pages/wallet";
 import CardCreditPage from "./pages/card";
-import BellPage from "./pages/bell";
 import AccountPage from "./pages/account";
 import AddCardPage from "./pages/card/addCard";
 import CreateCardPage from "./pages/card/createCard";
@@ -22,6 +21,7 @@ import AddOfficialPage from "./pages/account/addOfficial";
 import AddAdminPage from "./pages/account/addAdmin";
 import { AuthProvider, AuthContext } from "./context/auth";
 import { Spinner } from "reactstrap";
+import TestePage from "./pages/components/navbarClient";
 
 const AppRoutes = () => {
   const Private = ({ children }) => {
@@ -81,15 +81,6 @@ const AppRoutes = () => {
           />
           <Route
             exact
-            path="/bell"
-            element={
-              <Private>
-                <BellPage />
-              </Private>
-            }
-          />
-          <Route
-            exact
             path="/account"
             element={
               <Private>
@@ -125,6 +116,7 @@ const AppRoutes = () => {
               </Private>
             }
           />
+          <Route exact path="/teste" element={<TestePage />} />
         </Routes>
       </AuthProvider>
     </Router>
