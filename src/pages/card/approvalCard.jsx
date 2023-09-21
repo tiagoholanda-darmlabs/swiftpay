@@ -25,7 +25,15 @@ const ApprovalCard = () => {
       .catch((err) => console.log(err));
   }, []);
 
-
+  const handleApproveCard = (data) => {
+    console.log(data)
+    api
+    .put(`approve/v1/cards/true/${data.id}`, null, { headers: { Authorization: token } })
+    .then((e) => {
+      console.log(e)
+    })
+    .catch((err) => console.log(err));
+  }
   return (
     <Card className="cardloan card-scroll">
       <table>
@@ -47,7 +55,7 @@ const ApprovalCard = () => {
                 <td data-label="Aprovar" className="tb-mobile">
                   <Row className="d-flex justify-content-center">
                     <Col>
-                      <Button className="bg-appoval me-2 bg-success">
+                      <Button className="bg-appoval me-2 bg-success" onClick={e=> handleApproveCard(data)}>
                         Sim
                       </Button>
                       <Button className="bg-appoval bg-danger">Não</Button>

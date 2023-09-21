@@ -36,7 +36,7 @@ const ApprovalLoan = () => {
   const handleApproveLoan = (data) => {
     const token = localStorage.getItem("token");
     api
-      .put(`approve/v1/borrowing/true/${data}`, {
+      .put(`approve/v1/borrowing/true/${data}`, null, {
         headers: {
           Authorization: token,
         },
