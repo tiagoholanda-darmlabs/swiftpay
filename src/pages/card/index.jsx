@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/navbarClient";
+import NavbarCom from "../components/navbarClient";
+import NavbarAdmin from "../components/navbarAdmin";
 import SidebarMobile from "../components/sidebar.mobile";
 import Banner from "../components/banner";
 import CardCredit from "./components/cardcredit";
@@ -19,6 +20,10 @@ import {
   CardTitle,
   CardSubtitle,
   Button,
+  ButtonGroup,
+  Modal,
+  ModalBody,
+  ModalFooter,
 } from "reactstrap";
 
 import createCard from "../../assets/img/Credit card-rafiki.svg";
@@ -26,10 +31,12 @@ import addCard from "../../assets/img/Credit card-amico.svg";
 import axios from "axios";
 import jwtDecode from "jwt-decode";
 
-const CardCreditPage = () => {
+const CardCreditPage = (args) => {
   // const [isShowMore, setIsShowMore] = useState(false);
   const [stateCards, setStateCards] = useState([]);
   const [iss, setIss] = useState("");
+  const [modalDelete, setModalDelete] = useState(false);
+  const [numberCard, setNumberCard] = useState("");
 
   const api = axios.create({
     baseURL: "http://localhost:8080/",
@@ -68,9 +75,34 @@ const CardCreditPage = () => {
     window.location = pathUrl;
   };
 
+  const handleOpenModalDelete = (id) => {
+    setModalDelete(true);
+    setNumberCard(id);
+  };
+
+  const handleCloseModal = () => {
+    setModalDelete(false);
+  };
+
+  const handleDeleteCard = () => {
+    api
+      .delete(`client/v1/cards/${numberCard}`, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        console.log("Due crt");
+        handleCloseModal()
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
   return (
     <>
-      <Navbar />
+      {iss === "ROLE_CLIENT" ? <NavbarCom /> : <NavbarAdmin />}
       <Banner />
       <Container>
         {iss === "ROLE_CLIENT" ? (
@@ -84,82 +116,115 @@ const CardCreditPage = () => {
             <ApprovalCard />
           </>
         )}
-
-        <div>
-          <div className="my-4 d-flex align-items-center gap-2">
-            <i className="bx bx-money"></i>
-            <span>Criar cartão</span>
-          </div>
-          <Row>
-            {Array.isArray(stateCards) && stateCards !== undefined ? (
-              stateCards.map((data, index) => (
-                <Col className="mb-2" lg="4" xs="12" key={index}>
-                  <CardCredit
-                    typeCard={
-                      data.typeCard?.type !== null
-                        ? ""
-                        : data.typeCard.type === "savings"
-                        ? "Poupança"
-                        : data.typeCard.type === "debit"
-                        ? "Débito"
-                        : data.typeCard.type === "credit"
-                        ? "Crédito"
-                        : data.typeCard.type === "credit and debit"
-                        ? "Crédito e Débito"
-                        : data.typeCard.type === "savings and debit"
-                        ? "Poupança e Débito"
-                        : " "
-                    }
-                    name={data.nameComplete}
-                    date={data.validatyDate}
-                    numberCard={data.numberCard}
-                    typeIssuer={
-                      data.typeIssuer === "mastercard" ? (
-                        <img src={mastercard} alt="mastercard" />
-                      ) : data.typeIssuer === "visa" ? (
-                        <img
-                          src={visa}
-                          alt="visa"
-                          className="text-white"
-                          style={{ width: "2rem" }}
-                        />
-                      ) : data.typeIssuer === "hipercard" ? (
-                        <img
-                          src={hipercard2}
-                          alt="elo"
-                          style={{ width: "3.5rem" }}
-                        />
-                      ) : (
-                        <img src={elo} alt="elo" style={{ width: "2rem" }} />
-                      )
-                    }
-                  />
-                </Col>
-              ))
-            ) : (
-              <Col className="text-center mb-5">
-                <h4>Nenhum resultado encontrado.</h4>
-              </Col>
-            )}
-          </Row>
-        </div>
-        {/* <div className="d-flex justify-content-center">
-            <Button onClick={toggleReadMoreLess} className="read-more">
-              {isShowMore ? (
-                <i className="bx bx-chevron-up"></i>
-              ) : (
-                <i className="bx bx-chevron-down"></i>
-              )}
+        <Modal isOpen={modalDelete} toggle={handleOpenModalDelete} {...args}>
+          <ModalBody toggle={handleOpenModalDelete} className="text-center p-4">
+            <h5 className="mb-0">Deseja realmente deletar?</h5>
+            <p>Depois de confirmado os dados serão apagados e irrecuperáveis</p>
+          </ModalBody>
+          <ModalFooter className="p-0 flex-nowrap">
+            <Button
+              className="bt-delete text-danger br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end"
+              onClick={() => handleDeleteCard()}
+            >
+              Sim, deletar
+            </Button>{" "}
+            <Button
+              className="bt-delete text-dark fs-6 br-bt-cancel col-6 py-3 m-0"
+              onClick={() => handleCloseModal()}
+            >
+              Cancelar
             </Button>
-          </div> */}
-        <Row className="p-footer">
+          </ModalFooter>
+        </Modal>
+        {iss === "ROLE_CLIENT" ? (
+          <div>
+            <div className="my-4 d-flex align-items-center gap-2">
+              <i className="bx bx-credit-card-alt"></i>
+              <span>Cartões</span>
+            </div>
+            <Row>
+              {Array.isArray(stateCards) && stateCards !== undefined ? (
+                stateCards.map((data, index) => (
+                  <Col className="mb-2" lg="4" xs="12" key={index}>
+                    <CardCredit
+                      typeCard={
+                        data.typeCard?.type !== null
+                          ? "Debito"
+                          : data.typeCard.type === "savings"
+                          ? "Poupança"
+                          : data.typeCard.type === "debit"
+                          ? "Débito"
+                          : data.typeCard.type === "credit"
+                          ? "Crédito"
+                          : data.typeCard.type === "credit and debit"
+                          ? "Crédito e Débito"
+                          : data.typeCard.type === "savings and debit"
+                          ? "Poupança e Débito"
+                          : " "
+                      }
+                      name={data.nameComplete}
+                      date={data.validatyDate}
+                      numberCard={data.numberCard}
+                      typeIssuer={
+                        data.typeIssuer === "mastercard" ? (
+                          <img src={mastercard} alt="mastercard" />
+                        ) : data.typeIssuer === "visa" ? (
+                          <img
+                            src={visa}
+                            alt="visa"
+                            className="text-white"
+                            style={{ width: "2rem" }}
+                          />
+                        ) : data.typeIssuer === "hipercard" ? (
+                          <img
+                            src={hipercard2}
+                            alt="elo"
+                            style={{ width: "3.5rem" }}
+                          />
+                        ) : (
+                          <img src={elo} alt="elo" style={{ width: "2rem" }} />
+                        )
+                      }
+                    />
+                    <div className="">
+                      <Row>
+                        <ButtonGroup>
+                          <Button className="bd-edit text-center">
+                            <i class="bx bx-edit text-center align-items-center me-1"></i>
+                            <></>Editar
+                          </Button>
+                          <Button
+                            className="bd-delete"
+                            onClick={() =>
+                              handleOpenModalDelete(data.numberCard)
+                            }
+                          >
+                            <i class="bx bx-trash align-items-center me-1"></i>
+                            Deletar
+                          </Button>
+                        </ButtonGroup>
+                      </Row>
+                    </div>
+                  </Col>
+                ))
+              ) : (
+                <Col className="text-center mb-5">
+                  <h4>Nenhum resultado encontrado.</h4>
+                </Col>
+              )}
+            </Row>
+          </div>
+        ) : (
+          ""
+        )}
+        <Row className="p-footer mb-3">
           <Col lg="4">
             <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
+              <i className="bx bx-id-card"></i>
               <span>Criar cartão</span>
             </div>
             <Card
-              className="cardcreate p-card-credit"
+              className="cardcreate p-card-credit card-shadow"
               onClick={() => handleUrlCreateCard()}
             >
               <div className="d-flex align-items-center justify-content-center">
@@ -191,11 +256,11 @@ const CardCreditPage = () => {
           </Col>
           <Col lg="4">
             <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
+              <i className="bx bx-id-card"></i>
               <span>Adicionar cartão</span>
             </div>
             <Card
-              className="cardcreate py-5"
+              className="cardcreate py-5 card-shadow"
               onClick={() => handleUrlAddCard()}
             >
               <div className="d-flex align-items-center justify-content-center">

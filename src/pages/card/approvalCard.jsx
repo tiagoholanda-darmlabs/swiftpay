@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { Card, Button, Row, Col } from "reactstrap";
+import { Card, Button, Row, Col, Table } from "reactstrap";
 
 const ApprovalCard = () => {
   const [approveCards, setApproveCards] = useState([]);
@@ -27,8 +27,8 @@ const ApprovalCard = () => {
 
 
   return (
-    <Card className="cardloan card-scroll">
-      <table>
+    <Card className="cardloan card-scroll card-shadow">
+      <Table borderless hover>
         <thead>
           <tr>
             <th>Nome</th>
@@ -64,7 +64,7 @@ const ApprovalCard = () => {
             </td>
           )}
         </tbody>
-      </table>
+      </Table>
     </Card>
   );
 };

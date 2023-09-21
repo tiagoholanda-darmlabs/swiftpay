@@ -1,5 +1,8 @@
 import React, { useState, useContext, useEffect } from "react";
-import Navbar from "../components/navbarClient";
+import NavbarCom from "../components/navbarClient";
+import NavbarComMobile from "../components/navbar.client.mobile";
+import NavbarMobile from "../components/navbar.mobile";
+import NavbarAdmin from "../components/navbarAdmin";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 import account from "../../assets/img/Investment data-cuate.svg";
@@ -24,6 +27,7 @@ import {
   ModalBody,
   ModalFooter,
   ModalHeader,
+  Table,
 } from "reactstrap";
 import { useNavigate } from "react-router-dom";
 import jwtDecode from "jwt-decode";
@@ -39,9 +43,10 @@ const AccountPage = (args) => {
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
   const [modal, setModal] = useState(false);
-  const [modalAccount, setModalAccount] = useState(false);
+  const [modalAccount, setModalAccount] = useState(false); 
   const [agency, setAgency] = useState("");
   const [iss, setIss] = useState("");
+  const [titleNav] = useState("Conta");
   const { logout } = useContext(AuthContext);
 
   const token = localStorage.getItem("token");
@@ -185,7 +190,25 @@ const AccountPage = (args) => {
 
   return (
     <>
-      <Navbar />
+      {iss === "ROLE_CLIENT" ? (
+        <>
+          <div className="nav-desktop">
+            <NavbarCom />
+          </div>
+          <div className="nav-mobile">
+            <NavbarComMobile />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="nav-desktop">
+            <NavbarAdmin />
+          </div>
+          <div className="nav-mobile">
+            <NavbarMobile titleNav={titleNav} />
+          </div>
+        </>
+      )}
       <Container>
         <Modal
           isOpen={modalAccount}
@@ -267,7 +290,7 @@ const AccountPage = (args) => {
           <i className="bx bx-user-circle"></i>
           <span>Dados pessoais</span>
         </div>
-        <Card className="bd-pink">
+        <Card className="card-shadow">
           <CardBody>
             <Form>
               <Row>
@@ -333,7 +356,7 @@ const AccountPage = (args) => {
           <i className="bx bx-map"></i>
           <span>Endereço</span>
         </div>
-        <Card className="bd-pink">
+        <Card className="card-shadow">
           <CardBody>
             <Form>
               <Row>
@@ -458,7 +481,7 @@ const AccountPage = (args) => {
                 <span>Criar conta</span>
               </div>
               <Card
-                className="cardcreate py-5"
+                className="cardcreate card-shadow py-5"
                 onClick={() => handleOpenModalCreate()}
               >
                 <div className="d-flex align-items-center justify-content-center">
@@ -489,8 +512,8 @@ const AccountPage = (args) => {
                 <i className="bx bxs-bank"></i>
                 <span>Contas</span>
               </div>
-              <Card className="cardloan card-scroll">
-                <table>
+              <Card className="cardloan card-shadow card-scroll">
+                <Table borderless hover>
                   <thead>
                     <tr>
                       <th>Nome</th>
@@ -536,7 +559,7 @@ const AccountPage = (args) => {
                       </td>
                     </tr>
                   </tbody>
-                </table>
+                </Table>
               </Card>
             </Col>
             {iss === "ROLE_CLIENT" ? (
@@ -548,7 +571,7 @@ const AccountPage = (args) => {
                   <span>Criar agência</span>
                 </div>
                 <Card
-                  className="card-agency"
+                  className="card-agency card-shadow"
                   onClick={() => handleOpenModalAgency()}
                 >
                   <CardBody>
@@ -575,7 +598,7 @@ const AccountPage = (args) => {
                   <span>Cadastrar</span>
                 </div>
                 <Card
-                  className="card-agency mb-4"
+                  className="card-agency mb-4 card-shadow"
                   onClick={() => handleAddOffial()}
                 >
                   <CardBody>
@@ -598,7 +621,7 @@ const AccountPage = (args) => {
                   </CardBody>
                 </Card>
                 <Card
-                  className="card-agency cursor-p"
+                  className="card-agency cursor-p card-shadow"
                   onClick={() => handleAddAdmin()}
                 >
                   <CardBody>
@@ -624,7 +647,10 @@ const AccountPage = (args) => {
             )}
 
             <Col lg="12">
-              <Card className="card-agency my-5" onClick={() => handleLogout()}>
+              <Card
+                className="card-agency my-5 card-shadow"
+                onClick={() => handleLogout()}
+              >
                 <CardBody>
                   <div className="d-flex align-items-center justify-content-between">
                     <div>

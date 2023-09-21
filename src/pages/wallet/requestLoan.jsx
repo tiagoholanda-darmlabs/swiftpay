@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { Card, Row, Col, Button } from "reactstrap";
+import { Card, Row, Col, Button, Table } from "reactstrap";
 import { toast } from "react-toastify";
 
 const RequestLoan = () => {
@@ -21,7 +21,7 @@ const RequestLoan = () => {
         setStateLoan(e.data);
       })
       .catch((err) => {
-        console.log(err);
+      console.log("Não autorizado")
       });
   }, [api]);
 
@@ -45,20 +45,13 @@ const RequestLoan = () => {
         });
       })
       .catch(() => {
-        toast.error("Cadastro realizado com sucesso!", {
-          position: "top-right",
-          theme: "colored",
-          draggable: false,
-          pauseOnHover: false,
-          hideProgressBar: true,
-          autoClose: 1500,
-        });
+        return null;
       });
   };
 
   return (
-    <Card className="cardloan card-scroll">
-      <table>
+    <Card className="cardloan card-shadow card-scroll">
+      <Table borderless hover>
         <thead>
           <tr>
             <th>CPF</th>
@@ -96,7 +89,7 @@ const RequestLoan = () => {
             </tr>
           )}
         </tbody>
-      </table>
+      </Table>
     </Card>
   );
 };

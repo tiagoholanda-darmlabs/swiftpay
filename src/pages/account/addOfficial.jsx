@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import SidebarMobile from "../components/sidebar.mobile";
-import Navbar from "../components/navbarClient";
+import NavbarCom from "../components/navbarClient";
+import NavbarAdmin from "../components/navbarAdmin";
+import jwtDecode from "jwt-decode";
 import { mask } from "remask";
 import {
   Container,
@@ -15,6 +17,7 @@ import {
   Col,
   Row,
   InputGroup,
+  CardFooter,
 } from "reactstrap";
 import axios from "axios";
 
@@ -33,6 +36,13 @@ const AddofficialPage = () => {
   const [newDistrict, setNewDistrict] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [showConPass, setShowConPass] = useState(false);
+  const [iss, setIss] = useState("");
+
+  const token = localStorage.getItem("token");
+  useEffect(() => {
+    const issToken = jwtDecode(token);
+    setIss(issToken.iss);
+  }, [token]);
 
   const searchCEP = () => {
     const cep = newCep?.replace(/\D/g, "");
@@ -160,8 +170,6 @@ const AddofficialPage = () => {
       },
     };
 
-    const token = localStorage.getItem("token");
-
     api
       .post("official/v1", data, {
         headers: {
@@ -178,11 +186,16 @@ const AddofficialPage = () => {
 
   return (
     <>
-      <Navbar />
+      {iss === "ROLE_CLIENT" ? <NavbarCom /> : <NavbarAdmin />}
       <Container className="my-5 p-footer">
         <Form onSubmit={(e) => handleSubmit(e)}>
-          <Card className="mb-3">
-            <CardHeader tag="h6">Cadastrar funcionários</CardHeader>
+          <Card className="mb-3 card-shadow px-2">
+            <CardHeader tag="h5" className="pt-4 bg-white border-0">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bx bx-id-card"></i>
+                Cadastrar Funcionário
+              </div>
+            </CardHeader>
             <CardBody>
               <Row>
                 <Col lg="12">
@@ -301,9 +314,12 @@ const AddofficialPage = () => {
                 </Col>
               </Row>
             </CardBody>
-          </Card>
-          <Card>
-            <CardHeader tag="h6">Endereço</CardHeader>
+            <CardHeader tag="h5" className="pt-4 pb-3 bg-white border-0">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bx bx-map"></i>
+                Endereço
+              </div>
+            </CardHeader>
             <CardBody>
               <Col lg="12">
                 <FormGroup>
@@ -405,14 +421,16 @@ const AddofficialPage = () => {
                 </Col>
               </Row>
             </CardBody>
-          </Card>
-          <div className="d-flex justify-content-end mt-3">
-            <Button type="submit" className="bt-account">
-              <div className="d-flex justify-content-center align-items-center bt-step">
-                Salvar
+            <CardFooter className="bg-white border-0 pb-3">
+              <div className="d-flex justify-content-end">
+                <Button type="submit" className="bt-add-offi-adm">
+                  <div className="d-flex justify-content-center align-items-center">
+                    Salvar
+                  </div>
+                </Button>
               </div>
-            </Button>
-          </div>
+            </CardFooter>
+          </Card>
         </Form>
       </Container>
       <SidebarMobile />

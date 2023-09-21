@@ -3,7 +3,7 @@ import { Card, Button, Row, Col } from "reactstrap";
 
 const ApprovalAccount = () => {
   return (
-    <Card className="cardloan card-scroll">
+    <Card className="cardloan card-scroll card-shadow">
       <table>
         <thead>
           <tr>

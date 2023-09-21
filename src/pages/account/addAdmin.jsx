@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import jwtDecode from "jwt-decode";
 import SidebarMobile from "../components/sidebar.mobile";
-import Navbar from "../components/navbarClient";
+import NavbarCom from "../components/navbarClient";
+import NavbarAdmin from "../components/navbarAdmin";
 import {
   Container,
   Row,
@@ -14,6 +16,7 @@ import {
   CardHeader,
   CardBody,
   Card,
+  CardFooter
 } from "reactstrap";
 import { ToastContainer } from "react-toastify";
 import axios from "axios";
@@ -27,6 +30,14 @@ const AddAdminPage = () => {
   const [newConPassword, setNewConPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [showConPass, setShowConPass] = useState(false);
+  const [iss, setIss] = useState("");
+
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    const issToken = jwtDecode(token);
+    setIss(issToken.iss);
+  }, [token]);
 
   const handleShowAndHide = () => {
     setShowPass(!showPass);
@@ -68,11 +79,13 @@ const AddAdminPage = () => {
 
   return (
     <>
-      <Navbar />
+      {iss === "ROLE_CLIENT" ? <NavbarCom /> : <NavbarAdmin />}
       <Container className="my-5 p-footer">
         <Form onSubmit={(e) => handleSubmit}>
-          <Card className="mb-3">
-            <CardHeader tag="h6">Cadastrar Administradores</CardHeader>
+          <Card className="mb-3 card-shadow px-2">
+            <CardHeader tag="h5" className="pt-4 bg-white border-0">
+              Cadastrar Administradores
+            </CardHeader>
             <CardBody>
               <Row>
                 <Col lg="12">
@@ -191,14 +204,16 @@ const AddAdminPage = () => {
                 </Col>
               </Row>
             </CardBody>
-          </Card>
-          <div className="d-flex justify-content-end mt-3">
-            <Button type="submit" className="bt-account">
-              <div className="d-flex justify-content-center align-items-center bt-step">
-                Salvar
+            <CardFooter className="bg-white border-0 pb-3">
+              <div className="d-flex justify-content-end mt-3">
+                <Button type="submit" className="bt-add-offi-adm">
+                  <div className="d-flex justify-content-center align-items-center bt-step">
+                    Salvar
+                  </div>
+                </Button>
               </div>
-            </Button>
-          </div>
+            </CardFooter>
+          </Card>
         </Form>
         <ToastContainer />
       </Container>

@@ -4,6 +4,10 @@ import Banner from "../components/banner";
 import loan from "../../assets/img/Banknote-amico.svg";
 import CardCredit from "../card/components/cardcredit";
 import jwtDecode from "jwt-decode";
+import NavbarCom from "../components/navbarClient";
+import NavbarAdmin from "../components/navbarAdmin";
+import NavbarComMobile from "../components/navbar.client.mobile";
+import NavbarMobile from "../components/navbar.mobile";
 
 import {
   Container,
@@ -23,8 +27,6 @@ import {
   FormGroup,
   Form,
 } from "reactstrap";
-import NavbarCom from "../components/navbarClient";
-import NavbarAdmin from "../components/navbarAdmin";
 
 const HomePage = (args) => {
   const [typeCard] = useState("Débito");
@@ -34,6 +36,7 @@ const HomePage = (args) => {
   const [modal, setmodal] = useState(false);
   const [rangeValue, setRangeValue] = useState(500);
   const [iss, setIss] = useState("");
+  const [titleNav] = useState("Início")
 
   const token = localStorage.getItem("token");
 
@@ -53,7 +56,25 @@ const HomePage = (args) => {
 
   return (
     <>
-      {iss === "ROLE_CLIENT" ? <NavbarCom /> : <NavbarAdmin />}
+      {iss === "ROLE_CLIENT" ? (
+        <>
+          <div className="nav-desktop">
+            <NavbarCom />
+          </div>
+          <div className="nav-mobile">
+            <NavbarComMobile />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="nav-desktop">
+            <NavbarAdmin />
+          </div>
+          <div className="nav-mobile">
+            <NavbarMobile titleNav={titleNav} />
+          </div>
+        </>
+      )}
       <Banner />
       <Container>
         <Modal
@@ -95,15 +116,17 @@ const HomePage = (args) => {
         </Modal>
         <Row>
           <Col className="mb-2" lg="auto" xs="12">
-            <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
-              <span>Cartão</span>
-            </div>
-            <Card className="card-card-credit pt-4 pb-5 px-2">
+            <div className="my-4 d-flex align-items-center gap-2 justify-content-between">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bx bx-money"></i>
+                Cartão
+              </div>
               <span className="see-more pb-1" onClick={() => handleUrlCredit()}>
                 Ver mais
                 <i className="bx bx-right-arrow-alt"></i>
               </span>
+            </div>
+            <Card className="card-shadow py-5 px-2">
               <CardCredit
                 typeCard={typeCard}
                 name={name}
@@ -112,12 +135,12 @@ const HomePage = (args) => {
               />
             </Card>
           </Col>
-          <Col lg="4">
+          <Col lg="4" className="p-footer">
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
               <span>Empréstimo</span>
             </div>
-            <Card className="card-create py-5" onClick={() => handleUrlLoan()}>
+            <Card className="card-shadow card-create py-5" onClick={() => handleUrlLoan()}>
               <div className="d-flex align-items-center justify-content-center">
                 <img alt="addcard" src={loan} style={{ width: "12rem" }} />
               </div>

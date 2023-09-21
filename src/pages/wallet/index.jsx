@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/navbarClient";
+import NavbarCom from "../components/navbarClient";
+import NavbarAdmin from "../components/navbarAdmin";
+import NavbarMobile from "../components/navbar.mobile";
 import SidebarMobile from "../components/sidebar.mobile";
+import NavbarComMobile from "../components/navbar.client.mobile";
 import Banner from "../components/banner";
 import loan from "../../assets/img/Banknote-amico.svg";
 import ApprovalLoan from "./approvalLoan";
@@ -34,6 +37,7 @@ const WalletPage = (args) => {
   const [modal, setmodal] = useState(false);
   const [rangeValue, setRangeValue] = useState(500);
   const [iss, setIss] = useState("");
+  const [titleNav] = useState("Carteira");
 
   const token = localStorage.getItem("token");
   useEffect(() => {
@@ -85,9 +89,27 @@ const WalletPage = (args) => {
 
   return (
     <>
-      <Navbar />
+      {iss === "ROLE_CLIENT" ? (
+        <>
+          <div className="nav-desktop">
+            <NavbarCom />
+          </div>
+          <div className="nav-mobile">
+            <NavbarComMobile />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="nav-desktop">
+            <NavbarAdmin />
+          </div>
+          <div className="nav-mobile">
+            <NavbarMobile titleNav={titleNav} />
+          </div>
+        </>
+      )}
       <Banner />
-      <Container>
+      <Container className="mb-5">
         <Modal
           centered
           isOpen={modal}
@@ -156,13 +178,13 @@ const WalletPage = (args) => {
           </>
         )}
 
-        <Row className="p-footer">
+        <Row className="pb-5">
           <Col lg="4">
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
               <span>Empréstimo</span>
             </div>
-            <Card className="cardcreate py-5" onClick={() => handleUrlLoan()}>
+            <Card className="cardcreate card-shadow py-5" onClick={() => handleUrlLoan()}>
               <div className="d-flex align-items-center justify-content-center">
                 <img alt="addcard" src={loan} style={{ width: "12rem" }} />
               </div>
@@ -191,36 +213,36 @@ const WalletPage = (args) => {
               <i className="bx bx-money"></i>
               <span>Empréstimo realizado</span>
             </div>
-            <Card className="cardloan">
+            <Card className="cardloan card-scroll card-shadow">
               <Table borderless hover>
                 <thead>
                   <tr>
                     <th>Status</th>
                     <th>Valor</th>
-                    <th className="d-flex justify-content-end">Emissão</th>
+                    <th>Emissão</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>
+                    <td data-label="Status" className="td-mobile">
                       <div className="approved">Aprovado</div>
                     </td>
-                    <td>R$ 10000,00</td>
-                    <td className="d-flex justify-content-end">12/08/2021</td>
+                    <td  data-label="Valor">R$ 10000,00</td>
+                    <td data-label="Emissão">12/08/2021</td>
                   </tr>
                   <tr>
-                    <td>
+                    <td data-label="Status" className="td-mobile">
                       <div className="analysis">Análise</div>
                     </td>
-                    <td>R$ 50000,00</td>
-                    <td className="d-flex justify-content-end">12/08/2021</td>
+                    <td  data-label="Valor">R$ 50000,00</td>
+                    <td data-label="Emissão">12/08/2021</td>
                   </tr>
                   <tr>
-                    <td>
+                    <td data-label="Status" className="td-mobile">
                       <div className="disapproved">Reprovado</div>
                     </td>
-                    <td>R$ 5000,00</td>
-                    <td className="d-flex justify-content-end">12/08/2021</td>
+                    <td  data-label="Valor">R$ 5000,00</td>
+                    <td data-label="Emissão">12/08/2021</td>
                   </tr>
                 </tbody>
               </Table>

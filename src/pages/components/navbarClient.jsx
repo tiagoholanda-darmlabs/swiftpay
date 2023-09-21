@@ -31,7 +31,7 @@ const NavbarCom = (args) => {
   const toggle = () => setIsOpen(!isOpen);
 
   return (
-    <div>
+    <div className="nav-desktop">
       <Container fluid>
         <Navbar
           className="bg-white mt-3 rounded-3 nav-lg"
