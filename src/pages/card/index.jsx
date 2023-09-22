@@ -10,6 +10,8 @@ import mastercard from "../../assets/img/mastercard.svg";
 import visa from "../../assets/img/bxl-visa.svg";
 import elo from "../../assets/img/logo_banner_a10b957a03.png";
 import hipercard2 from "../../assets/img/hipercard_payment_method_icon_142755.png";
+import amex from "../../assets/img/349228.png";
+import CardCreditNull from "./components/cardCreditNull";
 
 import {
   Container,
@@ -93,7 +95,7 @@ const CardCreditPage = (args) => {
       })
       .then((e) => {
         console.log("Due crt");
-        handleCloseModal()
+        handleCloseModal();
       })
       .catch((err) => {
         console.log(err);
@@ -105,7 +107,7 @@ const CardCreditPage = (args) => {
       {iss === "ROLE_CLIENT" ? <NavbarCom /> : <NavbarAdmin />}
       <Banner />
       <Container>
-        {iss === "ROLE_CLIENT" ? (
+        {iss === "ROLE_CLIENT" || iss === "ROLE_OFFICIAL" ? (
           ""
         ) : (
           <>
@@ -143,13 +145,20 @@ const CardCreditPage = (args) => {
               <span>Cartões</span>
             </div>
             <Row>
-              {Array.isArray(stateCards) && stateCards !== undefined ? (
+              {Array.isArray(stateCards) ? (
+                <CardCreditNull
+                  typeCard={"Tipo do cartão"}
+                  name={"Nome Completo"}
+                  date={"00/00"}
+                  numberCard={"0000 0000 0000 0000"}
+                />
+              ) : (
                 stateCards.map((data, index) => (
                   <Col className="mb-2" lg="4" xs="12" key={index}>
                     <CardCredit
                       typeCard={
                         data.typeCard?.type !== null
-                          ? "Debito"
+                          ? ""
                           : data.typeCard.type === "savings"
                           ? "Poupança"
                           : data.typeCard.type === "debit"
@@ -181,8 +190,14 @@ const CardCreditPage = (args) => {
                             alt="elo"
                             style={{ width: "3.5rem" }}
                           />
-                        ) : (
+                        ) : stateCards[0].typeIssuer === "elo" ? (
                           <img src={elo} alt="elo" style={{ width: "2rem" }} />
+                        ) : (
+                          <img
+                            src={amex}
+                            alt="amex"
+                            style={{ width: "2rem" }}
+                          />
                         )
                       }
                     />
@@ -190,7 +205,7 @@ const CardCreditPage = (args) => {
                       <Row>
                         <ButtonGroup>
                           <Button className="bd-edit text-center">
-                            <i class="bx bx-edit text-center align-items-center me-1"></i>
+                            <i className="bx bx-edit text-center align-items-center me-1"></i>
                             <></>Editar
                           </Button>
                           <Button
@@ -199,7 +214,7 @@ const CardCreditPage = (args) => {
                               handleOpenModalDelete(data.numberCard)
                             }
                           >
-                            <i class="bx bx-trash align-items-center me-1"></i>
+                            <i className="bx bx-trash align-items-center me-1"></i>
                             Deletar
                           </Button>
                         </ButtonGroup>
@@ -207,10 +222,6 @@ const CardCreditPage = (args) => {
                     </div>
                   </Col>
                 ))
-              ) : (
-                <Col className="text-center mb-5">
-                  <h4>Nenhum resultado encontrado.</h4>
-                </Col>
               )}
             </Row>
           </div>

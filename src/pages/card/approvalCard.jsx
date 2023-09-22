@@ -17,7 +17,7 @@ const ApprovalCard = () => {
         var arr = [];
         for (var i = 0; i < e.data.length; i++) {
           if (e.data[i].isApproved === false) {
-            arr.push(e.data[i])
+            arr.push(e.data[i]);
           }
         }
         setApproveCards(arr);
@@ -25,6 +25,17 @@ const ApprovalCard = () => {
       .catch((err) => console.log(err));
   }, []);
 
+  const handleApproveCard = (data) => {
+    console.log(data);
+    api
+      .put(`approve/v1/cards/true/${data.id}`, null, {
+        headers: { Authorization: token },
+      })
+      .then((e) => {
+        console.log("Aprovado", e);
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
     <Card className="cardloan card-scroll card-shadow">
@@ -47,7 +58,10 @@ const ApprovalCard = () => {
                 <td data-label="Aprovar" className="tb-mobile">
                   <Row className="d-flex justify-content-center">
                     <Col>
-                      <Button className="bg-appoval me-2 bg-success">
+                      <Button
+                        className="bg-appoval me-2 bg-success"
+                        onClick={() => handleApproveCard(data)}
+                      >
                         Sim
                       </Button>
                       <Button className="bg-appoval bg-danger">Não</Button>

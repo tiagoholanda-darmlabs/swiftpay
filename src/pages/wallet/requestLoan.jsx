@@ -9,8 +9,8 @@ const RequestLoan = () => {
     baseURL: "http://localhost:8080/",
   });
 
+  const token = localStorage.getItem("token");
   useEffect(() => {
-    const token = localStorage.getItem("token");
     api
       .get("borrowing/v1/getAll", {
         headers: {
@@ -21,21 +21,22 @@ const RequestLoan = () => {
         setStateLoan(e.data);
       })
       .catch((err) => {
-      console.log("Não autorizado")
+        console.log("Error autorization approve");
       });
-  }, [api]);
+  }, [api, token]);
 
   const handleApproveLoan = (data) => {
-    console.log(data);
+    console.log(data.id);
     const token = localStorage.getItem("token");
-    api
-      .post(`borrowing/v1/approve/${data.id}`, {
+    
+      api
+      .post(`borrowing/v1/approve/${data.id}`, null, {
         headers: {
           Authorization: token,
         },
       })
       .then(() => {
-        toast.success("Aprovação realizado com sucesso!", {
+        toast.success("Solicitação realizado com sucesso!", {
           position: "top-right",
           theme: "colored",
           draggable: false,
@@ -60,34 +61,24 @@ const RequestLoan = () => {
           </tr>
         </thead>
         <tbody>
-          {Array.isArray(stateLoan) && stateLoan !== undefined ? (
-            stateLoan.map((data, index) => (
-              <tr key={index}>
-                <td data-label="CPF">{data.cpf}</td>
-                <td data-label="Valor">R$ {data.quantity}</td>
-                <td data-label="Aprovar" className="tb-mobile">
-                  <Row className="d-flex justify-content-center">
-                    <Col>
-                      <Button
-                        className="bg-appoval me-2 bg-success"
-                        onClick={() => handleApproveLoan(data)}
-                      >
-                        Solicitar
-                      </Button>
-                    </Col>
-                  </Row>
-                </td>
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td data-label="Vazio">
-                <Col className="text-center mb-5">
-                  Nenhum resultado encontrado.
-                </Col>
+          {stateLoan.map((data, index) => (
+            <tr key={index}>
+              <td data-label="CPF">{data?.cpf}</td>
+              <td data-label="Valor">R$ {data?.quantity}</td>
+              <td data-label="Aprovar" className="tb-mobile">
+                <Row className="d-flex justify-content-center">
+                  <Col>
+                    <Button
+                      className="bg-appoval me-2 bg-success"
+                      onClick={() => handleApproveLoan(data)}
+                    >
+                      Solicitar
+                    </Button>
+                  </Col>
+                </Row>
               </td>
             </tr>
-          )}
+          ))}
         </tbody>
       </Table>
     </Card>

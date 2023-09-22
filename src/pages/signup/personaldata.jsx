@@ -41,7 +41,6 @@ const PersonaldataPage = () => {
         };
         dispatch(ChangeStepPData(data));
         navigate(pathUrl);
-        console.log(data);
       } else {
         toast.warn("Telefone inválido, verifique!", {
           position: "top-right",

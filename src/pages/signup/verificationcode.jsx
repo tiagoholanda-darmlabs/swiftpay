@@ -58,16 +58,17 @@ const VerificationcodePage = () => {
   });
 
   const handleSubmit = async (e) => {
+    e.preventDefault();
     const body = {
       cpf: stepTwo.cpf,
       nameComplete: stepTwo.nameComplete,
       email: stepOne.email,
       password: stepOne.password,
-      account: {
+      account: [{
         typeAccount: stepFour.typeAccount,
         nameComplete: stepTwo.nameComplete,
         cpf: stepTwo.cpf,
-      },
+      }],
       phone: {
         number: stepTwo.phone.number,
         ddd: stepTwo.phone.ddd,
@@ -84,7 +85,7 @@ const VerificationcodePage = () => {
     const reset = {};
     if (id !== undefined && id !== null) {
       await api
-        .get(`email/v1/${id}`)
+        .get(`email/v1/code/${id}`)
         .then((res) => {
           const codeToString = newCode.split("-", 2);
           if (String(res.data.code) === codeToString[0] + codeToString[1]) {
@@ -132,8 +133,6 @@ const VerificationcodePage = () => {
             autoClose: 1500,
           });
         });
-
-    e.preventDefault();
   };
 
   const handleResertOTP = async () => {
@@ -149,7 +148,7 @@ const VerificationcodePage = () => {
       to: stepOne.email,
       subject: "Verificação de email",
     };
-    const id = await api.post("email/v1/", data);
+    const id = await api.post("email/v1/code/", data);
     console.log("resposta do post ", id);
     setId(id.data);
     setSeconds(0);

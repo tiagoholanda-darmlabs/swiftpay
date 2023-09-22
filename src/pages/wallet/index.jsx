@@ -169,86 +169,100 @@ const WalletPage = (args) => {
               <i className="bx bx-money"></i>
               <span>Pedidos de Empréstimo</span>
             </div>
-            <ApprovalLoan />
-            <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
-              <span>Aprovação de Empréstimo</span>
-            </div>
             <RequestLoan />
           </>
         )}
 
-        <Row className="pb-5">
-          <Col lg="4">
+        {iss === "ROLE_CLIENT" || iss === "ROLE_OFFICIAL" ? (
+          " "
+        ) : (
+          <>
             <div className="my-4 d-flex align-items-center gap-2">
               <i className="bx bx-money"></i>
-              <span>Empréstimo</span>
+              <span>Aprovação de Empréstimo</span>
             </div>
-            <Card className="cardcreate card-shadow py-5" onClick={() => handleUrlLoan()}>
-              <div className="d-flex align-items-center justify-content-center">
-                <img alt="addcard" src={loan} style={{ width: "12rem" }} />
+            <ApprovalLoan />
+          </>
+        )}
+        {iss !== "ROLE_CLIENT" ? (
+          " "
+        ) : (
+          <Row className="pb-5">
+            <Col lg="4">
+              <div className="my-4 d-flex align-items-center gap-2">
+                <i className="bx bx-money"></i>
+                <span>Empréstimo</span>
               </div>
-              <CardBody className="mt-3">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div>
-                    <CardTitle tag="h5" className="title-card-credit">
-                      Empréstimo disponível
-                    </CardTitle>
-                    <CardSubtitle
-                      className="subtitle-card-credit mb-2 text-muted"
-                      tag="h6"
-                    >
-                      Fazer empréstimo
-                    </CardSubtitle>
-                  </div>
-                  <Button className="bg-transparent border-0">
-                    <i className="bx bx-right-arrow-alt text-dark"></i>
-                  </Button>
+              <Card
+                className="cardcreate card-shadow py-5"
+                onClick={() => handleUrlLoan()}
+              >
+                <div className="d-flex align-items-center justify-content-center">
+                  <img alt="addcard" src={loan} style={{ width: "12rem" }} />
                 </div>
-              </CardBody>
-            </Card>
-          </Col>
-          <Col lg="8">
-            <div className="my-4 d-flex align-items-center gap-2">
-              <i className="bx bx-money"></i>
-              <span>Empréstimo realizado</span>
-            </div>
-            <Card className="cardloan card-scroll card-shadow">
-              <Table borderless hover>
-                <thead>
-                  <tr>
-                    <th>Status</th>
-                    <th>Valor</th>
-                    <th>Emissão</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Status" className="td-mobile">
-                      <div className="approved">Aprovado</div>
-                    </td>
-                    <td  data-label="Valor">R$ 10000,00</td>
-                    <td data-label="Emissão">12/08/2021</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Status" className="td-mobile">
-                      <div className="analysis">Análise</div>
-                    </td>
-                    <td  data-label="Valor">R$ 50000,00</td>
-                    <td data-label="Emissão">12/08/2021</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Status" className="td-mobile">
-                      <div className="disapproved">Reprovado</div>
-                    </td>
-                    <td  data-label="Valor">R$ 5000,00</td>
-                    <td data-label="Emissão">12/08/2021</td>
-                  </tr>
-                </tbody>
-              </Table>
-            </Card>
-          </Col>
-        </Row>
+                <CardBody className="mt-3">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div>
+                      <CardTitle tag="h5" className="title-card-credit">
+                        Empréstimo disponível
+                      </CardTitle>
+                      <CardSubtitle
+                        className="subtitle-card-credit mb-2 text-muted"
+                        tag="h6"
+                      >
+                        Fazer empréstimo
+                      </CardSubtitle>
+                    </div>
+                    <Button className="bg-transparent border-0">
+                      <i className="bx bx-right-arrow-alt text-dark"></i>
+                    </Button>
+                  </div>
+                </CardBody>
+              </Card>
+            </Col>
+            <Col lg="8">
+              <div className="my-4 d-flex align-items-center gap-2">
+                <i className="bx bx-money"></i>
+                <span>Empréstimo realizado</span>
+              </div>
+              <Card className="cardloan card-scroll card-shadow">
+                <Table borderless hover>
+                  <thead>
+                    <tr>
+                      <th>Status</th>
+                      <th>Valor</th>
+                      <th>Emissão</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Status" className="td-mobile">
+                        <div className="approved">Aprovado</div>
+                      </td>
+                      <td data-label="Valor">R$ 10000,00</td>
+                      <td data-label="Emissão">12/08/2021</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Status" className="td-mobile">
+                        <div className="analysis">Análise</div>
+                      </td>
+                      <td data-label="Valor">R$ 50000,00</td>
+                      <td data-label="Emissão">12/08/2021</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Status" className="td-mobile">
+                        <div className="disapproved">Reprovado</div>
+                      </td>
+                      <td data-label="Valor">R$ 5000,00</td>
+                      <td data-label="Emissão">12/08/2021</td>
+                    </tr>
+                  </tbody>
+                </Table>
+              </Card>
+            </Col>
+          </Row>
+        )}
+
         <ToastContainer />
       </Container>
       <SidebarMobile />

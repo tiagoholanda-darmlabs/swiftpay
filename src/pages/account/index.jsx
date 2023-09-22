@@ -8,6 +8,8 @@ import { mask } from "remask";
 import account from "../../assets/img/Investment data-cuate.svg";
 import ApprovalAccount from "./approvalAccount";
 import { AuthContext } from "../../context/auth";
+import axios from "axios";
+import {toast, ToastContainer} from "react-toastify"
 
 import {
   Container,
@@ -42,21 +44,88 @@ const AccountPage = (args) => {
   const [newAddress, setNewAddress] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [newDistrict, setNewDistrict] = useState("");
+  const [newEmail, setNewEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [checkSavings, setCheckSavings] = useState(false);
+  const [checkChain, setCheckChain] = useState(false);
   const [modal, setModal] = useState(false);
-  const [modalAccount, setModalAccount] = useState(false); 
+  const [modalAccount, setModalAccount] = useState(false);
   const [agency, setAgency] = useState("");
   const [iss, setIss] = useState("");
+  const [id, setId] = useState("");
   const [titleNav] = useState("Conta");
   const { logout } = useContext(AuthContext);
 
   const token = localStorage.getItem("token");
+  const api = axios.create({
+    baseURL: "http://localhost:8080",
+  });
 
   useEffect(() => {
     const issToken = jwtDecode(token);
     setIss(issToken.iss);
-  }, [token]);
+    setId(issToken.cpf);
+    api
+      .get(`/client/v1/`, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        setNewNameComplete(e.data.nameComplete);
+        setNewCpf(e.data.cpf);
+        setNewPhone(`${e.data.phone.ddd} ` + `${e.data.phone.number}`);
+        setNewCep(e.data.address.cep);
+        setNewState(e.data.address.state);
+        setNewCity(e.data.address.city);
+        setNewAddress(e.data.address.road);
+        setNewNumber(e.data.address.number);
+        setNewDistrict(e.data.address.district);
+      })
+      .catch((err) => console.log(err));
+  }, [token, api]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const body = {
+      nameComplete: newNameComplete,
+      email: newEmail,
+      password: newPassword,
+      phone: {
+        number: newPhone.replace(/[0-9-()]{4}[ ]/, ""),
+        ddd: newPhone.replace(/([\s]?(\d{5})[-\s]?(\d{4}))/, ""),
+      },
+      address: {
+        road: newAddress,
+        number: Number(newNumber),
+        cep: newCep,
+        district: newDistrict,
+        city: newCity,
+        state: newState,
+      },
+    };
+
+    api
+      .put(`/client/v1/${id}`, body, {
+        headers: {
+          Authorization: token,
+        },
+      })
+      .then((e) => {
+        console.log("deu crt");
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   const navigate = useNavigate();
+
+  const handleShowAndHide = () => {
+    setShowPass(!showPass);
+  };
 
   const handleOpenModalAgency = () => {
     setModal(true);
@@ -178,6 +247,58 @@ const AccountPage = (args) => {
       });
   };
 
+  const handleSoliciteAccount = () => {
+    const savings = { typeAccount: "savings" };
+    const chain = { typeAccount: "chain" };
+    if ((!checkSavings === true) & (!checkChain === true)) {
+      toast.warn("Escolhe o tipo de conta!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
+    } else if (!checkSavings === false) {
+      api
+        .post("/client/v1/approve/account", savings, {
+          headers: {
+            Authorization: token,
+          },
+        })
+        .then((e) => {
+          toast.success("Solicitação realizada com sucesso!", {
+            position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+          });
+        })
+        .catch((err) => console.log(err));
+    } else if (!checkChain === false) {
+      api
+        .post("/client/v1/approve/account", chain, {
+          headers: {
+            Authorization: token,
+          },
+        })
+        .then((e) => {
+          toast.success("Solicitação realizada com sucesso!", {
+            position: "top-right",
+            theme: "colored",
+            draggable: false,
+            pauseOnHover: false,
+            hideProgressBar: true,
+            autoClose: 1500,
+          });
+          
+        })
+        .catch((err) => console.log(err));
+    }
+  };
+
   const handleSubmitAgency = (e) => {
     console.log(agency);
     e.preventDefault();
@@ -186,6 +307,20 @@ const AccountPage = (args) => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     logout();
+  };
+
+  const handleCheckSavings = () => {
+    if (!checkChain === false) {
+      setCheckChain(false);
+    }
+    setCheckSavings(!checkSavings);
+  };
+
+  const handleCheckChain = () => {
+    if (!checkSavings === false) {
+      setCheckSavings(false);
+    }
+    setCheckChain(!checkChain);
   };
 
   return (
@@ -211,24 +346,62 @@ const AccountPage = (args) => {
       )}
       <Container>
         <Modal
+          centered
           isOpen={modalAccount}
           toggle={() => handleCloseModalCreate()}
           {...args}
           className="border-0"
         >
+          <ModalHeader
+            toggle={() => handleCloseModalCreate()}
+            className="border-0 ps-4"
+          >
+            Crie uma nova conta
+          </ModalHeader>
           <Form onSubmit={(e) => handleSubmitAgency(e)}>
-            <ModalBody
-              toggle={handleCloseModalCreate}
-              className="text-center p-4"
-            >
-              <h5 className="mb-0">Crie uma nova conta</h5>
-              <p>
+            <ModalBody toggle={() => handleCloseModalCreate()} className="p-4">
+              <p className="ps-2">
                 Libere uma nova conta para você e terá mais vantagem em nosso
                 banco
               </p>
+              <div className="d-flex justify-content-center mb-4">
+                <Card
+                  className={`d-flex justify-content-center align-items-center card-acc-type ${
+                    !checkChain === true ? " " : "card-color"
+                  }`}
+                  onClick={() => handleCheckChain()}
+                >
+                  <Input
+                    type="checkbox"
+                    value={checkChain}
+                    onChange={(e) => setCheckChain(e.target.value)}
+                    className="d-none"
+                  />
+                  <div>Conta Corrente</div>
+                </Card>
+              </div>
+              <div className="d-flex justify-content-center mb-4">
+                <Card
+                  className={`d-flex justify-content-center align-items-center card-acc-type ${
+                    !checkSavings === true ? " " : "card-color"
+                  }`}
+                  onClick={() => handleCheckSavings()}
+                >
+                  <Input
+                    type="checkbox"
+                    value={checkSavings}
+                    onChange={(e) => setCheckSavings(e.target.value)}
+                    className="d-none"
+                  />
+                  <div>Conta Poupança</div>
+                </Card>
+              </div>
             </ModalBody>
             <ModalFooter className="p-0 flex-nowrap">
-              <Button className="bt-delete text-success br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end">
+              <Button
+                onClick={() => handleSoliciteAccount()}
+                className="bt-delete text-success br-bt-del btn-white fs-6 col-6 py-3 m-0 border-end"
+              >
                 Solicitar
               </Button>{" "}
               <Button
@@ -275,7 +448,7 @@ const AccountPage = (args) => {
             </ModalFooter>
           </Form>
         </Modal>
-        {iss === "ROLE_CLIENT" ? (
+        {iss === "ROLE_CLIENT" || iss === "ROLE_OFFICIAL"  ? (
           ""
         ) : (
           <>
@@ -290,12 +463,12 @@ const AccountPage = (args) => {
           <i className="bx bx-user-circle"></i>
           <span>Dados pessoais</span>
         </div>
-        <Card className="card-shadow">
-          <CardBody>
-            <Form>
+        <Form onSubmit={(e) => handleSubmit(e)}>
+          <Card className="card-shadow">
+            <CardBody>
               <Row>
                 <Col lg="6">
-                  <FormGroup className="inp-login">
+                  <FormGroup>
                     <Label for="nameComplete">Nome Completo</Label>
                     <Input
                       id="nameComplete"
@@ -321,6 +494,7 @@ const AccountPage = (args) => {
                         setNewCpf(mask(e.target.value, ["999.999.999-99"]));
                       }}
                       required
+                      disabled
                     />
                   </FormGroup>
                 </Col>
@@ -339,26 +513,57 @@ const AccountPage = (args) => {
                     />
                   </FormGroup>
                 </Col>
-                <Col>
-                  <div className="d-flex justify-content-end">
-                    <Button type="submit" className="bt-account">
-                      <div className="d-flex justify-content-center align-items-center bt-step">
-                        Salvar
-                      </div>
-                    </Button>
-                  </div>
+                <Col lg="6">
+                  <FormGroup>
+                    <Label for="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="exemple@exemple.com"
+                      value={newEmail}
+                      onChange={(e) => {
+                        setNewEmail(e.target.value);
+                      }}
+                      required
+                    />
+                  </FormGroup>
+                </Col>
+                <Col lg="6">
+                  <FormGroup className="mb-0">
+                    <Label for="password">Senha</Label>
+                    <InputGroup>
+                      <Input
+                        id="password"
+                        type={!showPass ? "password" : "text"}
+                        placeholder="Senha"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        required
+                      />
+                      <Button
+                        className="show-pass"
+                        onClick={() => handleShowAndHide()}
+                      >
+                        <div className="d-flex align-items-center justify-content-center">
+                          {!showPass ? (
+                            <i className="bx bx-show"></i>
+                          ) : (
+                            <i className="bx bx-hide"></i>
+                          )}
+                        </div>
+                      </Button>
+                    </InputGroup>
+                  </FormGroup>
                 </Col>
               </Row>
-            </Form>
-          </CardBody>
-        </Card>
-        <div className="my-4 d-flex align-items-center gap-2">
-          <i className="bx bx-map"></i>
-          <span>Endereço</span>
-        </div>
-        <Card className="card-shadow">
-          <CardBody>
-            <Form>
+            </CardBody>
+          </Card>
+          <div className="my-4 d-flex align-items-center gap-2">
+            <i className="bx bx-map"></i>
+            <span>Endereço</span>
+          </div>
+          <Card className="card-shadow">
+            <CardBody>
               <Row>
                 <Col lg="4">
                   <FormGroup>
@@ -470,9 +675,9 @@ const AccountPage = (args) => {
                   </div>
                 </Col>
               </Row>
-            </Form>
-          </CardBody>
-        </Card>
+            </CardBody>
+          </Card>
+        </Form>
         <div className="p-footer">
           <Row>
             <Col lg="4" xs="12">
@@ -562,7 +767,7 @@ const AccountPage = (args) => {
                 </Table>
               </Card>
             </Col>
-            {iss === "ROLE_CLIENT" ? (
+            {iss === "ROLE_CLIENT" || iss === "ROLE_OFFICIAL"  ? (
               ""
             ) : (
               <Col lg="4" xs="12">
@@ -667,6 +872,7 @@ const AccountPage = (args) => {
             </Col>
           </Row>
         </div>
+        <ToastContainer />
       </Container>
       <SidebarMobile />
     </>

@@ -352,6 +352,19 @@
   color: #fff !important;
 }
 
+.card-credit-null {
+  max-width: 19rem!important;
+  min-width: 19rem!important;
+  width: auto;
+  height: 13.57013rem !important;
+  flex-shrink: 0;
+  padding: 1.3rem;
+  border-radius: 0.625rem !important;
+  background: linear-gradient(to right, #7c7b7b -1.08%, #555555 55.31%);
+  border: 0 !important;
+  color: #fff !important;
+}
+
 .card-credit:hover {
   transition: 4s all !important;
   background: linear-gradient(to right, #ff6c01 -1.08%, #f72585 55.31%);
