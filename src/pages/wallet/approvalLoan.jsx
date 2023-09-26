@@ -29,7 +29,7 @@ const ApprovalLoan = () => {
   const handleApproveLoan = (data) => {
     const token = localStorage.getItem("token");
       api
-      .post(`borrowing/v1/approve/${data.id}`, null, {
+      .post(`borrowing/v1/approve/${data}`, null, {
         headers: {
           Authorization: token,
         },

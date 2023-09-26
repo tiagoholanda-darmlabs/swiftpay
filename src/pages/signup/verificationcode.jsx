@@ -25,7 +25,7 @@ import axios from "axios";
 
 const VerificationcodePage = () => {
   const [newCode, setNewCode] = useState("");
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(5);
   const [id, setId] = useState("");
 
   const stepOne = useSelector((session) => session.StepSignupReducer);
@@ -88,6 +88,8 @@ const VerificationcodePage = () => {
         .get(`email/v1/code/${id}`)
         .then((res) => {
           const codeToString = newCode.split("-", 2);
+          console.log(String(res.data.code))
+          console.log(codeToString[0] + codeToString[1])
           if (String(res.data.code) === codeToString[0] + codeToString[1]) {
             console.log("Deu Certo");
           } else {
@@ -151,7 +153,7 @@ const VerificationcodePage = () => {
     const id = await api.post("email/v1/code/", data);
     console.log("resposta do post ", id);
     setId(id.data);
-    setSeconds(0);
+    setSeconds(60);
   };
 
   return (
@@ -197,7 +199,7 @@ const VerificationcodePage = () => {
                   </>
                 ) : (
                   <span onClick={() => handleResertOTP()}>
-                    <span className="cd-color">Reenviar</span> em 00s
+                    <span className="cd-color">Enviar</span> em 00s
                   </span>
                 )}
               </span>

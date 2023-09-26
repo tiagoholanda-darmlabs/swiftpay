@@ -49,7 +49,6 @@ const LoginPage = () => {
           <h5 className="subtitle-singin">
             Por favor insira seus dados acessar sua conta
           </h5>
-          <p>{String(authenticated)}</p>
           <Form onSubmit={(e) => handleLoginClient(e)}>
             <FormGroup className="inp-login">
               <Label for="CPF">CPF</Label>

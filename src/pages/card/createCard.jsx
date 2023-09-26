@@ -5,6 +5,7 @@ import NavbarAdmin from "../components/navbarAdmin";
 import jwtDecode from "jwt-decode";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
+import { toast } from "react-toastify";
 
 import {
   Form,
@@ -126,7 +127,14 @@ export default class CreateCardPage extends React.Component {
         },
       })
       .then((e) => {
-        console.log("Deu certo", e);
+        toast.success("Criação realizado com sucesso, aguarde a aprovação", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       })
       .catch((error) => {
         console.log(error);

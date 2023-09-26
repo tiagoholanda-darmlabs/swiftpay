@@ -6,6 +6,7 @@ import jwtDecode from "jwt-decode";
 import SidebarMobile from "../components/sidebar.mobile";
 import { mask } from "remask";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 import {
   Form,
@@ -97,7 +98,14 @@ export default class AddCardPage extends React.Component {
         },
       })
       .then((e) => {
-        console.log("Deu certo", e);
+        toast.success("Adicionado com sucesso!", {
+          position: "top-right",
+          theme: "colored",
+          draggable: false,
+          pauseOnHover: false,
+          hideProgressBar: true,
+          autoClose: 1500,
+        });
       })
       .catch((error) => {
         console.log(error);

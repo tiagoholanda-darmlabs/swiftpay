@@ -146,13 +146,6 @@ const CardCreditPage = (args) => {
             </div>
             <Row>
               {Array.isArray(stateCards) ? (
-                <CardCreditNull
-                  typeCard={"Tipo do cartão"}
-                  name={"Nome Completo"}
-                  date={"00/00"}
-                  numberCard={"0000 0000 0000 0000"}
-                />
-              ) : (
                 stateCards.map((data, index) => (
                   <Col className="mb-2" lg="4" xs="12" key={index}>
                     <CardCredit
@@ -222,6 +215,13 @@ const CardCreditPage = (args) => {
                     </div>
                   </Col>
                 ))
+              ) : (
+                <CardCreditNull
+                  typeCard={"Tipo do cartão"}
+                  name={"Nome Completo"}
+                  date={"00/00"}
+                  numberCard={"0000 0000 0000 0000"}
+                />
               )}
             </Row>
           </div>
