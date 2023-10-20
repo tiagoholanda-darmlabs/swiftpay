@@ -23,6 +23,7 @@ export const AuthProvider = ({ children }) => {
   const api = axios.create({
     baseURL: "http://localhost:8080/",
   });
+  console.log(process.env.REACT_APP_HOST);
   const login = async (cpf, password) => {
     await api
       .post("login/v1/", { cpf, password })

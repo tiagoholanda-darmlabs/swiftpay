@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import Card from "react-credit-cards";
+import Card from "react-credit-cards-2";
 import NavbarCom from "../components/navbarClient";
 import NavbarAdmin from "../components/navbarAdmin";
 import jwtDecode from "jwt-decode";
@@ -22,7 +22,7 @@ import {
   CardFooter,
 } from "reactstrap";
 
-import "react-credit-cards/es/styles-compiled.css";
+import "react-credit-cards-2/es/styles-compiled.css";
 import axios from "axios";
 
 const options = [
