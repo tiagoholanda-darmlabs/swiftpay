@@ -23,7 +23,7 @@ const ApprovalCard = () => {
         setApproveCards(arr);
       })
       .catch((err) => console.log(err));
-  }, []);
+  }, [api, token]);
 
   const handleApproveCard = (data) => {
     console.log(data);

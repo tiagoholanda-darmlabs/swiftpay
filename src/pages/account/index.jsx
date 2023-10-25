@@ -75,7 +75,7 @@ const AccountPage = (args) => {
       .then((e) => {
         setNewNameComplete(e.data.nameComplete);
         setNewCpf(e.data.cpf);
-        setNewPhone(`${e.data.phone.ddd} ` + `${e.data.phone.number}`);
+        setNewPhone(`${e.data.phone.ddd} ${e.data.phone.number}`);
         setNewCep(e.data.address.cep);
         setNewState(e.data.address.state);
         setNewCity(e.data.address.city);

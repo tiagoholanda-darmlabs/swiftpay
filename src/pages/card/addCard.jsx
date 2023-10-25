@@ -23,8 +23,6 @@ import {
   CardFooter,
 } from "reactstrap";
 
-import "react-credit-cards/es/styles-compiled.css";
-
 var iss = "";
 export function ValueIss() {
   const token = localStorage.getItem("token");

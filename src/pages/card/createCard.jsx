@@ -21,8 +21,6 @@ import {
   CardBody,
   CardFooter,
 } from "reactstrap";
-
-import "react-credit-cards-2/es/styles-compiled.css";
 import axios from "axios";
 
 const options = [

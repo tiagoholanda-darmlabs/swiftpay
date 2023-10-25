@@ -1,6 +1,6 @@
 import React, { useState, createContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api } from "../service/axiosCreate";
 import { toast } from "react-toastify";
 
 export const AuthContext = createContext();
@@ -20,12 +20,10 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  const api = axios.create({
-    baseURL: "http://localhost:8080/",
-  });
-  console.log(process.env.REACT_APP_HOST);
-  const login = async (cpf, password) => {
-    await api
+  const login = (cpf, password) => {
+    const response = "token32813u.asdknd";
+
+    /* api
       .post("login/v1/", { cpf, password })
       .then((e) => {
         const loggedUser = { cpf };
@@ -33,8 +31,6 @@ export const AuthProvider = ({ children }) => {
 
         localStorage.setItem("user", JSON.stringify(loggedUser));
         localStorage.setItem("token", token);
-
-        api.defaults.headers.Authorization = token;
         toast.success("Login realizado com sucesso!", {
           position: "top-right",
           theme: "colored",
@@ -57,7 +53,35 @@ export const AuthProvider = ({ children }) => {
           hideProgressBar: true,
           autoClose: 1500,
         });
+      }); */
+
+    if (cpf === "000.000.000-00" && password === "12345678") {
+      const loggedUser = { cpf };
+
+      localStorage.setItem("user", JSON.stringify(loggedUser));
+      localStorage.setItem("token", response);
+      toast.success("Login realizado com sucesso!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
       });
+      setUser(loggedUser);
+      setTimeout(() => {
+        navigate("/home");
+      }, 1000);
+    } else {
+      toast.error("Login não autorizado!", {
+        position: "top-right",
+        theme: "colored",
+        draggable: false,
+        pauseOnHover: false,
+        hideProgressBar: true,
+        autoClose: 1500,
+      });
+    }
   };
   const logout = () => {
     console.log("logout");

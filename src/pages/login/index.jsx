@@ -19,7 +19,7 @@ import { mask } from "remask";
 import { ToastContainer } from "react-toastify";
 
 const LoginPage = () => {
-  const { authenticated, login } = useContext(AuthContext);
+  const { login } = useContext(AuthContext);
   const [newCpf, setNewCpf] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPass, setShowPass] = useState(false);

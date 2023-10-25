@@ -21,7 +21,7 @@ const ApprovalAccount = () => {
         setStateAccount(e.data)
       })
       .catch((err) => console.log(err));
-  }, []);
+  }, [api, token]);
 
   const handleApproveAccount = (data) => {
       api
