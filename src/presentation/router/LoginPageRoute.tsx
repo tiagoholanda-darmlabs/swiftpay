@@ -1,15 +1,15 @@
-import { useRouter } from "next/router";
+// import { Navigate } from "react-router-dom";
 
-class LoginPageRoute {
-  private router;
+// class LoginPageRoute {
+//   private router: void;
 
-  constructor() {
-    this.router = useRouter();
-  }
+//   constructor() {
+//     this.router = Navigate();
+//   }
 
-  navigateToHomePage() {
-    this.router.push("/");
-  }
-}
+//   navigateToHomePage() {
+//     this.router.push("/");
+//   }
+// }
 
-export default LoginPageRoute;
+// export default LoginPageRoute;

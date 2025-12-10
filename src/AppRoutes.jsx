@@ -19,6 +19,7 @@ import AddCardPage from "./pages/card/addCard";
 import CreateCardPage from "./pages/card/createCard";
 import AddOfficialPage from "./pages/account/addOfficial";
 import AddAdminPage from "./pages/account/addAdmin";
+import NotFound from "./pages/notFound/index"
 import { AuthProvider, AuthContext } from "./context/auth";
 import { Spinner } from "reactstrap";
 import TestePage from "./pages/components/navbarClient";
@@ -52,6 +53,7 @@ const AppRoutes = () => {
           <Route exact path="/address" element={<AddressPage />} />
           <Route exact path="/accounttype" element={<AccounttypePage />} />
           <Route exact path="/vfcode" element={<VerificationcodePage />} />
+          <Route path="*" element={<NotFound />} />
           <Route
             exact
             path="/home"
